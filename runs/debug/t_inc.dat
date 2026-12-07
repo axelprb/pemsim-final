@@ -1,0 +1,2 @@
+Scenario	Replication	[Out].NumberAdded		[P1].NumberInProgress > 0 ? [P1].obj.isRw : 0		[Simulation].RunDuration/1[min]	
+1	1	17.0		0.0		50.0	

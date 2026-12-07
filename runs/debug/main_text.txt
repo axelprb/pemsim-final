@@ -1,0 +1,333 @@
+Laporan Progres: Pemodelan Downtime Mesin pada Studi Kasus Bab 13 Banks (Soal 10-14) dengan JaamSim
+
+Kemas Muhammad Athariq NRP: 5025241102
+Program Studi Teknik Informatika Institut Teknologi Sepuluh Nopember
+
+Christian Mikaxelo NRP: 5025241178
+Program Studi Teknik Informatika Institut Teknologi Sepuluh Nopember
+
+Brilian Kurniawan Prasisto NRP: 5025241213
+Program Studi Teknik Informatika Institut Teknologi Sepuluh Nopember
+
+Abstract: Soal 10-13 Bab 13 Banks dikerjakan dengan model JaamSim dari Example 1: satu mesin dengan kedatangan Exp(10 mnt), waktu proses Exp(7,5 mnt), dan kerusakan acak. Model menjalankan 36 skenario (Kasus A-F × frekuensi kerusakan rendah/tinggi × part dilanjutkan/diproses ulang/ di-scrap), masing-masing 10 replikasi × 100.000 mnt. Hasilnya: model yang benar (Kasus C) memberi antrean 4,38 part, sedangkan penyederhanaan memberi 0,50-3,31 part; pada kerusakan frekuensi tinggi, menaikkan waktu proses sudah cukup akurat; proses ulang dengan waktu proses konstan membuat sistem tidak stabil, dan scrap membuang 79-98% part.
+Index Terms: simulasi kejadian diskrit, downtime, JaamSim, antrean
+I. Proses Bisnis
+Sebuah mesin di job shop memproses part yang datang acak, antre FIFO, diproses satu per satu, lalu dikirim ke proses berikutnya (Fig. 1). Mesin bisa rusak kapan saja (wall-clock time) dan diperbaiki teknisi. Part yang sedang diproses saat mesin rusak:
+• dilanjutkan setelah perbaikan (Soal 10-11), • diproses ulang dari awal (Soal 12), atau • di-scrap (Soal 13). Ukuran kinerja: jumlah part di antrean (𝐿𝑞), waktu tunggu (𝑊𝑞), waktu di sistem (𝑊 ), peluang menunggu, utilisasi mesin, dan part baik per jam.
+
+Kedatangan part
+(6/jam)
+
+Soal 12: proses ulang
+
+Antrean FIFO
+
+Mesin (7,5 mnt)
+
+rusak/ pulih
+
+Proses berikutnya
+Soal 13
+
+Teknisi perbaikan
+
+Scrap
+
+Fig. 1. Proses bisnis mesin tunggal dengan breakdown.
+
+II. Analisis Input
+
+TABLE I Parameter input (Example 1 dan Soal 11).
+
+Input Antar-kedatangan Waktu proses TTF TTR
+
+Low freq. 10 mnt 7,5 mnt 1000 mnt 50 mnt
+
+High freq. 10 mnt 7,5 mnt 2 mnt 0,1 mnt
+
+Distribusi Exp Exp Exp Exp
+
+TABLE II Enam cara memodelkan downtime (Kasus A-F). “-” = breakdown tidak
+dimodelkan.
+
+Kasus A B C D E F
+
+Kedatangan Exp(10) Exp(10) Exp(10) Exp(10) Konstan 10 Konstan 10
+
+Proses Exp(7,5) Exp(8,0) Exp(7,5) Exp(7,5) Konstan 7,5 Konstan 7,5
+
+TTF Exp Konstan Konstan Exp
+
+TTR Exp Konstan Konstan Exp
+
+• Distribusi: eksponensial untuk kedatangan dan kerusakan karena keduanya berasal dari banyak penyebab acak yang saling bebas (memoryless); nilai konstan hanya cocok untuk kejadian terjadwal [1].
+• Beban: 𝜌 = 7,5 /10 = 0,75; M/M/1 memberi 𝐿𝑞 = 𝜌2/(1 − 𝜌) = 2,25.
+• Downtime: 50/1050 = 0,1 / 2,1 = 4,76% untuk kedua frekuensi, sehingga waktu proses efektif ≈ 7,5 × 1,05 ≈ 8 mnt (dasar Kasus B).
+• Skala waktu: frekuensi rendah, ≈ 0,75% part terkena kerusakan yang panjang (50 mnt); frekuensi tinggi, tiap part terkena ≈ 3,75 kerusakan singkat.
+• Cek input: rata-rata yang dibangkitkan model sesuai nilai harapannya (Tabel III).
+
+TABLE III Rata-rata input hasil simulasi vs nilai harapan (mnt).
+
+Case A B C D E F
+
+Avg. interarrival 9.973 9.973 9.973 9.973 10.000 10.000
+
+E[A] 10.000 10.000 10.000 10.000 10.000 10.000
+
+Avg. service 7.505 8.005 7.505 7.504 7.500 7.500
+
+E[S] 7.500 8.000 7.500 7.500 7.500 7.500
+
+Fig. 4. Model di JaamSim.
+
+III. Model Simulasi
+
+a (datang)
+
+Q (antrean)
+
+s (mulai)
+
+B (sibuk)
+
+c (selesai)
+
+A. Logika Model
+Model downtime_ex10-13.cfg (Fig. 2, Fig. 4) terdiri atas alur part dan proses kerusakan terpisah. Token kerusakan berputar: UpTime (TTF) → down=1 → Repair (TTR) → down=0. Status down mengendalikan mesin lewat dua ExpressionThreshold:
+• ImmediateThresholdList: part berhenti dan dilanjutkan setelah perbaikan (resume).
+• ImmediateReleaseThresholdList: part langsung dikeluarkan; Branch mengirimnya ke depan antrean dengan waktu proses baru (proses ulang) atau ke Scrap.
+Fig. 3 menunjukkan logika yang sama sebagai Petri net. Transisi s dan c hanya aktif jika place U bertoken; selama D bertoken, part di B tertahan (resume).
+proses ulang
+
+Generator
+
+Queue
+
+Machine
+
+Branch
+
+selesai Statistik → Sink
+
+threshold down
+
+scrap Scrap
+
+UpTime (TTF)
+
+GoDown
+
+Repair (TTR)
+
+GoUp
+
+U (up)
+
+•
+
+•
+I (idle)
+f (rusak)
+
+D (down)
+
+r (pulih)
+Fig. 3. Petri net mesin dengan breakdown. Busur putus-putus: busur baca dari U.
+B. Verifikasi dan Validasi
+• Trace: menemukan dan memperbaiki satu bug (part yang selesai tepat saat mesin rusak dihitung terinterupsi).
+• Input: sesuai nilai harapan (Tabel III). • Teori: uji 𝑡 Kasus A terhadap M/M/1, 𝐻0 : 𝐸[𝐿𝑞] =
+2,25: 𝑡0 = 1,02 < 𝑡0,025;9 = 2,262 (p = 0,34), 𝐻0 tidak ditolak; fraksi down frekuensi tinggi 4,76% (teori 4,76%). • Buku: urutan 𝐿𝑞 Kasus A-F sama dengan Tabel 1 Banks (Tabel VI).
+IV. Tools
+
+Fig. 2. Logika simulasi: alur part (atas) dan proses kerusakan (bawah).
+
+• JaamSim 2026-05: model dan eksperimen (36 skenario × 10 replikasi, mode batch).
+• Python 3.13 (numpy, scipy, matplotlib): selang kepercayaan, uji 𝑡, grafik.
+• Typst: laporan format IEEE.
+
+V. Analisis Output
+Hasil ditu√lis sebagai rata-rata ± setengah lebar CI 95% (𝑡0,025;𝑛−1𝑠/ 𝑛, 𝑛 = 10).
+A. Desain Eksperimen
+Sistem bersifat steady-state. Run 100.000 mnt dari sistem kosong tidak perlu warm-up: dengan warm-up 5.000 mnt, 𝐿𝑞 hanya berubah −0,01 sampai +0,04 (Tabel IV). Replikasi yang
+2
+dibutuhkan untuk presisi 𝜀 adalah 𝑅 ≥ (𝑡𝛼/2,𝑅−1𝑆0/𝜀) ; 10 replikasi cukup untuk 𝜀 = 0,2 kecuali C-Low (Tabel V), tetapi selisih antarkasus jauh lebih besar dari CI.
+
+(a) Ya, model mendukung kesimpulan buku (Tabel VI, Fig. 5). Model yang benar (C) memberi 𝐿𝑞 terbesar, 4,38. Menaikkan waktu proses (B, 3,28) dan breakdown konstan (D, 3,31) meremehkan antrean sekitar satu part; mengabaikan breakdown (A, 2,31) dan model deterministik (E, 0,50; F, 1,29) jauh lebih rendah. Waktu tunggu C (43,7 mnt) hampir dua kali A (23,0 mnt) walaupun utilisasinya sama (0,75).
+
+TABLE IV 𝐿𝑞 Kasus C tanpa dan dengan warm-up 5.000 mnt.
+
+Case-freq. C-Low C-Low C-Low C-High C-High C-High
+
+Policy Resume Reprocess Scrap Resume Reprocess Scrap
+
+Lq, no warm-up 4.38 ± 0.47 4.32 ± 0.33 4.06 ± 0.40 3.00 ± 0.18 2.81 ± 0.23 0.03 ± 0.00
+
+Lq, 5000-min warm-up 4.39 ± 0.48 4.37 ± 0.35 4.07 ± 0.42 3.00 ± 0.20 2.80 ± 0.23 0.03 ± 0.00
+
+Difference +0.01 +0.04 +0.01 -0.01 -0.00 -0.00
+
+TABLE V Replikasi minimum agar setengah lebar CI 𝐿𝑞 ≤ 𝜀 (resume).
+
+Case-freq. A-Low A-High B-Low B-High C-Low C-High D-Low D-High E-Low E-High F-Low F-High
+
+S0 (10 reps) 0.189 0.189 0.276 0.276 0.660 0.250 0.269 0.254 0.000 0.000 0.393 0.000
+
+Half-width (R=10) 0.135 0.135 0.198 0.198 0.472 0.179 0.192 0.182 0.000 0.000 0.281 0.000
+
+R for e=0.2 6 6 10 10 45 9 10 9 1 1 18 2
+
+R for e=0.1 17 17 32 32 170 27 31 28 1 1 62 2
+
+Fig. 5. 𝐿𝑞 per kasus, frekuensi rendah dan tinggi (error bar = CI 95%).
+(b) Ya, waktu kerusakan terlihat jelas (Fig. 6): setiap kerusakan memicu lonjakan antrean yang naik hampir linear. Dari 98 kerusakan, puncak antrean rata-rata 11 part (maksimum 54). Antrean kembali normal (≤ 2 part) dalam median 185 mnt setelah perbaikan selesai (rata-rata 367 mnt, persentil-90 sekitar 1.000 mnt), makin lama untuk perbaikan yang makin panjang.
+
+B. Soal 10
+
+TABLE VI 𝐿𝑞 per kasus (resume). “Book” = Tabel 1 Banks.
+
+Case A B C D E F
+
+Book 2.31 3.26 4.11 3.24 0.52 1.13
+
+Low freq. 2.31 ± 0.14 3.28 ± 0.20 4.38 ± 0.47 3.31 ± 0.19 0.50 ± 0.00 1.29 ± 0.28
+
+Range (10 reps) 2.06-2.58 2.89-3.67 3.49-5.80 2.91-3.71 0.50-0.50 0.76-2.05
+
+High freq. 2.31 ± 0.14 3.28 ± 0.20 3.00 ± 0.18 3.00 ± 0.18 0.00 ± 0.00 0.00 ± 0.00
+
+TABLE VII Waktu tunggu, peluang menunggu, dan fraksi waktu mesin (resume).
+
+Case-freq. A-Low A-High B-Low B-High C-Low C-High D-Low D-High E-Low E-High F-Low F-High
+
+Avg. wait Wq (min) 23.04 23.04 32.73 32.73 43.69 29.91 33.04 29.89 4.99 0.00 12.87 0.00
+
+P(wait) 0.754 0.754 0.804 0.804 0.805 0.801 0.801 0.801 0.190 0.000 0.197 0.048
+
+Busy 0.752 0.752 0.802 0.802 0.752 0.752 0.752 0.752 0.750 0.750 0.750 0.750
+
+Down 0.000 0.000 0.000 0.000 0.050 0.048 0.048 0.048 0.048 0.048 0.050 0.048
+
+Idle 0.248 0.248 0.198 0.198 0.198 0.200 0.200 0.200 0.203 0.202 0.200 0.202
+
+W (min) 30.5 30.5 40.7 40.7 51.6 37.8 40.9 37.8 12.5 7.9 20.8 7.9
+
+Fig. 6. Antrean vs waktu, Kasus C, frekuensi rendah (merah = mesin rusak).
+
+TABLE X Pengaruh perlakuan part saat mesin rusak (semua kasus). Kedatangan 6 part/jam; A dan B tanpa breakdown.
+
+Case-freq. A-Low A-Low A-Low A-High A-High A-High B-Low B-Low B-Low B-High B-High B-High C-Low C-Low C-Low C-High C-High C-High D-Low D-Low D-Low D-High D-High D-High E-Low E-Low E-Low E-High E-High E-High F-Low F-Low F-Low F-High F-High F-High
+
+Policy Resume Reprocess Scrap Resume Reprocess Scrap Resume Reprocess Scrap Resume Reprocess Scrap Resume Reprocess Scrap Resume Reprocess Scrap Resume Reprocess Scrap Resume Reprocess Scrap Resume Reprocess Scrap Resume Reprocess Scrap Resume Reprocess Scrap Resume Reprocess Scrap
+
+Lq 2.31 2.31 2.31 2.31 2.31 2.31 3.28 3.28 3.28 3.28 3.28 3.28 4.38 4.32 4.06 3.00 2.81 0.03 3.31 3.23 3.12 3.00 2.78 0.01 0.50 0.50 0.50 0.00 5000 (growing) 0.00 1.29 1.42 1.20 0.00 4427 (growing) 0.00
+
+W (min) 30.5 30.5 30.5 30.5 30.5 30.5 40.7 40.7 40.7 40.7 40.7 40.7 51.6 50.6 47.9 37.8 35.4 1.9 40.9 39.7 38.6 37.8 35.1 0.9 12.5 12.5 12.5 7.9
+∞ (unstable) -
+20.8 21.7 19.5 7.9 ∞ (unstable) 7.5
+
+Service compl. (min) 7.50 7.50 7.50 7.50 7.50 7.50 8.00 8.00 8.00 8.00 8.00 8.00 7.90 7.89 7.45 7.88 7.82 1.57 7.86 7.86 7.45 7.88 7.82 0.71 7.50 7.50 7.50 7.87 7.89 7.92 7.50 7.87 86.75 7.50
+
+Good parts / h 6.02 6.02 6.02 6.02 6.02 6.02 6.02 6.02 6.02 6.02 6.02 6.02 6.02 6.02 5.97 6.02 6.01 1.26 6.01 6.02 5.97 6.02 6.01 0.85 6.00 6.00 6.00 6.00 0.00 0.00 6.00 6.00 5.95 6.00 0.69 0.14
+
+% scrapped 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.7 0.0 0.0 79.1 0.0 0.0 0.7 0.0 0.0 85.9 0.0 0.0 0.0 0.0 0.0 100.0 0.0 0.0 0.8 0.0 0.0 97.7
+
+C. Soal 11
+
+TABLE VIII Downtime per part, durasi, waktu penyelesaian service, dan % down
+(resume).
+
+Casefreq.
+A-Low A-High B-Low B-High C-Low C-High D-Low D-High E-Low E-High F-Low F-High
+
+Downtimes / part
+0.000 0.000 0.000 0.000 0.007 3.759 0.007 3.747 0.000 3.762 0.008 3.751
+
+Avg. downtime
+(min) -
+52.18 0.10 50.00 0.10 50.00 0.10 52.18 0.10
+
+Delay / part (min) 0.00 0.00 0.00 0.00 0.39 0.38 0.36 0.37 0.00 0.37 0.39 0.37
+
+Service compl. (min) 7.50 7.50 8.00 8.00 7.90 7.88 7.86 7.88 7.50 7.87 7.89 7.87
+
+% down W (min) Lq
+
+0.00
+
+30.5 2.31
+
+0.00
+
+30.5 2.31
+
+0.00
+
+40.7 3.28
+
+0.00
+
+40.7 3.28
+
+5.00
+
+51.6 4.38
+
+4.76
+
+37.8 3.00
+
+4.75
+
+40.9 3.31
+
+4.76
+
+37.8 3.00
+
+4.75
+
+12.5 0.50
+
+4.76
+
+7.9 0.00
+
+5.00
+
+20.8 1.29
+
+4.76
+
+7.9 0.00
+
+TABLE IX
+Uji 𝑡 berpasangan 𝐿𝑞 terhadap Kasus C, CI simultan 95% (Bonferroni, K = 5).
+
+Comparison A - C (Low) B - C (Low) D - C (Low) E - C (Low) F - C (Low) A - C (High) B - C (High) D - C (High) E - C (High) F - C (High)
+
+Mean diff. Lq -2.07 -1.10 -1.06 -3.88 -3.09 -0.69 0.28 -0.00 -3.00 -3.00
+
+Bonferroni 95% CI [-2.70, -1.44] [-1.72, -0.47] [-1.68, -0.45] [-4.56, -3.20] [-3.52, -2.67] [-0.76, -0.62] [0.25, 0.31] [-0.02, 0.01] [-3.26, -2.74] [-3.26, -2.74]
+
+Relative -47% -25% -24% -89% -71% -23% +9% -0% -100% -100%
+
+Significant yes yes yes yes yes yes yes no yes yes
+
+• Per part: frekuensi tinggi 3,76 downtime × 0,10 mnt; frekuensi rendah 0,007 downtime × 52 mnt. Tambahan waktu per part sama (0,38 mnt) dan waktu penyelesaian service sama (7,9 mnt).
+• % down: frekuensi tinggi 4,76% (sekitar 47.600 siklus per run); frekuensi rendah 4,75-5,00% (sekitar 95 siklus). Dekat, tidak identik, karena % down adalah estimator acak; nilainya konvergen ke 4,76% saat run makin panjang.
+• Kesimpulan berbeda dari buku: pada frekuensi tinggi, D sama dengan C dan B hanya +9% (Tabel IX), jadi menaikkan waktu proses sudah cukup. Pada frekuensi rendah, semua penyederhanaan meremehkan antrean 24-89%.
+
+D. Soal 12-13
+Soal 12 (proses ulang): • Frekuensi rendah: pengaruh kecil (0,7% part terkena). • Frekuensi tinggi, waktu proses acak (C, D): hampir
+sama dengan resume (𝐿𝑞 2,81 vs 3,00) karena sifat memoryless. • Frekuensi tinggi, waktu proses konstan (E, F): tidak stabil. Peluang selesai 7,5 mnt tanpa rusak hanya 𝑒−7,5 /2 = 2,4%; antrean tumbuh hingga ribuan part, dan di E tidak ada part yang selesai. Soal 13 (scrap): • Frekuensi rendah: 0,7-0,8% part di-scrap, antrean sedikit turun. • Frekuensi tinggi: 79-98% part di-scrap, hanya 0,1-1,3 part baik/jam. 𝐿𝑞 ≈ 0 terlihat baik, padahal sistem gagal; throughput part baik harus ikut diukur.
+VI. Rekomendasi Decision Policy
+Pemodelan downtime: 1) Frekuensi rendah: modelkan TTF dan TTR secara
+eksplisit dengan distribusinya. 2) Frekuensi tinggi dan part dilanjutkan: cukup naikkan
+waktu proses (Kasus B). 3) Part diproses ulang atau di-scrap: selalu modelkan
+kerusakan secara eksplisit. 4) Gunakan banyak replikasi dengan CI; satu run Kasus
+C bisa berkisar 3,49-5,80. Operasional: 1) Jika part harus diproses ulang atau di-scrap, kurangi
+frekuensi kerusakan (preventive maintenance di antara part), bukan durasinya. 2) Buat proses bisa dilanjutkan setelah mesin berhenti: resume memberi sekitar 6 part baik/jam, scrap hanya 0,1-1,3. 3) Untuk kerusakan frekuensi rendah, sediakan ruang WIP sekitar 54 part dan waktu pemulihan sekitar 3 jam.
+References
+[1] J. Banks, J. S. Carson, B. L. Nelson, and D. M. Nicol, Discrete-Event System Simulation, 5th ed. Upper Saddle River, NJ: Pearson, 2010.
+
+

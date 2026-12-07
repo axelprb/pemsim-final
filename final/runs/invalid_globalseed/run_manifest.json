@@ -1,0 +1,87 @@
+{
+  "created": "2026-12-07T10:54:46+07:00",
+  "host": "xeloooo",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.15",
+  "jaamsim": {
+    "path": "C:\\Users\\ACER\\Downloads\\setup_app\\JaamSim2026-05.exe",
+    "bytes": 18504192,
+    "sha256": "a04b224211a1b83a83c8051cd384dd7ed56bb062b1542c2a06602539e35f622d"
+  },
+  "settings": {
+    "replications": 50,
+    "GlobalSubstreamSeed": 2026,
+    "run_length_min": 100000.0
+  },
+  "experiments": {
+    "main": {
+      "config": "final/models/downtime_final.cfg",
+      "config_sha256": "08de147b81533dfb597799e04f3d1b92a7034f53e318b83d07ef575768cd6b18",
+      "command": "C:\\Users\\ACER\\Downloads\\setup_app\\JaamSim2026-05.exe C:\\Users\\ACER\\Downloads\\kuliah\\smt5\\pemsim\\tugas-bab13\\final\\models\\downtime_final.cfg -b -h",
+      "started": "2026-12-07T10:54:46+07:00",
+      "duration_s": 243.2,
+      "exit_code": 0,
+      "log_error_count": null,
+      "outputs": [
+        {
+          "file": "final/runs/raw/downtime_final.dat",
+          "bytes": 387806,
+          "sha256": "1d0f7f5b947e316dd5a4d61c95fb1c5bf813fa79e60662c498034e99abe1883a"
+        }
+      ]
+    },
+    "warmup": {
+      "config": "final/models/exp_warmup.cfg",
+      "config_sha256": "2bcab7fc413ed133bb0d9cdfcc8e39a38df846afc20ee3d554d889f27d7b37fd",
+      "command": "C:\\Users\\ACER\\Downloads\\setup_app\\JaamSim2026-05.exe C:\\Users\\ACER\\Downloads\\kuliah\\smt5\\pemsim\\tugas-bab13\\final\\models\\exp_warmup.cfg -b -h",
+      "started": "2026-12-07T10:58:50+07:00",
+      "duration_s": 115.1,
+      "exit_code": 0,
+      "log_error_count": null,
+      "outputs": [
+        {
+          "file": "final/runs/raw/exp_warmup.dat",
+          "bytes": 73247,
+          "sha256": "cf0b796a2d8158a1a3f65b538eda4419bd989ec80b9e89b9dc279f88b44db142"
+        }
+      ]
+    },
+    "trace": {
+      "config": "final/models/exp_trace_C_low.cfg",
+      "config_sha256": "291ef0aa7eac6e202578f841db95478654ede39ed74f2bdf58ab61a875e7bc36",
+      "command": "C:\\Users\\ACER\\Downloads\\setup_app\\JaamSim2026-05.exe C:\\Users\\ACER\\Downloads\\kuliah\\smt5\\pemsim\\tugas-bab13\\final\\models\\exp_trace_C_low.cfg -b -h",
+      "started": "2026-12-07T11:00:45+07:00",
+      "duration_s": 3.3,
+      "exit_code": 0,
+      "log_error_count": null,
+      "outputs": [
+        {
+          "file": "final/runs/raw/exp_trace_C_low.dat",
+          "bytes": 767,
+          "sha256": "1cc27e30798ebd28f3429cc80a4f445f79767c7d3ddc42d773dad4b26036eaab"
+        },
+        {
+          "file": "final/runs/raw/exp_trace_C_low-QTrace.log",
+          "bytes": 592775,
+          "sha256": "a37e7cb5522700758a6e4f1e6362fb61c822bf3a55fb661a3670bcecffc909c1"
+        }
+      ]
+    },
+    "repro": {
+      "config": "final/models/exp_repro.cfg",
+      "config_sha256": "c53ecb9af96e222b51b9451cda653a9eed0a0141bdf126284409398adf542c7f",
+      "command": "C:\\Users\\ACER\\Downloads\\setup_app\\JaamSim2026-05.exe C:\\Users\\ACER\\Downloads\\kuliah\\smt5\\pemsim\\tugas-bab13\\final\\models\\exp_repro.cfg -b -h",
+      "started": "2026-12-07T11:00:48+07:00",
+      "duration_s": 10.4,
+      "exit_code": 0,
+      "log_error_count": null,
+      "outputs": [
+        {
+          "file": "final/runs/raw/exp_repro.dat",
+          "bytes": 6527,
+          "sha256": "3a1440f848d06e48cb513eda6b9a8382c619a8f96d47b11d1e300afb53730941"
+        }
+      ]
+    }
+  }
+}

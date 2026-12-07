@@ -1,0 +1,46 @@
+=== sheet: One Trial (40x12)
+ | Example 2.2:  Random Service Times for an Information Service |  |  |  |  |  |  |  |  |  | 
+ | Click the button, or hit the F9 key, to recalculate the spreadsheet and generate a new trial. |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  | Frequency of Heads and Tails | 
+ | Service Time | Probability | Cumulative
+Probability |  | You may change the Example by changing any of the values with a green background. |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  | Bins | Frequency
+ |  |  |  |  |  |  |  |  |  | 3.0 | 7.0
+ | 3.0 | 0.3 | 0.3 |  |  |  |  |  |  | 6.0 | 11.0
+ | 6.0 | 0.45 | 0.75 |  |  |  |  |  |  | 10.0 | 7.0
+ | 10.0 | 0.25 | 1.0 |  |  |  |  |  |  |  | 
+ |  |  |  | Seed for Random Numbers  |  |  | 12345.0 |  |  |  | 
+ | Number of Callers =  |  | 25.0 |  |  |  |  |  |  |  | 
+ | Simulation Table |  |  |  |  | The "Reset Seed & Run" button sets the RN seed and generates a new trial using that seed. |  |  |  |  | 
+ | Step | Activity |  |  |  |  |  |  |  |  | 
+ | Caller | Service Time |  |  |  |  |  |  |  |  | 
+ | 1.0 | 6.0 |  |  |  |  |  |  |  |  | 
+ | 2.0 | 6.0 |  |  |  |  |  |  |  |  | 
+ | 3.0 | 10.0 |  |  |  |  |  |  |  |  | 
+ | 4.0 | 6.0 |  |  |  |  |  |  |  |  | 
+ | 5.0 | 6.0 |  |  |  |  |  |  |  |  | 
+ | 6.0 | 6.0 |  |  |  |  |  |  |  |  | 
+ | 7.0 | 10.0 |  |  |  |  |  |  |  |  | 
+ | 8.0 | 3.0 |  |  |  |  |  |  |  |  | 
+ | 9.0 | 3.0 |  |  |  |  |  |  |  |  | 
+ | 10.0 | 3.0 |  |  |  |  |  |  |  |  | 
+ | 11.0 | 10.0 |  |  |  |  |  |  |  |  | 
+ | 12.0 | 6.0 |  |  |  |  |  |  |  |  | 
+ | 13.0 | 6.0 |  |  |  |  |  |  |  |  | 
+ | 14.0 | 10.0 |  |  |  |  |  |  |  |  | 
+ | 15.0 | 3.0 |  |  |  |  |  |  |  |  | 
+ | 16.0 | 10.0 |  |  |  |  |  |  |  |  | 
+ | 17.0 | 6.0 |  |  |  |  |  |  |  |  | 
+ | 18.0 | 10.0 |  |  |  |  |  |  |  |  | 
+ | 19.0 | 6.0 |  |  |  |  |  |  |  |  | 
+ | 20.0 | 3.0 |  |  |  |  |  |  |  |  | 
+ | 21.0 | 10.0 |  |  |  |  |  |  |  |  | 
+ | 22.0 | 6.0 |  |  |  |  |  |  |  |  | 
+ | 23.0 | 3.0 |  |  |  |  |  |  |  |  | 
+ | 24.0 | 6.0 |  |  |  |  |  |  |  |  | 
+ | 25.0 | 3.0 |  |  |  |  |  |  |  |  | 
+=== sheet: Experiment (9x8)
+Experiment:  No Experiment for this Example |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 12345.0
+=== sheet: Explain (1x1)
+Explanation of Model Logic:

@@ -1,0 +1,75 @@
+{
+  "created": "2026-12-07T11:28:59+07:00",
+  "host": "xeloooo",
+  "jaamsim": {
+    "path": "C:\\Users\\ACER\\Downloads\\setup_app\\JaamSim2026-05.exe",
+    "bytes": 18504192,
+    "sha256": "a04b224211a1b83a83c8051cd384dd7ed56bb062b1542c2a06602539e35f622d"
+  },
+  "experiments": {
+    "14a": {
+      "config": "final/models/press_final_14a.cfg",
+      "config_sha256": "fdb047a473b254eb7075ec184f5b8ebfb58be3cd9a317a9f7f917b67399d9c43",
+      "command": "C:\\Users\\ACER\\Downloads\\setup_app\\JaamSim2026-05.exe C:\\Users\\ACER\\Downloads\\kuliah\\smt5\\pemsim\\tugas-bab13\\final\\models\\press_final_14a.cfg -b -h",
+      "started": "2026-12-07T11:28:59+07:00",
+      "duration_s": 51.6,
+      "exit_code": 0,
+      "log_error_count": 0,
+      "outputs": [
+        {
+          "file": "final/runs/raw/press_final_14a.dat",
+          "bytes": 12465,
+          "sha256": "480b728887454d2e0d30eca2943e584a8701329a4abdbf0b77fa7da934a1088c"
+        }
+      ]
+    },
+    "14b": {
+      "config": "final/models/press_final_14b.cfg",
+      "config_sha256": "15d94c319cb55a9811af6e7b5f6243b5571bd577894b64e3f152fac74fc8136a",
+      "command": "C:\\Users\\ACER\\Downloads\\setup_app\\JaamSim2026-05.exe C:\\Users\\ACER\\Downloads\\kuliah\\smt5\\pemsim\\tugas-bab13\\final\\models\\press_final_14b.cfg -b -h",
+      "started": "2026-12-07T11:29:51+07:00",
+      "duration_s": 645.4,
+      "exit_code": 0,
+      "log_error_count": 0,
+      "outputs": [
+        {
+          "file": "final/runs/raw/press_final_14b.dat",
+          "bytes": 78476,
+          "sha256": "201fc7d6c550496d932a8deb25cc53b81b723aaef746e82cf9da592520675a18"
+        }
+      ]
+    },
+    "14c": {
+      "config": "final/models/press_final_14c.cfg",
+      "config_sha256": "93022542f922efe84d23aff11a3dac43108f4eb78bd44f527d9add7dfdb61bb1",
+      "command": "C:\\Users\\ACER\\Downloads\\setup_app\\JaamSim2026-05.exe C:\\Users\\ACER\\Downloads\\kuliah\\smt5\\pemsim\\tugas-bab13\\final\\models\\press_final_14c.cfg -b -h",
+      "started": "2026-12-07T11:29:51+07:00",
+      "duration_s": 503.3,
+      "exit_code": 0,
+      "log_error_count": 0,
+      "outputs": [
+        {
+          "file": "final/runs/raw/press_final_14c.dat",
+          "bytes": 55898,
+          "sha256": "c22257f834835e07c1e393d9712c20381964f1c56f67fc1a89179d8ffeed075b"
+        }
+      ]
+    },
+    "repro": {
+      "config": "final/models/press_repro_14b.cfg",
+      "config_sha256": "388143b12afc655f09d8d22d64e96ba0650131af9a85bf97319d2d154d0bdc17",
+      "command": "C:\\Users\\ACER\\Downloads\\setup_app\\JaamSim2026-05.exe C:\\Users\\ACER\\Downloads\\kuliah\\smt5\\pemsim\\tugas-bab13\\final\\models\\press_repro_14b.cfg -b -h",
+      "started": "2026-12-07T11:29:51+07:00",
+      "duration_s": 27.6,
+      "exit_code": 0,
+      "log_error_count": 0,
+      "outputs": [
+        {
+          "file": "final/runs/raw/press_repro_14b.dat",
+          "bytes": 5075,
+          "sha256": "27b3621cb7954a5f111a4154367cd613dd2bd65172fd4480b105f83b297ccce9"
+        }
+      ]
+    }
+  }
+}

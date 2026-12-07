@@ -1,0 +1,29 @@
+=== sheet: One Trial (24x12)
+ | Example 2.1:  Coin Tossing (with 4 Solutions) |  |  |  |  |  |  |  |  |  | 
+ | Click the button, or hit the F9 key, to recalculate the spreadsheet and generate a new trial. |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  | Frequency of Heads and Tails | 
+ | Coin | Probability | Cumulative
+Probability |  | You may change the Example by changing any of the values with a green background. |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  | Bins | Frequency
+ |  |  |  |  |  |  |  |  |  | H | 5.0
+ | Head | 0.5 | 0.5 |  |  |  |  |  |  | T | 5.0
+ | Tail | 0.5 | 1.0 |  |  |  |  |  |  |  | 
+ |  |  |  | Seed for Random Numbers  |  |  | 12345.0 |  |  | Reset Seed sets the RN seed. then runs a new trial. | 
+ | Number of Tosses =  |  |  | 10.0 |  |  |  |  |  |  | 
+ |  | Solution #1A |  | Solution #1B |  | Solution #2A |  | Solution #2B |  | NOTE: Solution #2B is the recommended solution. | 
+ | Toss | RAND( ) | Solution using RN from Col C | Solution using RAND( ) | Toss | Rnd01( ) | Solution using RN from Col G | Solution using Rnd01( ) |  |  | 
+ | 1.0 | 0.5752684412760891 | T | T | 1.0 | 0.9871113896369934 | T | T |  |  | 
+ | 2.0 | 0.3809554975502776 | H | T | 2.0 | 0.022559762001037598 | H | H |  |  | 
+ | 3.0 | 0.4242103277158691 | H | T | 3.0 | 0.0008355975151062012 | H | T |  |  | 
+ | 4.0 | 0.8917842259777737 | T | T | 4.0 | 0.2127685546875 | H | T |  |  | 
+ | 5.0 | 0.9809266324433334 | T | T | 5.0 | 0.8586159348487854 | T | H |  |  | 
+ | 6.0 | 0.5064422767164691 | T | H | 6.0 | 0.5503362417221069 | T | T |  |  | 
+ | 7.0 | 0.8663369428038608 | T | H | 7.0 | 0.5243729948997498 | T | H |  |  | 
+ | 8.0 | 0.7543687007374813 | T | T | 8.0 | 0.8884351253509521 | T | H |  |  | 
+ | 9.0 | 0.06858192054788081 | H | T | 9.0 | 0.21111184358596802 | H | T |  |  | 
+ | 10.0 | 0.3020931936585427 | H | T | 10.0 | 0.7680426836013794 | T | H |  |  | 
+=== sheet: Experiment (9x8)
+Experiment:  No Experiment for this Example |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 12345.0
+=== sheet: Explain (1x1)
+Explanation of Model Logic:

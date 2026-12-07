@@ -1,0 +1,37 @@
+Case-freq.,Policy,Lq,W (min),Service compl. (min),Good parts / h,% scrapped
+A-Low,Resume,2.31,30.5,7.50,6.02,0.0
+A-Low,Reprocess,2.31,30.5,7.50,6.02,0.0
+A-Low,Scrap,2.31,30.5,7.50,6.02,0.0
+A-High,Resume,2.31,30.5,7.50,6.02,0.0
+A-High,Reprocess,2.31,30.5,7.50,6.02,0.0
+A-High,Scrap,2.31,30.5,7.50,6.02,0.0
+B-Low,Resume,3.28,40.7,8.00,6.02,0.0
+B-Low,Reprocess,3.28,40.7,8.00,6.02,0.0
+B-Low,Scrap,3.28,40.7,8.00,6.02,0.0
+B-High,Resume,3.28,40.7,8.00,6.02,0.0
+B-High,Reprocess,3.28,40.7,8.00,6.02,0.0
+B-High,Scrap,3.28,40.7,8.00,6.02,0.0
+C-Low,Resume,4.38,51.6,7.90,6.02,0.0
+C-Low,Reprocess,4.32,50.6,7.89,6.02,0.0
+C-Low,Scrap,4.06,47.9,7.45,5.97,0.7
+C-High,Resume,3.00,37.8,7.88,6.02,0.0
+C-High,Reprocess,2.81,35.4,7.82,6.01,0.0
+C-High,Scrap,0.03,1.9,1.57,1.26,79.1
+D-Low,Resume,3.31,40.9,7.86,6.01,0.0
+D-Low,Reprocess,3.23,39.7,7.86,6.02,0.0
+D-Low,Scrap,3.12,38.6,7.45,5.97,0.7
+D-High,Resume,3.00,37.8,7.88,6.02,0.0
+D-High,Reprocess,2.78,35.1,7.82,6.01,0.0
+D-High,Scrap,0.01,0.9,0.71,0.85,85.9
+E-Low,Resume,0.50,12.5,7.50,6.00,0.0
+E-Low,Reprocess,0.50,12.5,7.50,6.00,0.0
+E-Low,Scrap,0.50,12.5,7.50,6.00,0.0
+E-High,Resume,0.00,7.9,7.87,6.00,0.0
+E-High,Reprocess,5000 (growing),∞ (unstable),-,0.00,0.0
+E-High,Scrap,0.00,-,-,0.00,100.0
+F-Low,Resume,1.29,20.8,7.89,6.00,0.0
+F-Low,Reprocess,1.42,21.7,7.92,6.00,0.0
+F-Low,Scrap,1.20,19.5,7.50,5.95,0.8
+F-High,Resume,0.00,7.9,7.87,6.00,0.0
+F-High,Reprocess,4427 (growing),∞ (unstable),86.75,0.69,0.0
+F-High,Scrap,0.00,7.5,7.50,0.14,97.7

@@ -1,0 +1,137 @@
+=== sheet: One Trial (36x13)
+ | Example 2.9P:  Proposed Bearing Replacement Policy, a Reliability Problem |  |  |  |  |  |  |  |  |  |  | 
+ | Click the button to recalculate the spreadsheet and generate a new trial. |  |  |  |  |  |  |  |  |  |  | 
+ | Distribution of Bearing-Life |  |  |  |  |  |  |  |  |  |  | 
+ | Bearing Life | Probability | Cumulative Probability |  | Distribution of Delay Time |  |  |  | General Parameters |  |  | 
+ |  |  |  |  | Delay Time | Probability | Cumulative Probability |  | Bearing Cost |  | 32.0 | per unit
+ | 1000.0 | 0.1 | 0.1 |  |  |  |  |  | Delay Cost |  | 10.0 | per minute
+ | 1100.0 | 0.13 | 0.23 |  | 5.0 | 0.6 | 0.6 |  | Downtime Cost |  | 10.0 | per minute
+ | 1200.0 | 0.25 | 0.48 |  | 10.0 | 0.3 | 0.8999999999999999 |  | Repairperson Cost |  | 30.0 | per hour
+ | 1300.0 | 0.13 | 0.61 |  | 15.0 | 0.1 | 0.9999999999999999 |  | Repair Time per Set |  | 40.0 | minutes
+ | 1400.0 | 0.09 | 0.7 |  |  |  |  |  |  |  |  | 
+ | 1500.0 | 0.12 | 0.82 |  |  |  |  |  |  |  |  | 
+ | 1600.0 | 0.02 | 0.84 |  |  |  |  |  |  |  |  | 
+ | 1700.0 | 0.06 | 0.8999999999999999 |  |  |  |  |  |  |  |  | 
+ | 1800.0 | 0.05 | 0.95 |  |  |  |  |  |  |  |  | 
+ | 1900.0 | 0.05 | 1.0 |  | Seed for Random Numbers  |  |  | 12345.0 |  |  |  | 
+ | Simulation Table |  |  |  |  |  |  |  |  |  |  | 
+ | Step | Bearing 1 | Bearing 2 | Bearing 3 | First Failure (Hours) |  |  | Costs |  |  |  | 
+ |  | Life 
+(Hours) | Life 
+(Hours) | Life 
+(Hours) |  | Delay (minutes) |  | Total Number Bearings |  |  | 45.0 | 
+ |  |  |  |  |  |  |  | Total Delay Time (minutes) |  |  | 95.0 | 
+ | 1.0 | 1400.0 | 1200.0 | 1200.0 | 1200.0 | 5.0 |  | Total Repair Time (minutes) |  |  | 600.0 | 
+ | 2.0 | 1100.0 | 1500.0 | 1200.0 | 1100.0 | 10.0 |  | Cost of Bearings |  |  | 1440.0 | 
+ | 3.0 | 1400.0 | 1200.0 | 1100.0 | 1100.0 | 5.0 |  | Cost of Delay Time |  |  | 950.0 | 
+ | 4.0 | 1100.0 | 1000.0 | 1200.0 | 1000.0 | 5.0 |  | Cost of Downtime During Repair |  |  | 6000.0 | 
+ | 5.0 | 1900.0 | 1800.0 | 1500.0 | 1500.0 | 10.0 |  |  |  |  |  | 
+ | 6.0 | 1300.0 | 1900.0 | 1000.0 | 1000.0 | 10.0 |  | Cost of Repairpersons |  |  | 300.0 | 
+ | 7.0 | 1900.0 | 1900.0 | 1300.0 | 1300.0 | 5.0 |  | TOTAL COST |  |  | 8690.0 | 
+ | 8.0 | 1000.0 | 1300.0 | 1000.0 | 1000.0 | 5.0 |  | TOTAL COST per 10,000 Bearing-Hours |  |  | 3329.5019157088122 | 
+ | 9.0 | 1300.0 | 1200.0 | 1700.0 | 1200.0 | 5.0 |  |  |  |  |  | 
+ | 10.0 | 1300.0 | 1500.0 | 1300.0 | 1300.0 | 5.0 |  | Cumulative Life (Hours) |  |  |  | 
+ | 11.0 | 1500.0 | 1400.0 | 1000.0 | 1000.0 | 5.0 |  | Bearing 1 |  |  | 17400.0 | 
+ | 12.0 | 1200.0 | 1600.0 | 1500.0 | 1200.0 | 10.0 |  | Bearing 2 |  |  | 17400.0 | 
+ | 13.0 | 1500.0 | 1400.0 | 1900.0 | 1400.0 | 5.0 |  | Bearing 3 |  |  | 17400.0 | 
+ | 14.0 | 1000.0 | 1000.0 | 1500.0 | 1000.0 | 5.0 |  | Total Life (Hours) |  |  | 52200.0 | 
+ | 15.0 | 1100.0 | 1200.0 | 1200.0 | 1100.0 | 5.0 |  |  |  |  |  | 
+ | TOTALS |  |  |  | 17400.0 | 95.0 |  |  |  |  |  | 
+=== sheet: Experiment (50x11)
+Experiment:  Repeated Trials of the Proposed Bearing Replacement Policy |  |  |  |  |  |  |  |  |  | 
+Number of Trials: |  | 40.0 |  |  |  |  |  |  | You may change any value that is this color (green). | 
+Link to Measure of Performance (Sample Values): |  |  |  |  |  |  |  |  | Then click on Run Experiment. | 
+Name of Measure: |  |  | Link |  |  |  |  |  | This cell is linked to the output of a trial, and is | 
+Total Cost per 20,000 Hours |  |  | 3329.5019157088122 |  |  |  |  |  | the source of the data in Column B under Total Cost per 20,000 Hours. | 
+ |  |  |  | Click on Run Experiment to generate 40 trials, and to create |  |  |  |  |  | 
+ | Total Cost per 20,000 Hours |  |  | a histogram to show the distribution of the 40 samples of Total Cost per 20,000 Hours. |  |  |  |  |  | 
+Trial |  |  | Bins | Frequency |  |  | Seed for Random Numbers  |  |  | 12345.0
+1.0 | 3406.13 |  | 3000.0 | 0.0 |  |  |  |  |  | 
+2.0 | 3468.25 |  | 3100.0 | 0.0 |  |  |  |  |  | 
+3.0 | 3428.01 |  | 3200.0 | 1.0 |  |  |  |  |  | 
+4.0 | 3527.78 |  | 3300.0 | 2.0 |  |  |  |  |  | 
+5.0 | 3367.82 |  | 3400.0 | 9.0 |  |  |  |  |  | 
+6.0 | 3406.98 |  | 3500.0 | 17.0 |  |  |  |  |  | 
+7.0 | 3446.39 |  | 3600.0 | 8.0 |  |  |  |  |  | 
+8.0 | 3463.6 |  | 3700.0 | 3.0 |  |  |  |  |  | 
+9.0 | 3587.3 |  | 3800.0 | 0.0 |  |  |  |  |  | 
+10.0 | 3526.63 |  | 3900.0 | 0.0 |  |  |  |  |  | 
+11.0 | 3348.23 |  | 4000.0 | 0.0 |  |  |  |  |  | 
+12.0 | 3348.57 |  | >4000 | 0.0 |  |  |  |  |  | 
+13.0 | 3115.86 |  |  |  |  |  |  |  |  | 
+14.0 | 3237.04 |  | Total =  | 40.0 |  |  |  |  |  | 
+15.0 | 3329.55 |  |  |  |  |  |  |  |  | 
+16.0 | 3329.59 |  |  |  |  |  |  |  |  | 
+17.0 | 3530.12 |  | Average | 3441.1275 |  |  |  |  |  | 
+18.0 | 3387.28 |  | Median | 3444.44 |  |  |  |  |  | 
+19.0 | 3444.44 |  |  |  |  |  |  |  |  | 
+20.0 | 3444.44 |  | Minimum | 3115.86 |  |  |  |  |  | 
+21.0 | 3387.28 |  | Maximum | 3654.47 |  |  |  |  |  | 
+22.0 | 3591.92 |  |  |  |  |  |  |  |  | 
+23.0 | 3408.73 |  |  |  |  |  |  |  |  | 
+24.0 | 3236.5 |  |  |  |  |  |  |  |  | 
+25.0 | 3467.46 |  |  |  |  |  |  |  |  | 
+26.0 | 3646.83 |  |  |  |  |  |  |  |  | 
+27.0 | 3368.22 |  |  |  |  |  |  |  |  | 
+28.0 | 3489.02 |  |  |  |  |  |  |  |  | 
+29.0 | 3445.09 |  | NOTE:  Bin 2 is all values <= 3100 and > 3000. |  |  |  |  |  |  | 
+30.0 | 3613.82 |  |            Bin 3 is all values <= 3200 and > 3100. |  |  |  |  |  |  | 
+31.0 | 3445.09 |  | Frequency counts the number of trials falling in the associated bin. |  |  |  |  |  |  | 
+32.0 | 3654.47 |  | For the Bearing Replacement model, each trial consists of a simulation of 45 bearings. |  |  |  |  |  |  | 
+33.0 | 3444.44 |  | The experiment consists of 40 trials. |  |  |  |  |  |  | 
+34.0 | 3465.89 |  |  |  |  |  |  |  |  | 
+35.0 | 3530.12 |  |  |  |  |  |  |  |  | 
+36.0 | 3573.17 |  |  |  |  |  |  |  |  | 
+37.0 | 3424.24 |  |  |  |  |  |  |  |  | 
+38.0 | 3573.17 |  |  |  |  |  |  |  |  | 
+39.0 | 3406.13 |  |  |  |  |  |  |  |  | 
+40.0 | 3329.5 |  |  |  |  |  |  |  |  | 
+=== sheet: Explain (30x17)
+ | Explanation of Model Logic: |  |  |  |  |  |  |  |  |  |  |  | 
+ | Note the differences in the Cost Calculation between the Current and Proposed Bearing Replacement Policy:
+
+What are the differences?  How were the formulas changed to work for the proposed policy? |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  | Special Formatting:  
+When you don't want to display a zero value:
+Click on the menu item Format/Cells and choose the Number tab.  Then select the Category called "Accounting" and the following:
+Decimal places:  0  (zero)
+Symbol:    None  (you don't want a $ sign or any other symbol
+
+To see an example of this format, look at the 3 cells to the right which have values of -1, 0 and 1 respectively.  For many simulation applications, we will not have negative values.  This format displays a zero (0) value as a dash or minus sign ("-"), positive numbers in the usual way, and negative values in parentheses.
+
+If you select one of those 3 cells above and click on Format/Cells, you will see the chosen Accounting format.  While the format dialog is open, click on the Custom category and you will see the actual format commands for that particular Accounting format.  Look closely and you will see the "-" which is the format for a 0 (zero) value.  If you wished, you could modify this format  and make a zero appear as a blank.  (Modifying an existing custom format does not change it; rather, it creates a new custom format.)  
+
+The example on the right has a custom format. |  |  |  | 
+ | How to generate random values:
+For demand and lead time, the solution uses the VB function "Discrete" supplied in this workbook.  To see an example, look at the formula in cells F18 and J22.  To see the Visual Basic code, enter alt+F11 or click Tools/Macro/Visual Basic Editor on the menu.
+How to use it:     Discrete(Range for Cumul Prob,  Range for Values) |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  | What you can do:
+
+You can change any of the data items that are green.
+That is, you can change the problem by changing the input data and observing the consequences. |  |  |  | 
+=== sheet: Example Report (33x12)
+ | How to Save a Copy of the Simulation Table for a Homework Report |  |  |  |  |  |  |  |  |  | 
+ | In Excel, almost anything you do causes the Simulation Table to re-compute, causing all the numbers to change.  This happens simply because the Simulation Table has lots of formulas and some of the formulas depend on random values from the RAND() function or VBA code that uses the VB RND() function (which generates a random value between 0 and 1.
+This doesn't make for happy campers when you're trying to complete a homework assignment or write a report.  To prevent this and get a nice-looking copy of a representative Simulation Table, follow the instructions below. |  |  |  |  |  |  |  |  |  | 
+ | Copy the Simulation Table.  Then use Paste Special (on the Edit menu) 3 times, first to paste values, second to paste format and third to paste column width.  Doing it that way gets you the following nice table of values (no formulas) which will not change values every time you sneeze: |  |  |  |  |  |  |  |  |  | 
+ |  | Bearing 1 | Bearing 2 | Bearing 3 | First Failure (Hours) |  |  | Costs |  |  | 
+ |  | Life 
+(Hours) | Life 
+(Hours) | Life 
+(Hours) |  | Delay (minutes) |  | Total Number Bearings |  |  | 45.0
+ |  |  |  |  |  |  |  | Total Delay Time (minutes) |  |  | 90.0
+ | 1.0 | 1800.0 | 1300.0 | 1700.0 | 1300.0 | 5.0 |  | Total Repair Time (minutes) |  |  | 600.0
+ | 2.0 | 1500.0 | 1500.0 | 1400.0 | 1400.0 | 5.0 |  | Cost of Bearings |  |  | 720.0
+ | 3.0 | 1200.0 | 1400.0 | 1100.0 | 1100.0 | 5.0 |  | Cost of Delay Time |  |  | 450.0
+ | 4.0 | 1700.0 | 1200.0 | 1200.0 | 1200.0 | 5.0 |  | Cost of Downtime During Repair |  |  | 3000.0
+ | 5.0 | 1100.0 | 1100.0 | 1200.0 | 1100.0 | 5.0 |  |  |  |  | 
+ | 6.0 | 1100.0 | 1700.0 | 1400.0 | 1100.0 | 5.0 |  | Cost of Repairpersons |  |  | 150.0
+ | 7.0 | 1400.0 | 1300.0 | 1400.0 | 1300.0 | 15.0 |  | TOTAL COST |  |  | 4320.0
+ | 8.0 | 1700.0 | 1200.0 | 1100.0 | 1100.0 | 5.0 |  | TOTAL COST per 10,000 Bearing-Hours |  |  | 832.3699421965317
+ | 9.0 | 1300.0 | 1900.0 | 1900.0 | 1300.0 | 5.0 |  |  |  |  | 
+ | 10.0 | 1200.0 | 1000.0 | 1300.0 | 1000.0 | 5.0 |  | Cumulative Life (Hours) |  |  | 
+ | 11.0 | 1200.0 | 1000.0 | 1400.0 | 1000.0 | 5.0 |  | Bearing 1 |  |  | 17300.0
+ | 12.0 | 1200.0 | 1200.0 | 1200.0 | 1200.0 | 10.0 |  | Bearing 2 |  |  | 17300.0
+ | 13.0 | 1200.0 | 1900.0 | 1200.0 | 1200.0 | 5.0 |  | Bearing 3 |  |  | 17300.0
+ | 14.0 | 1000.0 | 1400.0 | 1000.0 | 1000.0 | 5.0 |  | Total Life (Hours) |  |  | 51900.0
+ | 15.0 | 1000.0 | 1000.0 | 1700.0 | 1000.0 | 5.0 |  |  |  |  | 

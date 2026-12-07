@@ -1,0 +1,78 @@
+--- slide 1
+Lecture 7
+Simulation of a Telephone System
+--- slide 2
+2
+Objectives
+Process a given number of calls and determine what proportions are 
+	successfully completed 
+	blocked or
+	found to be busy calls
+--- slide 3
+3
+The system has a number of telephones (6 are shown) connected to a switchboard by lines.
+The switchboard has a number of links which can be used to connect any two lines, subject to the condition that only one connection at a time can be made to each line.
+The system is lost call system.
+      	i) A call is lost, if the called party is engaged, then it is a busy call.
+      	ii) A call may be lost if no link is available, it is blocked call. 
+Objectives
+--- slide 4
+4
+LINES
+--- slide 5
+5
+Each call is a separate entity having attributes
+                     a) Source
+                     b) Destination
+                     c) Length, and
+                     d) the time at which call finished
+0  represents  Free
+1  represents Busy
+To keep track of event, a number representing clock time is included. At present 1035(time unit)
+To generate the arrival of call, a record is kept of the time the next call is due to arrive.
+The set of numbers within the main box of figure records the state of the system at time 1035.
+There are two activities causing events:
+       i) New calls arrive
+       ii) Existing calls vanish
+Maximum link 3 and 2 is in use 
+Situation
+--- slide 6
+6
+--- slide 7
+2
+7
+--- slide 8
+8
+--- slide 9
+9
+--- slide 10
+10
+1140
+--- slide 11
+11
+--- slide 12
+12
+1
+1099
+0
+0
+84
+43
+--- slide 13
+13
+0
+0
+0
+0
+0
+1140
+44
+85
+--- slide 14
+14
+Termination of simulation
+After processing a given number of calls, or
+Until a certain time has elapsed.
+--- slide 15
+15
+THANK YOU

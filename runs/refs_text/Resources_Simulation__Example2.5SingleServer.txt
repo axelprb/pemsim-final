@@ -1,0 +1,175 @@
+=== sheet: One Trial (122x12)
+ | Example 2.5:  Single-Channel Queue |  |  |  |  |  |  |  |  |  | 
+ | Click the button, or hit the F9 key, to recalculate the spreadsheet and generate a new trial. |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  | Time Customer Waits in Queue | 
+ | Service
+Times
+(Minutes) | Probability | Cumulative
+Probability |  |  | Interarrival Times
+(minutes) |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  | Bins | Frequency
+ |  |  |  |  |  | Minimum | 1.0 |  |  | 0.0 | 54.0
+ | 1.0 | 0.1 | 0.1 |  |  | Maximum | 8.0 |  |  | 2.0 | 14.0
+ | 2.0 | 0.2 | 0.30000000000000004 |  |  |  |  |  |  | 4.0 | 20.0
+ | 3.0 | 0.3 | 0.6000000000000001 |  | You may change the Example by changing any of the values with a green background. |  |  |  |  | 6.0 | 8.0
+ | 4.0 | 0.25 | 0.8500000000000001 |  |  |  |  |  |  | 8.0 | 2.0
+ | 5.0 | 0.1 | 0.9500000000000001 |  |  |  |  |  |  | 10.0 | 1.0
+ | 6.0 | 0.05 | 1.0 |  |  |  |  |  |  | 12.0 | 1.0
+ |  |  |  | Seed for Random Numbers  |  |  | 12345.0 |  |  | 14.0 | 0.0
+ |  |  |  |  |  |  |  |  |  | 16.0 | 0.0
+ | TOTALS | 420.0 |  | 320.0 |  | 163.0 |  | 483.0 | 106.0 | >16 | 0.0
+ | AVERAGES | 4.242424242424242 |  | 3.2 |  | 1.63 |  | 4.83 |  |  | 
+ | Number of Customers =  |  |  | 100.0 |  |  |  |  |  |  | 
+ | Simulation Table |  |  |  |  |  |  |  |  |  | 
+ | Step | Activity | Clock | Activity | Clock | Output | Clock | Output | Output |  | 
+ | Customer | Interarrival
+Time
+(Minutes) | Arrival Time | Service
+Time
+(Minutes) | Time
+Service
+Begins | Waiting Time
+in Queue
+(Minutes) | Time 
+Service
+Ends | Time Customer
+Spends in System
+(Minutes) | Idle Time
+of Server
+(Minutes) |  | 
+ | 1.0 |  | 0.0 | 2.0 | 0.0 | 0.0 | 2.0 | 2.0 |  |  | 
+ | 2.0 | 5.0 | 5.0 | 2.0 | 5.0 | 0.0 | 7.0 | 2.0 | 3.0 |  | 
+ | 3.0 | 5.0 | 10.0 | 4.0 | 10.0 | 0.0 | 14.0 | 4.0 | 3.0 |  | 
+ | 4.0 | 4.0 | 14.0 | 4.0 | 14.0 | 0.0 | 18.0 | 4.0 | 0.0 |  | 
+ | 5.0 | 2.0 | 16.0 | 3.0 | 18.0 | 2.0 | 21.0 | 5.0 | 0.0 |  | 
+ | 6.0 | 8.0 | 24.0 | 2.0 | 24.0 | 0.0 | 26.0 | 2.0 | 3.0 |  | 
+ | 7.0 | 7.0 | 31.0 | 3.0 | 31.0 | 0.0 | 34.0 | 3.0 | 5.0 |  | 
+ | 8.0 | 8.0 | 39.0 | 5.0 | 39.0 | 0.0 | 44.0 | 5.0 | 5.0 |  | 
+ | 9.0 | 5.0 | 44.0 | 1.0 | 44.0 | 0.0 | 45.0 | 1.0 | 0.0 |  | 
+ | 10.0 | 2.0 | 46.0 | 6.0 | 46.0 | 0.0 | 52.0 | 6.0 | 1.0 |  | 
+ | 11.0 | 1.0 | 47.0 | 4.0 | 52.0 | 5.0 | 56.0 | 9.0 | 0.0 |  | 
+ | 12.0 | 4.0 | 51.0 | 3.0 | 56.0 | 5.0 | 59.0 | 8.0 | 0.0 |  | 
+ | 13.0 | 8.0 | 59.0 | 2.0 | 59.0 | 0.0 | 61.0 | 2.0 | 0.0 |  | 
+ | 14.0 | 5.0 | 64.0 | 2.0 | 64.0 | 0.0 | 66.0 | 2.0 | 3.0 |  | 
+ | 15.0 | 8.0 | 72.0 | 3.0 | 72.0 | 0.0 | 75.0 | 3.0 | 6.0 |  | 
+ | 16.0 | 2.0 | 74.0 | 3.0 | 75.0 | 1.0 | 78.0 | 4.0 | 0.0 |  | 
+ | 17.0 | 1.0 | 75.0 | 4.0 | 78.0 | 3.0 | 82.0 | 7.0 | 0.0 |  | 
+ | 18.0 | 3.0 | 78.0 | 3.0 | 82.0 | 4.0 | 85.0 | 7.0 | 0.0 |  | 
+ | 19.0 | 8.0 | 86.0 | 5.0 | 86.0 | 0.0 | 91.0 | 5.0 | 1.0 |  | 
+ | 20.0 | 5.0 | 91.0 | 5.0 | 91.0 | 0.0 | 96.0 | 5.0 | 0.0 |  | 
+ | 21.0 | 1.0 | 92.0 | 2.0 | 96.0 | 4.0 | 98.0 | 6.0 | 0.0 |  | 
+ | 22.0 | 3.0 | 95.0 | 3.0 | 98.0 | 3.0 | 101.0 | 6.0 | 0.0 |  | 
+ | 23.0 | 5.0 | 100.0 | 4.0 | 101.0 | 1.0 | 105.0 | 5.0 | 0.0 |  | 
+ | 24.0 | 2.0 | 102.0 | 6.0 | 105.0 | 3.0 | 111.0 | 9.0 | 0.0 |  | 
+ | 25.0 | 5.0 | 107.0 | 3.0 | 111.0 | 4.0 | 114.0 | 7.0 | 0.0 |  | 
+ | 26.0 | 7.0 | 114.0 | 4.0 | 114.0 | 0.0 | 118.0 | 4.0 | 0.0 |  | 
+ | 27.0 | 6.0 | 120.0 | 3.0 | 120.0 | 0.0 | 123.0 | 3.0 | 2.0 |  | 
+ | 28.0 | 8.0 | 128.0 | 6.0 | 128.0 | 0.0 | 134.0 | 6.0 | 5.0 |  | 
+ | 29.0 | 1.0 | 129.0 | 4.0 | 134.0 | 5.0 | 138.0 | 9.0 | 0.0 |  | 
+ | 30.0 | 6.0 | 135.0 | 5.0 | 138.0 | 3.0 | 143.0 | 8.0 | 0.0 |  | 
+ | 31.0 | 8.0 | 143.0 | 2.0 | 143.0 | 0.0 | 145.0 | 2.0 | 0.0 |  | 
+ | 32.0 | 7.0 | 150.0 | 4.0 | 150.0 | 0.0 | 154.0 | 4.0 | 5.0 |  | 
+ | 33.0 | 7.0 | 157.0 | 4.0 | 157.0 | 0.0 | 161.0 | 4.0 | 3.0 |  | 
+ | 34.0 | 8.0 | 165.0 | 2.0 | 165.0 | 0.0 | 167.0 | 2.0 | 4.0 |  | 
+ | 35.0 | 1.0 | 166.0 | 1.0 | 167.0 | 1.0 | 168.0 | 2.0 | 0.0 |  | 
+ | 36.0 | 1.0 | 167.0 | 1.0 | 168.0 | 1.0 | 169.0 | 2.0 | 0.0 |  | 
+ | 37.0 | 2.0 | 169.0 | 1.0 | 169.0 | 0.0 | 170.0 | 1.0 | 0.0 |  | 
+ | 38.0 | 4.0 | 173.0 | 2.0 | 173.0 | 0.0 | 175.0 | 2.0 | 3.0 |  | 
+=== sheet: Experiment (60x15)
+Experiment:  Repeated Trials of the Single-Channel Queue |  |  |  |  |  |  |  |  |  |  |  |  | 
+Number of Trials: |  | 50.0 |  |  |  |  |  |  | You may change any value in green and re-run the experiment. |  |  |  | 
+Link to Measure of Performance (Sample Values): |  |  |  |  |  |  |  |  | After making changes, click on Run Experiment. |  |  |  | 
+Name of Measure: |  |  | Link |  |  |  |  |  | This cell is linked to the output of a trial, and is |  |  |  | 
+Avg. Cust. Waiting Time |  |  | 1.14 |  |  |  |  |  | the source of the data in Column B under Avg. Cust. Waiting Time. |  |  |  | 
+ |  |  |  | Click on Run Experiment to generate 50 trials, and to create a histogram |  |  |  |  |  |  |  |  | 
+ |  |  |  | to show the distribution of the 50 samples of Avg. Cust. Waiting Time. |  |  |  |  |  |  |  |  | 
+Response Table |  |  | Multi-Trial Summary |  |  |  |  |  |  |  | Seed for Random Numbers  |  | 
+Trial | Avg. Cust. Waiting Time |  | Bins | Frequency |  |  |  |  |  |  |  |  | 
+1.0 | 1.63 |  | 0.0 | 0.0 |  |  |  |  |  |  |  |  | 
+2.0 | 1.48 |  | 0.5 | 1.0 |  |  |  |  |  |  |  |  | 
+3.0 | 1.32 |  | 1.0 | 10.0 |  |  |  |  |  |  |  |  | 
+4.0 | 1.39 |  | 1.5 | 22.0 |  |  |  |  |  |  |  |  | 
+5.0 | 1.32 |  | 2.0 | 15.0 |  |  |  |  |  |  |  |  | 
+6.0 | 2.62 |  | 2.5 | 1.0 |  |  |  |  |  |  |  |  | 
+7.0 | 1.1 |  | 3.0 | 1.0 |  |  |  |  |  |  |  |  | 
+8.0 | 1.04 |  | 3.5 | 0.0 |  |  |  |  |  |  |  |  | 
+9.0 | 2.49 |  | 4.0 | 0.0 |  |  |  |  |  |  |  |  | 
+10.0 | 0.93 |  | 4.5 | 0.0 |  |  |  |  |  |  |  |  | 
+11.0 | 0.98 |  | >4.5 | 0.0 |  |  |  |  |  |  |  |  | 
+12.0 | 1.62 |  |  |  |  |  |  |  |  |  |  |  | 
+13.0 | 1.36 |  | Average | 1.3226000000000002 |  |  |  |  |  |  |  |  | 
+14.0 | 1.01 |  | Median | 1.2850000000000001 |  |  |  |  |  |  |  |  | 
+15.0 | 1.88 |  |  |  |  |  |  |  |  |  |  |  | 
+16.0 | 1.55 |  | Minimum | 0.46 |  |  |  |  |  |  |  |  | 
+17.0 | 1.19 |  | Maximum | 2.62 |  |  |  |  |  |  |  |  | 
+18.0 | 0.83 |  |  |  |  |  |  |  |  |  |  |  | 
+19.0 | 1.28 |  |  |  |  |  |  |  |  |  |  |  | 
+20.0 | 1.61 |  |  |  |  |  |  |  |  |  |  |  | 
+21.0 | 0.68 |  |  |  |  |  |  |  |  |  |  |  | 
+22.0 | 0.93 |  |  |  |  |  |  |  |  |  |  |  | 
+23.0 | 1.4 |  |  |  |  |  |  |  |  |  |  |  | 
+24.0 | 0.81 |  |  |  |  |  |  |  |  |  |  |  | 
+25.0 | 1.2 |  | In the frequency table and histogram, the bin value is the upper limit of an interval. |  |  |  |  |  |  |  |  |  | 
+26.0 | 0.89 |  | Bin 0 is all values 0 or smaller. |  |  |  |  |  |  |  |  |  | 
+27.0 | 1.75 |  | Bin 0.5 is all values greater than 0 and less than or equal to 0.5. |  |  |  |  |  |  |  |  |  | 
+28.0 | 1.07 |  | Bin 2.5 is all values greater than 2 and less than or equal to 2.5. |  |  |  |  |  |  |  |  |  | 
+29.0 | 1.97 |  | The frequency value is the number of trials whose value for Avg. Cust. Waiting Time falls in the bin. |  |  |  |  |  |  |  |  |  | 
+30.0 | 1.58 |  |  |  |  |  |  |  |  |  |  |  | 
+31.0 | 1.02 |  |  |  |  |  |  |  |  |  |  |  | 
+32.0 | 1.1 |  |  |  |  |  |  |  |  |  |  |  | 
+33.0 | 1.02 |  |  |  |  |  |  |  |  |  |  |  | 
+34.0 | 1.63 |  |  |  |  |  |  |  |  |  |  |  | 
+35.0 | 1.29 |  |  |  |  |  |  |  |  |  |  |  | 
+36.0 | 0.76 |  |  |  |  |  |  |  |  |  |  |  | 
+37.0 | 1.18 |  |  |  |  |  |  |  |  |  |  |  | 
+38.0 | 1.87 |  |  |  |  |  |  |  |  |  |  |  | 
+39.0 | 1.96 |  |  |  |  |  |  |  |  |  |  |  | 
+40.0 | 0.94 |  |  |  |  |  |  |  |  |  |  |  | 
+41.0 | 1.83 |  |  |  |  |  |  |  |  |  |  |  | 
+42.0 | 1.11 |  |  |  |  |  |  |  |  |  |  |  | 
+43.0 | 0.71 |  |  |  |  |  |  |  |  |  |  |  | 
+44.0 | 1.34 |  |  |  |  |  |  |  |  |  |  |  | 
+45.0 | 1.52 |  |  |  |  |  |  |  |  |  |  |  | 
+46.0 | 1.57 |  |  |  |  |  |  |  |  |  |  |  | 
+47.0 | 0.46 |  |  |  |  |  |  |  |  |  |  |  | 
+48.0 | 1.13 |  |  |  |  |  |  |  |  |  |  |  | 
+49.0 | 1.64 |  |  |  |  |  |  |  |  |  |  |  | 
+50.0 | 1.14 |  |  |  |  |  |  |  |  |  |  |  | 
+=== sheet: Explain (41x11)
+Explanation of Model Logic: |  |  |  |  |  |  |  |  |  | 
+You may change any of the values with a green background to create a single-server queue with different interarrival or service times, or to adjust the bin limits for the frequency tables. |  |  |  |  |  |  |  | Time Customer Waits in Queue |  | In 'One Trial', the frequency table shows how customer wait time is distributed from customer to customer.  In 'Experiment', it shows how average wait time (over 100 customers) is distributed from trial to trial.
+
+The histogram (a customized bar chart) shows the same information graphically.  In the example to left, the first bin is all values <= 0, the second bin is all values > 0 but <= 2, and so on.  To capture any outliers, make the last bin greater than the upper limit of the next to last bin.  Here, it's >16.
+
+ |  |  |  |  |  |  |  | Bins | Frequency | 
+ |  |  |  |  |  |  |  | 0.0 | 46.0 | 
+ |  |  |  |  |  |  |  | 2.0 | 23.0 | 
+For time between arrivals, the model uses the function DiscreteUniform(low,high), written in Visual Basic and supplied in this workbook.  It returns an integer value in a given range, each with the same probability.  See cells C20, C21, C22, ... for how it's used in the model.
+For example, the formula "=DiscreteUniform(1, 8)" returns a random integer between 1 and 8. |  |  |  |  |  |  |  | 4.0 | 19.0 | 
+ |  |  |  |  |  |  |  | 6.0 | 7.0 | 
+ |  |  |  |  |  |  |  | 8.0 | 3.0 | 
+ |  |  |  |  |  |  |  | 10.0 | 2.0 | 
+ |  |  |  |  |  |  |  | 12.0 | 0.0 | 
+ |  |  |  |  |  |  |  | 14.0 | 0.0 | 
+ |  |  |  |  |  |  |  | 16.0 | 0.0 | 
+ |  |  |  |  |  |  |  | >16 | 0.0 | 
+For service times, the model uses the VB function "Discrete" supplied in this workbook.  To see an example, look at the formula in cell E19.  To see the Visual Basic code, enter alt+F11 or click Tools/Macro/Visual Basic Editor on the menu.  Discrete returns one of the values in the range defined by the 2nd parameter;  it does not interpolate between values.
+
+How to use it:     Discrete(Range for Cumul Prob,  Range for Service Times) |  |  |  |  |  |  |  | To create a Frequency Table, use Excel's FREQUENCY function and an array formula.  Use Excel's Help system to learn more.  In brief, first type the values in the bin column, next highlight the frequency cells, then type the formula:
+    =FREQUENCY( range for data,   range for bins)
+Finally, use Ctrl + Shift + Enter to create an array formula.  
+See the 'One Trial' or 'Experiment' worksheet for an example.
+(An array formula has input from one or more ranges of cells, and output to a range.  To delete an array formula, you must highlight all cells in the array and delete.  You cannot delete just part of it.) |  | 
+Caution:  Excel's automatic calculation has been turned off.  (See the Tools/Options menu item, the Calculation tab, which should have "Manual" selected.)  The reasons is that with random functions, the worksheet is volatile, meaning that any change you make causes the worksheet to recalculate with new random numbers.
+
+To update a worksheet after you make a change, click on one of the buttons.
+
+When you close this workbook, or switch to another one, calculation should be set back to its previous setting (presumably, automatic).  But if it isn't, check the Tools\Options menu item, the Calculation tab, and set it as desired. |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | Here's how the buttons work:
+
+On both the 'One Trial' and 'Experiment' worksheets, the "Reset Seed" button sets the so-called seed (beginning point) for the random number generator at the given value AND runs the model once (for 'One Trial') or runs the experiment (for 'Experiment').
+
+The "Generate New Trial" button (on 'One Trial') runs the model once, using new random numbers starting at the random stream's current position.  It does NOT start at the displayed seed value, but rather continues along the random stream from the final position of the previous run.
+
+The "Run Experiment" button runs the experiment, meaning that the model is run a number of times as requested in cell Experiment!C3 (Number of Trials).  After each run of the model, the model output, or performance value, in cell D6 (or rather, given by the formula in cell D6) is transferred to the Results Table starting at cell B11 |  | 
+Warning:  If you add a new formula to one of the worksheets, such as a formula to calculate a new result (sum or average, for example, of a column), you may not be able to reproduce the results in the textbook.  This is just the way that Excel works.  Based on the current formulas and their inter-dependencies, Excel decides how to compute the worksheet.  In some cases, Excel computes some cells more than once.  Since some cells use random numbers, your results may differ from those printed in the textbook.  Assuming you did not make any logical errors, these new results are just as valid statistically as any others. |  |  |  |  |  |  |  |  |  | 

@@ -1,0 +1,3 @@
+Scenario	Replication	[Q].QueueLengthAverage		[Done].NumberAdded		[StatS].SampleAverage		[StatS].SampleStandardDeviation		[Simulation].ScenarioIndex(1)	
+1	1	2.07077809795084		2037.0		0.12387217069106496[h]		0.12344522483011747[h]		1.0	
+2	1	0.709946043937478		2000.0		0.12420066160372811[h]		0.12406597639809969[h]		2.0	

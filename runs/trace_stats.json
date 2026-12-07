@@ -1,0 +1,16 @@
+{
+  "low": {
+    "n_failures": 98,
+    "mean_repair": 59.02945960867346,
+    "mean_peak_queue": 11.173469387755102,
+    "max_peak_queue": 54.0,
+    "mean_recovery": 367.2383009375847,
+    "median_recovery": 184.9592084583328,
+    "p90_recovery": 1013.5118934516504,
+    "corr_repair_recovery": 0.4963733112069733
+  },
+  "high": {
+    "n_failures": 47677,
+    "mean_repair": 0.1001302671018772
+  }
+}

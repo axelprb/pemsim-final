@@ -1,0 +1,113 @@
+=== sheet: One Trial
+ | Example 2.7:  The News Dealer's Inventory Problem |  |  |  |  |  |  |  |  |  |  |  | 
+ | Click the button to recalculate the spreadsheet and generate a new trial. |  |  |  |  |  |  |  |  |  |  |  | 
+ | Distribution of Newspapers Demanded |  |  |  |  |  |  |  | Type of Newsday |  |  |  | 
+ | Demand | Demand Probabilities |  |  | Cumulative Probabilities |  |  |  | Type | Probability | Cumulative
+Probability |  | 
+ |  | Good | Fair | Poor | Good | Fair | Poor |  |  |  |  |  | 
+ | 40 | 0.03 | 0.1 | 0.44 | 0.03 | 0.1 | 0.44 |  | Good | 0.35 | 0.35 |  | 
+ | 50 | 0.05 | 0.18 | 0.22 | 0.08 | 0.28 | 0.66 |  | Fair | 0.45 | 0.8 |  | 
+ | 60 | 0.15 | 0.4 | 0.16 | 0.22999999999999998 | 0.68 | 0.8200000000000001 |  | Poor | 0.2 | 1 |  | 
+ | 70 | 0.2 | 0.2 | 0.12 | 0.43 | 0.8800000000000001 | 0.9400000000000001 |  |  |  |  |  | 
+ | 80 | 0.35 | 0.08 | 0.06 | 0.78 | 0.9600000000000001 | 1 |  | General Parameters |  |  |  | 
+ | 90 | 0.15 | 0.04 | 0 | 0.93 | 1 | 1 |  | Purchase Price |  | 0.33 |  | 
+ | 100 | 0.07 | 0 | 0 | 1 | 1 | 1 |  | Selling Price |  | 0.5 |  | 
+ |  |  |  |  |  |  |  |  | Scrap Value |  | 0.05 |  | 
+ |  | Seed for Random Numbers  |  |  | 12345 |  |  |  | Number Purchased by News Dealer |  | 70 |  | 
+ | Simulation Table |  |  |  |  |  |  |  |  |  |  |  | 
+ | Day | Type of Newsday | Demand | Revenue from Sales | Lost Profit from Excess Demand | Salvage from Sale of Scrap | Daily Cost | Daily Profit |  |  |  |  | 
+ | 1 | #VALUE! | #VALUE! | #VALUE! | #VALUE! | #VALUE! | 23.1 | #VALUE! |  |  |  |  | 
+ | 2 | #VALUE! | #VALUE! | #VALUE! | #VALUE! | #VALUE! | 23.1 | #VALUE! |  |  |  |  | 
+ | 3 | #VALUE! | #VALUE! | #VALUE! | #VALUE! | #VALUE! | 23.1 | #VALUE! |  |  |  |  | 
+ | 4 | #VALUE! | #VALUE! | #VALUE! | #VALUE! | #VALUE! | 23.1 | #VALUE! |  |  |  |  | 
+ | 5 | #VALUE! | #VALUE! | #VALUE! | #VALUE! | #VALUE! | 23.1 | #VALUE! |  |  |  |  | 
+ | 6 | #VALUE! | #VALUE! | #VALUE! | #VALUE! | #VALUE! | 23.1 | #VALUE! |  |  |  |  | 
+ | 7 | #VALUE! | #VALUE! | #VALUE! | #VALUE! | #VALUE! | 23.1 | #VALUE! |  |  |  |  | 
+ | 8 | #VALUE! | #VALUE! | #VALUE! | #VALUE! | #VALUE! | 23.1 | #VALUE! |  |  |  |  | 
+ | 9 | #VALUE! | #VALUE! | #VALUE! | #VALUE! | #VALUE! | 23.1 | #VALUE! |  |  |  |  | 
+ | 10 | #VALUE! | #VALUE! | #VALUE! | #VALUE! | #VALUE! | 23.1 | #VALUE! |  |  |  |  | 
+ | 11 | #VALUE! | #VALUE! | #VALUE! | #VALUE! | #VALUE! | 23.1 | #VALUE! |  |  |  |  | 
+ | 12 | #VALUE! | #VALUE! | #VALUE! | #VALUE! | #VALUE! | 23.1 | #VALUE! |  |  |  |  | 
+ | 13 | #VALUE! | #VALUE! | #VALUE! | #VALUE! | #VALUE! | 23.1 | #VALUE! |  |  |  |  | 
+ | 14 | #VALUE! | #VALUE! | #VALUE! | #VALUE! | #VALUE! | 23.1 | #VALUE! |  |  |  |  | 
+ | 15 | #VALUE! | #VALUE! | #VALUE! | #VALUE! | #VALUE! | 23.1 | #VALUE! |  |  |  |  | 
+ | 16 | #VALUE! | #VALUE! | #VALUE! | #VALUE! | #VALUE! | 23.1 | #VALUE! |  |  |  |  | 
+ | 17 | #VALUE! | #VALUE! | #VALUE! | #VALUE! | #VALUE! | 23.1 | #VALUE! |  |  |  |  | 
+ | 18 | #VALUE! | #VALUE! | #VALUE! | #VALUE! | #VALUE! | 23.1 | #VALUE! |  |  |  |  | 
+ | 19 | #VALUE! | #VALUE! | #VALUE! | #VALUE! | #VALUE! | 23.1 | #VALUE! |  |  |  |  | 
+ | 20 | #VALUE! | #VALUE! | #VALUE! | #VALUE! | #VALUE! | 23.1 | #VALUE! |  |  |  |  | 
+ |  |  |  |  |  |  | TOTAL PROFIT =  | #VALUE! |  |  |  |  | 
+=== sheet: Experiment
+Experiment:  Repeated Trials of the News Dealer's Inventory Problem |  |  |  |  |  |  |  |  |  |  |  |  | 
+Number of Trials: |  | 400 |  |  |  |  |  |  | You may change any value that is this color (green). |  |  |  | 
+Link to Measure of Performance (Sample Values): |  |  |  |  |  |  |  |  | Then click on Run Experiment. |  |  |  | 
+Name of Measure: |  |  | Link |  |  |  |  |  | This cell is linked to the output of a trial, and is |  |  |  | 
+Total (20-Day) Profit |  |  | #VALUE! |  |  |  |  |  | the source of the data in Column B under Total (20-Day) Profit. |  |  |  | 
+ |  |  |  | Click on Run Experiment to generate 400 trials, and to create |  |  |  |  |  |  |  |  | 
+ |  |  |  | a histogram to show the distribution of the 400 samples of Total (20-Day) Profit. |  |  |  |  |  |  |  |  | 
+Response Table |  |  | Multi-Trial Summary |  |  |  |  |  |  |  |  |  | 
+Trial | Total (20-Day) Profit |  | Bins | Frequency |  |  |  | Seed for Random Numbers  |  |  | 12345 |  | 
+1 | 114.7 |  | 40 | 0 |  |  |  |  |  |  |  |  | 
+2 | 140.6 |  | 60 | 0 |  |  |  |  |  |  |  |  | 
+3 | 138.9 |  | 80 | 0 |  |  |  |  |  |  |  |  | 
+4 | 136.6 |  | 100 | 10 |  |  |  |  |  |  |  |  | 
+5 | 129.9 |  | 120 | 78 |  |  |  |  |  |  |  |  | 
+6 | 140.6 |  | 140 | 145 |  |  |  |  |  |  |  |  | 
+7 | 122.6 |  | 160 | 129 |  |  |  |  |  |  |  |  | 
+8 | 137.2 |  | 180 | 34 |  |  |  |  |  |  |  |  | 
+9 | 142.3 |  | 200 | 4 |  |  |  |  |  |  |  |  | 
+10 | 118.7 |  | 220 | 0 |  |  |  |  |  |  |  |  | 
+11 | 156.8 |  | 240 | 0 |  |  |  |  |  |  |  |  | 
+12 | 115.3 |  | >$240 | 0 |  |  |  |  |  |  |  |  | 
+13 | 156.3 |  |  |  |  |  |  |  |  |  |  |  | 
+14 | 109.7 |  | Total =  | 400 |  |  |  |  |  |  |  |  | 
+15 | 136.7 |  |  |  |  |  |  |  |  |  |  |  | 
+16 | 162 |  |  |  |  |  |  |  |  |  |  |  | 
+17 | 142.3 |  | Average | 135.4874999999999 |  |  |  |  |  |  |  |  | 
+18 | 145.7 |  | Median | 136.6 |  |  |  |  |  |  |  |  | 
+19 | 105.2 |  |  |  |  |  |  |  |  |  |  |  | 
+20 | 152.4 |  | Minimum | 86.6 |  |  |  |  |  |  |  |  | 
+21 | 107.4 |  | Maximum | 198 |  |  |  |  |  |  |  |  | 
+22 | 128.8 |  |  |  |  |  |  |  |  |  |  |  | 
+23 | 159.8 |  |  |  |  |  |  |  |  |  |  |  | 
+24 | 141.7 |  |  |  |  |  |  |  |  |  |  |  | 
+25 | 172.1 |  |  |  |  |  |  |  |  |  |  |  | 
+26 | 103.4 |  |  |  |  |  |  |  |  |  |  |  | 
+27 | 109.1 |  |  |  |  |  |  |  |  |  |  |  | 
+28 | 150.7 |  | NOTE:  Bin 2 is all values <= 60 and > 40. |  |  |  |  |  |  |  |  |  | 
+29 | 99.5 |  |             Bin 3 is all values <= 80 and > 60. |  |  |  |  |  |  |  |  |  | 
+30 | 86.6 |  | Frequency counts the number of trials falling in the associated bin. |  |  |  |  |  |  |  |  |  | 
+31 | 146.8 |  | For the News Dealer Problem, each trial consists of a simulation of 20 days. |  |  |  |  |  |  |  |  |  | 
+32 | 115.3 |  | The experiment consists of 400 trials, and measures Total 20-Day Profit. |  |  |  |  |  |  |  |  |  | 
+33 | 151.3 |  |  |  |  |  |  |  |  |  |  |  | 
+34 | 162.5 |  |  |  |  |  |  |  |  |  |  |  | 
+35 | 140 |  |  |  |  |  |  |  |  |  |  |  | 
+36 | 148.4 |  |  |  |  |  |  |  |  |  |  |  | 
+37 | 124.3 |  |  |  |  |  |  |  |  |  |  |  | 
+38 | 127.1 |  |  |  |  |  |  |  |  |  |  |  | 
+39 | 133.2 |  |  |  |  |  |  |  |  |  |  |  | 
+40 | 164.8 |  |  |  |  |  |  |  |  |  |  |  | 
+41 | 124.9 |  |  |  |  |  |  |  |  |  |  |  | 
+42 | 132.1 |  |  |  |  |  |  |  |  |  |  |  | 
+43 | 138.8 |  |  |  |  |  |  |  |  |  |  |  | 
+44 | 167.6 |  |  |  |  |  |  |  |  |  |  |  | 
+45 | 158 |  |  |  |  |  |  |  |  |  |  |  | 
+46 | 151.8 |  |  |  |  |  |  |  |  |  |  |  | 
+47 | 118.6 |  |  |  |  |  |  |  |  |  |  |  | 
+48 | 160.8 |  |  |  |  |  |  |  |  |  |  |  | 
+49 | 107.4 |  |  |  |  |  |  |  |  |  |  |  | 
+50 | 124.8 |  |  |  |  |  |  |  |  |  |  |  | 
+=== sheet: Explain
+Explanation of Model Logic: |  |  |  |  |  |  |  |  |  |  |  |  | 
+You may modify the Example by changing any of the values with a green background. |  |  |  |  |  |  |  | Discuss the relative value of each statistic for gaining understanding of the variation in "Total 20-Day Profit".  That is, discuss the relative merits of:
+
+Average, Median, Minimum and Maximum, and the Frequency Graph,
+
+for understanding how total 20-day profit varies from one 20-day period to the next. |  |  |  |  | 
+How to generate random values:
+For type of newsday and demand, use the VB function "Discrete" supplied in this workbook.  To see an example, look at the formula in cells C19 and C20.  To see the Visual Basic code, enter alt+F11 or click Tools/Macro/Visual Basic Editor on the menu.
+How to use it:     Discrete(Range for Cumul Prob,  Range for Service Times) |  |  |  |  |  |  |  |  |  |  |  |  | 
+A "Gotcha" when using strings:  
+When I first solved this problem, I typed "Good ", "Fair" and "Poor" as the 3 possible types of Newsdays.  In the Simulation Table in the Demand column, I type "IF(C19="Good", …".  Do you see my mistake?  
+It was comparing "Good" to "Good " (with an extra space at the end), so the "IF" macro never found them equal.  So it generated a "Good " day but never used the "Good" probabilities to generate a demand.  Luckily (for me!), I caught the mistake.  How?  
+I was not getting a Total Profit (over 20 days) nearly as high as we got in previous editions of the book with the manual simulations.  So I looked around until finding the mistake. |  |  |  |  |  |  |  |  |  |  |  |  | 

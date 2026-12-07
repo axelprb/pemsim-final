@@ -1,0 +1,240 @@
+Kellogg School of Management
+Times New Roman
+Microsoft Equation 3.0
+Chapter 7  Random-Number Generation
+Purpose & Overview
+Properties of Random Numbers
+Generation of Pseudo-Random Numbers
+Techniques for Generating Random Numbers
+Linear Congruential Method  [Techniques]
+Characteristics of a Good Generator        [LCM]
+Combined Linear Congruential Generators       [Techniques]
+Random-Numbers Streams  [Techniques]
+Tests for Random Numbers
+Frequency Tests   [Tests for RN]
+Kolmogorov-Smirnov Test  [Frequency Test]
+Chi-square test   [Frequency Test]
+Tests for Autocorrelation   [Tests for RN]
+Example    [Test for Autocorrelation]
+Shortcomings   [Test for Autocorrelation]
+Embedded OLE Servers
+Slide Titles
+Chapter 8: Random-Variant Generation
+Microsoft PowerPoint
+Equation 
+Equation.30
+Wingdings
+Arial Black
+Symbol
+ew Roman
+___PPT12
+___PPT10
+Rectangle 2
+___PPT9
+Rectangle 3
+Group 4
+Rectangle 5
+Rectangle 6
+Rectangle 7
+Rectangle 8
+Rectangle 9
+Rectangle 10
+Rectangle 11
+Rectangle 12
+Rectangle 13
+Rectangle 14
+Rectangle 15
+Rectangle 16
+Text Box 17
+Group 2
+Rectangle 4
+Group 5
+Rectangle 17
+Rectangle 18
+1_Pixel
+Slide Number Placeholder 4
+Slide Number Placeholder 6
+Picture 24
+Text Box 21
+Object 26
+Object 28
+Pseudo
+, because generating numbers using a known method removes the potential for true randomness.
+Goal: To produce a sequence of numbers in [0,1] that simulates, or imitates, the ideal properties of random numbers (RN).
+Important considerations in RN routines:
+Portable to different computers
+Have sufficiently long cycle
+Replicable
+Closely approximate the ideal statistical properties of uniformity and independence.
+Slide Number Placeholder 5
+To produce a sequence of integers, X1, X2, 
+ between 0 and m-1 by following a recursive relationship:
+The selection of the values for a, c, m, and X0 drastically affects the statistical properties and the cycle length.
+The random integers are being generated [0,m-1], and to convert the integers to random numbers:
+Object 10
+AutoShape 12
+AutoShape 13
+AutoShape 14
+AutoShape 15
+Object 18
+Use X0 = 27, a = 17, c = 43, and m = 100.
+The Xi and Ri values are:
+X1 = (17*27+43) mod 100 = 502 mod 100 = 2,
+R1 = 0.02;
+X2 = (17*2+43) mod 100 = 77, 
+R2 = 0.77;
+X3 = (17*77+43) mod 100 = 52, 
+R3 = 0.52;
+Maximum Density
+Such that he values assumed by Ri, i = 1,2,
+, leave no large gaps on [0,1]
+Problem: Instead of continuous, each Ri is discrete
+Solution: a very large integer for modulus m
+Approximation appears to be of little consequence
+Maximum Period
+To achieve maximum density and avoid cycling.
+Achieve by: proper choice of a, c, m, and X0.
+Most digital computers use a binary representation of numbers
+Speed and efficiency are aided by a modulus, m, to be (or close to) a power of 2.
+Reason: Longer period generator is needed because of the increasing complexity of stimulated systems.
+Approach: Combine two or more multiplicative congruential generators.
+Let Xi,1, Xi,2, 
+, Xi,k, be the ith output from k different multiplicative congruential generators.
+The jth generator:
+Has prime modulus mj and multiplier aj  and period is mj-1
+Produces integers Xi,j is approx ~ Uniform on integers in [1, m-1]
+Wi,j = Xi,j -1 is approx ~ Uniform on integers in [1, m-2]
+Object 4
+Object 6
+Object 8
+AutoShape 9
+Example: For 32-bit computers, L
+Ecuyer [1988] suggests combining k = 2 generators with m1 = 2,147,483,563, a1 = 40,014, m2 = 2,147,483,399 and a2 = 20,692. The algorithm becomes:
+Step 1: Select seeds
+X1,0 in the range [1, 2,147,483,562] for the 1st generator
+X2,0 in the range [1, 2,147,483,398] for the 2nd generator. 
+Step 2: 
+For each individual generator,
+X1,j+1 = 40,014 X1,j mod 2,147,483,563
+X2,j+1 = 40,692 X1,j mod 2,147,483,399.
+Step 3: 
+Xj+1 = (X1,j+1  - X2,j+1 ) mod 2,147,483,562.
+Step 4:
+Return
+Step 5: 
+Set j = j+1, go back to step 2.
+Combined generator has period: (m1 
+ 1)(m2 
+ 1)/2 ~ 2 x 1018
+The seed for a linear congruential random-number generator:
+Is the integer value X0 that initializes the random-number sequence.
+Any value in the sequence can be used to 
+ the generator.
+A random-number stream:
+Refers to a starting seed taken from the sequence X0, X1, 
+If the streams are b values apart, then stream i could defined by starting seed:
+Older generators: b = 105; Newer generators: b = 1037.
+A single random-number generator with k streams can act like k distinct virtual random-number generators
+To compare two or more alternative systems.
+Advantageous to dedicate portions of the pseudo-random number sequence to the same purpose in each of the simulated systems.
+Object 9
+Text Box 7
+Text Box 8
+When to use these tests:
+If a well-known simulation languages or random-number generators is used, it is probably unnecessary to test
+If the generator is not explicitly known or documented, e.g., spreadsheet programs, symbolic/numerical calculators, tests should be applied to many sample numbers.
+Types of tests:
+Theoretical tests: evaluate the choices of m, a, and c without actually generating any numbers
+Empirical tests: applied to actual sequences of numbers produced.  The authors
+ emphasis.
+Compares the continuous cdf, F(x), of the uniform distribution with the empirical cdf, SN(x), of the N sample observations.  
+We know: 
+If the sample from the RN generator is R1, R2, 
+, RN, then the empirical cdf, SN(x) is: 
+Based on the statistic: 
+D = max| F(x) - SN(x)|
+Sampling distribution of D is known (a function of N, tabulated in Table A.8.)
+A more powerful test, recommended.
+Picture 436
+Text Box 4
+Text Box 5
+Text Box 6
+AutoShape 368
+AutoShape 369
+D+ = max {i/N 
+ R(i)}
+AutoShape 370
+AutoShape 371
+Group 439
+ (i-1)/N
+Object 5
+AutoShape 8
+AutoShape 10
+The test is not very sensitive for small values of M, particularly when the numbers being tests are on the low side.
+Problem when 
+fishing
+ for autocorrelation by performing numerous tests:
+If a = 0.05, there is a probability of 0.05 of rejecting a true hypothesis.
+If 10 independence sequences are examined,
+The probability of finding no significant autocorrelation, by chance alone, is 0.9510 = 0.60.
+Hence, the probability of detecting significant autocorrelation when it does not exist = 40% 
+[Content_Types].xml 
+_rels/.rels 
+tableStyles.xml
+[Content_Types].xmlPK
+_rels/.relsPK
+tableStyles.xmlPK
+[Content_Types].xml
+drs/slideMasters/slideMaster1.xml
+drs/slideMasters/slideMaster1.xmlPK
+drs/shapexml.xml
+drs/downrev.xmlD
+drs/shapexml.xmlPK
+drs/downrev.xmlPK
+Click to edit Master title style
+Click to edit Master text stylesSecond levelThird levelFourth levelFifth level
+theme/theme/themeManager.xml
+theme/theme/theme1.xml
+theme/theme/_rels/themeManager.xml.rels
+theme/theme/themeManager.xmlPK
+theme/theme/theme1.xmlPK
+theme/theme/_rels/themeManager.xml.relsPK
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<a:clrMap xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
+[Content_Types].xml|
+drs/slideLayouts/slideLayout1.xml
+drs/slideLayouts/slideLayout1.xmlPK
+Random-Number Generation
+Banks, Carson, Nelson & NicolDiscrete-Event System Simulation
+Discuss the generation of random numbers.Introduce the subsequent testing for randomness:Frequency testAutocorrelation test.
+Two important statistical properties:UniformityIndependence.Random Number, Ri, must be independently drawn from a uniform distribution with pdf:
+Figure: pdf for random numbers
+Linear Congruential Method (LCM).Combined Linear Congruential Generators (CLCG).Random-Number Streams.
+Linear Congruential Method		[Techniques]
+The multiplier
+The increment
+Characteristics of a Good Generator								[LCM]
+Combined Linear Congruential Generators							[Techniques]
+Suggested form:The maximum possible period is:
+The coefficient: Performs the subtraction Xi,1-1
+Random-Numbers Streams		[Techniques]
+Two categories:Testing for uniformity:			H0:   Ri ~ U[0,1]			H1:   Ri ~ U[0,1]Failure to reject the null hypothesis, H0, means that evidence of non-uniformity has not been detected.Testing for independence:			H0:   Ri ~ independently			H1:   Ri ~ independentlyFailure to reject the null hypothesis, H0, means that evidence of dependence has not been detected.Level of significance a, the probability of rejecting H0 when it is true:  		a = P(reject H0|H0 is true)
+Frequency Tests			[Tests for RN]
+Test of uniformityTwo different methods:Kolmogorov-Smirnov testChi-square test
+Kolmogorov-Smirnov Test		[Frequency Test]
+Arrange R(i) from smallest to largest
+drs/e2oDoc.xml
+drs/downrev.xmlDOMk
+drs/e2oDoc.xmlPK
+_rels/.relsl
+Chi-square test			[Frequency Test]
+Chi-square test uses the sample statistic:Approximately the chi-square distribution with n-1 degrees of freedom (where the critical values are tabulated in Table A.6)For the uniform distribution, Ei, the expected number in the each class is:Valid only for large samples, e.g. N >= 50
+n is the # of classes
+Oi is the observed # in the ith class
+Ei is the expected # in the ith class
+Tests for Autocorrelation			[Tests for RN]
+Testing the autocorrelation between every m numbers (m is a.k.a. the lag), starting with the ith numberThe autocorrelation rim between numbers:  Ri, Ri+m, Ri+2m, Ri+(M+1)mM is the largest integer such thatHypothesis:If the values are uncorrelated:For large values of M, the distribution of the estimator of rim, denoted        is approximately normal.
+Test statistics is:Z0 is distributed normally with mean = 0 and variance = 1, and:If rim > 0, the subsequence has positive autocorrelationHigh random numbers tend to be followed by high ones, and vice versa.If rim < 0, the subsequence has negative autocorrelationLow random numbers tend to be followed by high ones, and vice versa.
+Example				[Test for Autocorrelation]
+Shortcomings			[Test for Autocorrelation]
+In this chapter, we described:Generation of random numbersTesting for uniformity and independenceCaution:Even with generators that have been used for years, some of which still in used, are found to be inadequate.This chapter provides only the basicAlso, even if generated numbers pass all the tests, some underlying pattern might have gone undetected.

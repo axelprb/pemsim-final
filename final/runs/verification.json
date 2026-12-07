@@ -1,0 +1,132 @@
+{
+  "passed": 18,
+  "total": 18,
+  "checks": [
+    {
+      "id": "V1",
+      "check": "Keaslian data mentah",
+      "criterion": "SHA-256 setiap file output = nilai saat run",
+      "pass": true,
+      "detail": "5 file dicek, 0 berubah"
+    },
+    {
+      "id": "V2",
+      "check": "Program simulasi",
+      "criterion": "SHA-256 JaamSim2026-05.exe = nilai saat run",
+      "pass": true,
+      "detail": "a04b224211a1b83a..."
+    },
+    {
+      "id": "V3",
+      "check": "Run JaamSim berhasil",
+      "criterion": "exit code 0 dan 0 ERROR di log untuk 4 eksperimen",
+      "pass": true,
+      "detail": "exit=[0, 0, 0, 0], error=[0, 0, 0, 0]"
+    },
+    {
+      "id": "V4",
+      "check": "Kelengkapan eksperimen",
+      "criterion": "36 skenario × 50 replikasi, semua kombinasi Kasus×frekuensi×kebijakan",
+      "pass": true,
+      "detail": "1800 baris replikasi, 36 kombinasi"
+    },
+    {
+      "id": "V4b",
+      "check": "Replikasi independen",
+      "criterion": "Setiap skenario acak punya 50 nilai Lq berbeda (tidak ada replikasi kembar)",
+      "pass": true,
+      "detail": "jumlah nilai berbeda terkecil = 50 dari 50"
+    },
+    {
+      "id": "V5",
+      "check": "Perhitungan statistik",
+      "criterion": "Rata-rata = ringkasan bawaan JaamSim (selisih < 1e-9); setengah lebar CI beda <= 0,1% (tabel t dibulatkan)",
+      "pass": true,
+      "detail": "rata-rata: selisih maks 9e-16; CI: rasio 1.000286-1.000286"
+    },
+    {
+      "id": "V6",
+      "check": "Parameter model sesuai soal",
+      "criterion": "16 pengaturan kunci ditemukan di file model",
+      "pass": true,
+      "detail": "semua ada"
+    },
+    {
+      "id": "V7",
+      "check": "Input acak sesuai distribusi",
+      "criterion": "Rata-rata antar-kedatangan dan waktu proses dalam ±1% dari 10 dan 7,5/8,0",
+      "pass": true,
+      "detail": "deviasi maksimum 0.02%"
+    },
+    {
+      "id": "V8",
+      "check": "Kedatangan konstan (E, F)",
+      "criterion": "Tepat 10.000 kedatangan per 100.000 mnt (±1)",
+      "pass": true,
+      "detail": "min 10000, max 10000"
+    },
+    {
+      "id": "V9",
+      "check": "Breakdown konstan (D, E)",
+      "criterion": "Jumlah kerusakan = 95 (rendah) dan 47619 (tinggi), ±1",
+      "pass": true,
+      "detail": "rendah 95-95, tinggi 47619-47619"
+    },
+    {
+      "id": "V10",
+      "check": "Fraksi waktu rusak",
+      "criterion": "Frekuensi tinggi dalam ±0,05 poin % dari 4,76%; rendah dalam ±0,5 poin %",
+      "pass": true,
+      "detail": "tinggi 4.761%, rendah 4.741%, teori 4.762%"
+    },
+    {
+      "id": "V11",
+      "check": "Konservasi part",
+      "criterion": "Datang - selesai - scrap - sisa antrean ∈ {0, 1} (1 = sedang di mesin), semua replikasi",
+      "pass": true,
+      "detail": "1800 replikasi, selisih min 0, max 1"
+    },
+    {
+      "id": "V12",
+      "check": "Perilaku kebijakan",
+      "criterion": "Resume: 0 scrap & 0 proses ulang; proses ulang: 0 scrap; scrap: 0 proses ulang (atau tidak ada part selesai); A,B: 0 kerusakan",
+      "pass": true,
+      "detail": "semua sesuai"
+    },
+    {
+      "id": "V13",
+      "check": "Validasi teori M/M/1",
+      "criterion": "Kasus A: H0 E[Lq] = 2,25 tidak ditolak (uji t, α = 0,05)",
+      "pass": true,
+      "detail": "rata-rata 2.254, t0 = 0.12, t kritis = 2.010"
+    },
+    {
+      "id": "V14",
+      "check": "Kesimpulan buku (Tabel 1)",
+      "criterion": "Frekuensi rendah: C terbesar, E terkecil, A < B,C,D, E < F < A",
+      "pass": true,
+      "detail": "A=2.25 B=3.20 C=4.01 D=3.26 E=0.50 F=1.08"
+    },
+    {
+      "id": "V15",
+      "check": "Reproduksibilitas",
+      "criterion": "Run terpisah skenario 13-18 replikasi 1-3 identik dengan run utama",
+      "pass": true,
+      "detail": "18 dari 18 baris identik"
+    },
+    {
+      "id": "V16",
+      "check": "Konsistensi trace Soal 10(b)",
+      "criterion": "Lq dari rekaman antrean = Lq replikasi 1 skenario 13 di run utama",
+      "pass": true,
+      "detail": "trace 3.682869, utama 3.682869"
+    },
+    {
+      "id": "V17",
+      "check": "Tabel laporan dari data mentah",
+      "criterion": "Nilai Lq di tabel laporan = rata-rata yang dihitung ulang dari .dat",
+      "pass": true,
+      "detail": "cocok"
+    }
+  ]
+}

@@ -1,0 +1,1172 @@
+<title>Simulasi Antrean dari Nol</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: satu kolom baca (seperti buku catatan kuliah), demo interaktif melebar penuh di dalam kolom. */
+:root {
+  --bg: #f3f6f8;
+  --surface: #ffffff;
+  --ink: #16202e;
+  --muted: #586374;
+  --line: #d9e0e8;
+  --accent: #0e7468;
+  --accent-soft: #d8efeb;
+  --down: #c2410c;
+  --down-soft: #fbe2d4;
+  --queue: #2c5cc0;
+  --queue-soft: #dfe8fb;
+  --font-head: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141b; --surface: #161e29; --ink: #e5ebf3; --muted: #9ba7b9; --line: #2a3545;
+    --accent: #36cbb6; --accent-soft: #12332f; --down: #ff8a55; --down-soft: #3b2117;
+    --queue: #7ea4ff; --queue-soft: #1b2847; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141b; --surface: #161e29; --ink: #e5ebf3; --muted: #9ba7b9; --line: #2a3545;
+  --accent: #36cbb6; --accent-soft: #12332f; --down: #ff8a55; --down-soft: #3b2117;
+  --queue: #7ea4ff; --queue-soft: #1b2847; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 780px; margin: 0 auto; padding-block: 40px 80px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: 1.55rem; font-weight: 750; letter-spacing: -0.01em; }
+h3 { font-size: 1.08rem; font-weight: 700; }
+p { margin: 0; }
+.mono, .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+a { color: var(--accent); }
+
+/* Header */
+.intro { display: grid; gap: 14px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 62ch; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.toc a {
+  text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 999px; padding: 6px 14px; font-size: 0.9rem; font-weight: 600;
+}
+.toc a:hover, .toc a:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+
+/* Parts and sections */
+.part { margin-top: 56px; display: grid; gap: 8px; }
+.part-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.part h2 { font-size: 1.9rem; }
+section.step { margin-top: 44px; display: grid; gap: 14px; }
+.step-head { display: flex; gap: 14px; align-items: baseline; }
+.step-no {
+  font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600; color: var(--accent);
+  border: 1.5px solid var(--accent); border-radius: 6px; padding: 1px 7px; flex: none;
+}
+.step p, .step li { max-width: 68ch; }
+ul, ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+
+/* Analogy ticket: the copy-shop queue ticket */
+.analogy {
+  background: var(--accent-soft); border-radius: 10px; padding: 14px 16px 14px 18px;
+  display: grid; gap: 6px; border-left: 4px solid var(--accent);
+}
+.analogy .tag { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.key {
+  border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 12px 16px;
+  display: grid; gap: 4px;
+}
+.key .tag { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* Tables */
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 700; color: var(--muted); font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; }
+td.num, th.num { text-align: right; }
+table.reading td:first-child { width: 48%; }
+table.reading td { font-size: 0.9rem; }
+.step > h3 { margin-top: 10px; font-size: 1rem; color: var(--accent); }
+
+/* Demo panels */
+.demo {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px;
+  display: grid; gap: 14px;
+}
+.demo-title { font-weight: 700; font-size: 0.95rem; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; }
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+.field output { font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink); }
+input[type="range"] { width: 180px; max-width: 100%; accent-color: var(--accent); }
+select {
+  font: inherit; font-size: 0.92rem; padding: 6px 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+}
+.check { display: flex; gap: 8px; align-items: center; font-size: 0.9rem; }
+.check input { accent-color: var(--accent); width: 16px; height: 16px; }
+button {
+  font: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+  background: var(--accent); color: var(--bg); border: none; border-radius: 8px; padding: 8px 14px;
+}
+button.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--queue); outline-offset: 2px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { background: transparent; color: var(--muted); border-radius: 0; padding: 7px 12px; font-weight: 600; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+
+canvas { width: 100%; display: block; border-radius: 6px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.stat { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; display: grid; gap: 2px; min-width: 0; }
+.stat .lbl { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+.stat .val { font-family: var(--font-mono); font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat.warn .val { color: var(--down); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.8rem; color: var(--muted); }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+.note { font-size: 0.88rem; color: var(--muted); }
+.callout { font-size: 0.93rem; border-left: 3px solid var(--queue); padding: 4px 0 4px 12px; }
+
+/* Case cards */
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.case { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
+.case .letter { font-family: var(--font-mono); font-weight: 600; color: var(--accent); }
+.case.correct { border-color: var(--accent); }
+.case p { font-size: 0.9rem; }
+
+/* Bar chart for cases */
+.bars { display: grid; gap: 8px; }
+.bar-row { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: center; }
+.bar-row .letter { font-family: var(--font-mono); font-weight: 600; }
+.bar-pair { display: grid; gap: 3px; min-width: 0; }
+.bar { height: 16px; border-radius: 3px; display: flex; align-items: center; min-width: 2px; }
+.bar span { font-family: var(--font-mono); font-size: 0.75rem; padding-left: 6px; white-space: nowrap; color: var(--ink); position: relative; left: 100%; }
+.bar.lo { background: var(--queue); }
+.bar.hi { background: var(--down); }
+
+dl.glossary { display: grid; grid-template-columns: minmax(120px, 180px) 1fr; gap: 8px 16px; margin: 0; }
+dl.glossary dt { font-weight: 700; }
+dl.glossary dd { margin: 0; color: var(--muted); }
+@media (max-width: 560px) {
+  dl.glossary { grid-template-columns: 1fr; }
+  dl.glossary dd { margin-bottom: 8px; }
+  .step-head { flex-direction: column; gap: 6px; }
+}
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div class="wrap">
+  <header class="intro">
+    <span class="eyebrow">Pemodelan &amp; Simulasi · Bab 13 Banks</span>
+    <h1>Simulasi Antrean dari Nol</h1>
+    <p class="lead">Belajar dasar mata kuliah ini memakai satu contoh sehari-hari: mesin fotokopi di kampus.
+      Setelah dasarnya paham, kita pakai contoh yang sama untuk mengerti Soal 10-13 dan hasil laporan kalian.</p>
+    <nav class="toc" aria-label="Daftar isi">
+      <a href="#dasar">Bagian 1: Dasar</a>
+      <a href="#soal">Bagian 2: Soal 10-13</a>
+      <a href="#soal-asli">Soal asli</a>
+      <a href="#lab">Lab simulasi</a>
+      <a href="#data">Data &amp; verifikasi</a>
+      <a href="#kamus">Kamus istilah</a>
+    </nav>
+  </header>
+
+  <!-- ===================== BAGIAN 1 ===================== -->
+  <div class="part" id="dasar">
+    <span class="part-label">Bagian 1</span>
+    <h2>Dasar-dasar yang perlu dipahami</h2>
+  </div>
+
+  <section class="step">
+    <div class="step-head"><span class="step-no">1</span><h3>Sistem, model, dan simulasi</h3></div>
+    <p><b>Sistem</b> adalah kenyataan yang ingin kita pelajari: tempat fotokopi di kampus, lengkap dengan
+      mahasiswa yang datang, antrean, mesin, dan teknisi.</p>
+    <p><b>Model</b> adalah versi sederhana dari sistem itu, berupa aturan main. Misalnya: "rata-rata orang datang
+      tiap 10 menit, fotokopi rata-rata 7,5 menit, yang datang belakangan mengantre di belakang."</p>
+    <p><b>Simulasi</b> adalah menjalankan aturan main itu di komputer, ribuan kali lebih cepat dari dunia nyata,
+      lalu mencatat apa yang terjadi: berapa orang mengantre, berapa lama menunggu, berapa sering mesin menganggur.</p>
+    <div class="analogy">
+      <span class="tag">Analogi</span>
+      <p>Simulasi itu seperti main <i>The Sims</i> atau game manajemen toko. Kita tidak perlu benar-benar membuka
+        toko fotokopi dan menunggu sebulan untuk tahu apakah antreannya panjang. Cukup jalankan "game"-nya di komputer
+        selama setara 100.000 menit, dalam hitungan detik.</p>
+    </div>
+    <p>Kenapa tidak dihitung pakai rumus saja? Untuk kasus sederhana memang ada rumusnya. Begitu ada mesin macet,
+      proses ulang, atau aturan rumit lain, rumusnya tidak ada atau terlalu sulit. Simulasi tetap bisa.</p>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="step-no">2</span><h3>Bagian-bagian sistem antrean</h3></div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Istilah</th><th>Di tempat fotokopi</th><th>Di JaamSim</th></tr></thead>
+        <tbody>
+          <tr><td><b>Entitas</b></td><td>Mahasiswa (di soal: part/barang)</td><td class="mono">SimEntity</td></tr>
+          <tr><td><b>Kedatangan</b></td><td>Pintu masuk, orang datang tidak teratur</td><td class="mono">EntityGenerator</td></tr>
+          <tr><td><b>Antrean</b></td><td>Barisan orang menunggu (FIFO: yang duluan, dilayani duluan)</td><td class="mono">Queue</td></tr>
+          <tr><td><b>Server</b></td><td>Mesin fotokopi</td><td class="mono">Server</td></tr>
+          <tr><td><b>Event</b></td><td>Kejadian yang mengubah keadaan: orang datang, selesai fotokopi, mesin macet, mesin pulih</td><td>-</td></tr>
+          <tr><td><b>State</b></td><td>Keadaan saat ini: berapa orang antre, mesin sibuk/menganggur/macet</td><td>-</td></tr>
+          <tr><td><b>Jam simulasi</b></td><td>Waktu di dalam simulasi, melompat dari satu event ke event berikutnya</td><td>-</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="analogy">
+      <span class="tag">Analogi</span>
+      <p>Jam simulasi seperti membaca buku harian penjaga fotokopi yang hanya mencatat saat ada kejadian:
+        "09.03 Andi datang. 09.03 Andi mulai fotokopi. 09.07 Budi datang, antre. 09.10 Andi selesai, Budi mulai."
+        Menit-menit kosong di antaranya dilewati. Karena itu disebut <b>simulasi kejadian diskrit</b>
+        (<i>discrete-event simulation</i>).</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="step-no">3</span><h3>Keacakan dan distribusi</h3></div>
+    <p>Di dunia nyata, lama fotokopi tiap orang berbeda-beda. Kita tidak tahu persis berapa lama orang berikutnya,
+      tapi kita tahu <b>polanya</b>. Pola itu disebut <b>distribusi</b>.</p>
+    <ul>
+      <li><b>Konstan</b>: selalu sama persis, misalnya selalu 7,5 menit. Cocok untuk hal yang terjadwal ketat.</li>
+      <li><b>Eksponensial</b>: acak dengan rata-rata tertentu. Kebanyakan sebentar, sesekali sangat lama.
+        Cocok untuk kejadian yang penyebabnya banyak dan tidak bisa ditebak, seperti kedatangan orang atau mesin rusak.</li>
+    </ul>
+    <div class="demo" id="demo-dist">
+      <div class="demo-title">Coba lempar "dadu" 400 kali untuk lama fotokopi (rata-rata 7,5 menit)</div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Pilih distribusi">
+          <button type="button" id="dist-exp" aria-pressed="true">Eksponensial</button>
+          <button type="button" id="dist-const" aria-pressed="false">Konstan</button>
+        </div>
+        <button type="button" class="ghost" id="dist-again">Lempar lagi</button>
+      </div>
+      <canvas id="cv-dist" height="190" aria-label="Histogram lama fotokopi"></canvas>
+      <div class="stats">
+        <div class="stat"><span class="lbl">Rata-rata hasil lemparan</span><span class="val" id="dist-mean">-</span></div>
+        <div class="stat"><span class="lbl">Paling cepat</span><span class="val" id="dist-min">-</span></div>
+        <div class="stat"><span class="lbl">Paling lama</span><span class="val" id="dist-max">-</span></div>
+      </div>
+      <p class="note">Rata-ratanya sama-sama sekitar 7,5 menit, tapi eksponensial punya orang yang selesai dalam 1 menit
+        dan orang yang butuh 30 menit lebih. Variasi inilah yang nanti membuat antrean.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="step-no">4</span><h3>Ukuran kinerja: apa yang kita ukur</h3></div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Simbol</th><th>Artinya</th><th>Di tempat fotokopi</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">L<sub>q</sub></td><td>Rata-rata jumlah yang mengantre</td><td>"Rata-rata ada berapa orang berdiri menunggu?"</td></tr>
+          <tr><td class="mono">W<sub>q</sub></td><td>Rata-rata waktu menunggu</td><td>"Rata-rata berapa menit saya berdiri sebelum dilayani?"</td></tr>
+          <tr><td class="mono">W</td><td>Rata-rata waktu di sistem</td><td>Waktu menunggu + waktu fotokopi</td></tr>
+          <tr><td class="mono">ρ (rho)</td><td>Utilisasi: fraksi waktu mesin sibuk</td><td>7,5 ÷ 10 = 0,75, artinya mesin sibuk 75% waktu</td></tr>
+          <tr><td class="mono">P(wait)</td><td>Peluang harus menunggu</td><td>"Berapa persen orang yang datang dan mesinnya sedang dipakai?"</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="key">
+      <span class="tag">Penting</span>
+      <p>Antrean tidak naik lurus. Saat mesin makin mendekati sibuk 100%, antrean melonjak tajam.
+        Mesin sibuk 75% dan 90% bedanya bukan sedikit, bisa berkali lipat. Coba buktikan di simulator berikut.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="step-no">5</span><h3>Simulator kecil: tempat fotokopi tanpa mesin macet</h3></div>
+    <p>Atur kecepatan datang dan lama fotokopi, lalu lihat antreannya. Garis biru adalah jumlah orang mengantre
+      sepanjang waktu.</p>
+    <div class="demo" id="demo-mini">
+      <div class="controls">
+        <div class="field">
+          <label for="mini-iat">Rata-rata jarak kedatangan</label>
+          <input type="range" id="mini-iat" min="5" max="20" step="0.5" value="10">
+          <output id="mini-iat-out" for="mini-iat">10 mnt</output>
+        </div>
+        <div class="field">
+          <label for="mini-svc">Rata-rata lama fotokopi</label>
+          <input type="range" id="mini-svc" min="2" max="12" step="0.5" value="7.5">
+          <output id="mini-svc-out" for="mini-svc">7,5 mnt</output>
+        </div>
+        <label class="check"><input type="checkbox" id="mini-random" checked> Waktu acak (eksponensial)</label>
+        <button type="button" id="mini-run">Jalankan ulang</button>
+      </div>
+      <canvas id="cv-mini" height="200" aria-label="Grafik antrean simulator kecil"></canvas>
+      <div class="legend"><span><i class="sw" style="background:var(--queue)"></i>orang mengantre (2.000 menit pertama)</span></div>
+      <div class="stats">
+        <div class="stat"><span class="lbl">Utilisasi ρ</span><span class="val" id="mini-rho">-</span></div>
+        <div class="stat"><span class="lbl">L<sub>q</sub> hasil simulasi</span><span class="val" id="mini-lq">-</span></div>
+        <div class="stat"><span class="lbl">L<sub>q</sub> rumus teori</span><span class="val" id="mini-theory">-</span></div>
+        <div class="stat"><span class="lbl">Rata-rata tunggu W<sub>q</sub></span><span class="val" id="mini-wq">-</span></div>
+      </div>
+      <p class="callout" id="mini-msg">Coba: matikan "Waktu acak", lalu geser lama fotokopi ke 9,5 menit.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="step-no">6</span><h3>Replikasi dan selang kepercayaan</h3></div>
+    <p>Karena acak, hasil satu kali simulasi bisa kebetulan bagus atau kebetulan jelek. Maka simulasi diulang
+      beberapa kali dengan "lemparan dadu" berbeda. Setiap ulangan disebut <b>replikasi</b>.</p>
+    <p>Dari semua replikasi kita hitung rata-ratanya dan <b>selang kepercayaan 95%</b> (CI). Tulisan
+      <span class="mono">4,01 ± 0,19</span> berarti: rata-ratanya 4,01, dan nilai sebenarnya hampir pasti ada di
+      antara 3,82 dan 4,20.</p>
+    <div class="analogy">
+      <span class="tag">Analogi</span>
+      <p>Mau tahu rata-rata waktu tempuh dari kos ke kampus. Satu hari saja bisa menipu (kebetulan hujan, kebetulan
+        sepi). Catat 10 hari, lalu bilang "rata-rata 22 menit, kemungkinan besar antara 20 dan 24 menit". Itulah
+        replikasi dan selang kepercayaan.</p>
+    </div>
+    <div class="demo" id="demo-rep">
+      <div class="demo-title">10 replikasi tempat fotokopi (datang tiap 10 mnt, fotokopi 7,5 mnt, acak)</div>
+      <div class="controls"><button type="button" id="rep-run">Jalankan 10 replikasi baru</button></div>
+      <canvas id="cv-rep" height="130" aria-label="Hasil 10 replikasi dan selang kepercayaan"></canvas>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--queue)"></i>hasil tiap replikasi</span>
+        <span><i class="sw" style="background:var(--accent)"></i>rata-rata dan CI 95%</span>
+        <span><i class="sw" style="background:var(--down)"></i>nilai teori 2,25</span>
+      </div>
+      <p class="note" id="rep-text">-</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="step-no">7</span><h3>Verifikasi dan validasi</h3></div>
+    <ul>
+      <li><b>Verifikasi</b>: apakah programnya berjalan sesuai rancangan kita? Dicek dengan menelusuri kejadian satu per
+        satu (<i>trace</i>) dan memastikan input yang dibangkitkan rata-ratanya benar.</li>
+      <li><b>Validasi</b>: apakah modelnya mirip kenyataan? Dicek dengan membandingkan hasil ke teori atau ke data nyata.
+        Di laporan, hasil dibandingkan dengan rumus M/M/1 dan dengan Tabel 1 di buku Banks.</li>
+    </ul>
+    <div class="analogy">
+      <span class="tag">Analogi</span>
+      <p>Masak rendang dari resep. <b>Verifikasi</b>: apakah saya mengikuti resepnya dengan benar, takarannya pas?
+        <b>Validasi</b>: apakah rasanya memang seperti rendang asli? Bisa saja resepnya diikuti dengan sempurna tapi
+        resepnya sendiri salah.</p>
+    </div>
+  </section>
+
+  <!-- ===================== BAGIAN 2 ===================== -->
+  <div class="part" id="soal">
+    <span class="part-label">Bagian 2</span>
+    <h2>Simulasi dari soal: Example 1 dan Soal 10-13</h2>
+  </div>
+
+  <section class="step" id="soal-asli">
+    <div class="step-head"><span class="step-no">8</span><h3>Soal asli dan cara membacanya</h3></div>
+    <p>Baca bagian ini berdampingan dengan buku: <b>Example 1 "Effect of Downtime on Queueing"</b> (Bab 13, bagian 3.1,
+      halaman 513-514 edisi ke-5) dan <b>Exercises 10-13</b> (halaman 534-535). Kolom kiri meringkas isi tiap kalimat
+      secara berurutan, kolom kanan menjelaskan artinya dan apa yang perlu diperhatikan.</p>
+
+    <h3>Example 1, paragraf 1: sistemnya</h3>
+    <div class="table-scroll">
+      <table class="reading">
+        <thead><tr><th>Isi kalimat di buku</th><th>Artinya</th></tr></thead>
+        <tbody>
+          <tr><td>Satu mesin memproses <i>wide variety of parts</i> yang datang dengan campuran dan waktu acak.</td>
+            <td>Ada <b>satu server</b>. Karena jenis part-nya bermacam-macam, lama prosesnya tidak bisa sama: inilah alasan
+              waktunya dibuat acak.</td></tr>
+          <tr><td>Waktu proses: distribusi <b>eksponensial, rata-rata 7,5 menit</b>.</td>
+            <td>"Lama fotokopi" acak, rata-rata 7,5 menit.</td></tr>
+          <tr><td>Antar-kedatangan: <b>eksponensial, rata-rata 10 menit</b>.</td>
+            <td>Rata-rata 6 part datang per jam. Mesin sibuk ρ = 7,5 ÷ 10 = 0,75.</td></tr>
+          <tr><td>Mesin rusak pada waktu acak; <i>time-to-failure</i> <b>eksponensial, rata-rata 1000 menit</b>.</td>
+            <td>Rata-rata rusak sekali tiap ±16,7 jam. Waktunya dihitung dengan jam dinding (<i>wall-clock</i>): mesin bisa
+              rusak walaupun sedang menganggur.</td></tr>
+          <tr><td>Waktu perbaikan juga <b>eksponensial, rata-rata 50 menit</b>.</td>
+            <td>Sekali rusak, rata-rata 50 menit, tapi bisa jauh lebih lama (di simulasi pernah ±430 menit).</td></tr>
+          <tr><td>Saat rusak, part yang sedang diproses dikeluarkan; setelah perbaikan selesai, part itu
+              <i>resumes its processing</i>.</td>
+            <td><b>Dilanjutkan, bukan diulang.</b> Sisa pekerjaannya diteruskan. Ini kebijakan "resume" di Soal 10-11;
+              Soal 12 dan 13 sengaja mengganti aturan ini.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Example 1, paragraf 2: apa yang diukur</h3>
+    <div class="table-scroll">
+      <table class="reading">
+        <thead><tr><th>Isi kalimat di buku</th><th>Artinya</th></tr></thead>
+        <tbody>
+          <tr><td>Part yang datang mengantre menunggu giliran; yang ingin diperkirakan adalah <b>ukuran antrean</b>.</td>
+            <td>Ukuran utamanya <b>L<sub>q</sub></b>: rata-rata jumlah part <i>di antrean</i>, tidak termasuk part yang sedang
+              di mesin. Rata-ratanya terhadap waktu, bukan rata-rata per part.</td></tr>
+          <tr><td>Model dijalankan dengan beberapa asumsi berbeda untuk menunjukkan pentingnya perlakuan downtime yang akurat.</td>
+            <td>Itulah Kasus A-F: modelnya sama, hanya cara memodelkan kerusakan dan keacakannya yang berbeda.</td></tr>
+          <tr><td>Setiap kasus dan replikasi dijalankan <b>100.000 menit</b>.</td>
+            <td>Panjang satu run. Laporan memakai panjang yang sama.</td></tr>
+          <tr><td>Tabel 1: rata-rata jumlah di antrean untuk enam perlakuan; yang acak diberi <b>5 replikasi</b> dan rata-ratanya.</td>
+            <td>Buku memakai 5 replikasi; laporan kalian memakai 10 supaya selang kepercayaannya lebih sempit.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Example 1, Kasus A-F</h3>
+    <div class="table-scroll">
+      <table class="reading">
+        <thead><tr><th>Isi di buku</th><th>Artinya dan jebakannya</th></tr></thead>
+        <tbody>
+          <tr><td><b>A</b>: kerusakan diabaikan. Rata-rata 2,31 (rentang 2,05-2,70). Tidak disarankan.</td>
+            <td>Mesin dianggap tidak pernah rusak. Cocok dengan teori M/M/1 (2,25), jadi bisa dipakai untuk mengecek model.</td></tr>
+          <tr><td><b>B</b>: rata-rata waktu proses dinaikkan dari 7,5 ke 8,0 menit. Siklus rusak-pulih rata-rata 1050 menit,
+              down 50 menit, jadi down 50/1050 = 4,8%; 7,5 × 1,048 ≈ 7,86 menit, dibulatkan ke 8 menit. Hasil 3,26.</td>
+            <td><b>Jebakan tafsir.</b> Buku menyebut "konstan 8 menit", tapi kalau benar-benar konstan, teori memberi antrean
+              ±1,6, bukan 3,26. Angka 3,26 cocok dengan waktu <b>eksponensial rata-rata 8</b> (teori 3,2). Maka laporan memakai
+              eksponensial rata-rata 8. Arti "konstan" di sini: faktor penambahnya tetap, bukan waktunya tidak acak.</td></tr>
+          <tr><td><b>C</b>: semua acak dengan distribusi eksponensial yang benar. Rata-rata 4,11 (rentang 3,77-4,43),
+              selisih hampir satu part dari B.</td>
+            <td><b>Ini model yang benar</b> dan jadi patokan. Kasus lain dibandingkan dengannya.</td></tr>
+          <tr><td><b>D</b>: proses acak, kerusakan <b>deterministik</b>. Rata-rata 3,24, variasinya lebih kecil dari C.</td>
+            <td>Deterministik = konstan: mesin rusak tepat tiap 1000 menit selama tepat 50 menit.</td></tr>
+          <tr><td><b>E</b>: semua deterministik. Cukup satu replikasi karena hasilnya selalu sama. Rata-rata 0,52.</td>
+            <td>Kedatangan tiap 10 menit tepat, proses 7,5 menit tepat, rusak terjadwal. Tanpa keacakan, hasilnya sangat tidak
+              realistis.</td></tr>
+          <tr><td><b>F</b>: kedatangan dan proses deterministik, kerusakan acak. Rata-rata 1,13.</td>
+            <td>Seperti jalur produksi yang ritmenya teratur, tapi mesinnya tetap bisa rusak kapan saja.</td></tr>
+          <tr><td>Kesimpulan buku: perlakuan keacakan yang berbeda bisa memberi hasil yang sangat berbeda; godaan memakai
+              rata-rata sebagai nilai konstan itu berbahaya.</td>
+            <td>Inti Soal 10: tunjukkan bahwa model kalian sampai pada kesimpulan yang sama.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Exercises 10-13</h3>
+    <div class="table-scroll">
+      <table class="reading">
+        <thead><tr><th>Yang diminta soal</th><th>Artinya dan jebakannya</th></tr></thead>
+        <tbody>
+          <tr><td><b>10.</b> Buat model Example 1 dan reproduksi hasilnya <b>secara kualitatif</b>, tidak harus angka yang sama.
+              (a) Apakah model mendukung kesimpulan buku? (b) Plot jumlah di antrean terhadap waktu: bisakah terlihat kapan
+              kerusakan terjadi, dan berapa lama antrean kembali normal setelah perbaikan?</td>
+            <td>"Kualitatif" berarti yang dinilai <b>pola dan urutannya</b> (C paling besar, E paling kecil), bukan angka persis.
+              Angka beda sedikit itu wajar karena bilangan acaknya berbeda.</td></tr>
+          <tr><td><b>11.</b> Ulangi dengan kerusakan <b>frekuensi tinggi</b>: TTF eksponensial rata-rata 2 menit, TTR eksponensial
+              rata-rata 0,1 menit (6 detik). Bandingkan dengan frekuensi rendah: rata-rata jumlah downtime per entitas,
+              rata-rata durasi downtime, rata-rata waktu menyelesaikan service (termasuk downtime), dan % waktu down.
+              Apakah % down identik atau hanya dekat? Apa yang terjadi kalau run diperpanjang? Apakah kesimpulannya sama
+              dengan buku? Beri rekomendasi.</td>
+            <td>"Downtime per entitas" = berapa kali sebuah part <b>sedang di mesin</b> ketika mesin rusak; kerusakan saat mesin
+              menganggur tidak dihitung. % down teori 4,76% untuk kedua frekuensi; simulasi hanya <b>mendekati</b> dan makin dekat
+              kalau run makin panjang.</td></tr>
+          <tr><td><b>12.</b> Sama seperti 11, tapi part yang terkena downtime harus <b>diproses ulang dari awal</b>. Kalau waktu
+              proses acak, ambil nilai acak baru; kalau konstan, mulai lagi dari nol.</td>
+            <td>Berlaku untuk frekuensi rendah dan tinggi. Pekerjaan yang sudah dikerjakan hilang. Untuk kasus konstan (E, F)
+              di frekuensi tinggi, ini membuat sistem tidak stabil.</td></tr>
+          <tr><td><b>13.</b> Sama seperti 11, tapi part yang terkena downtime <b>di-scrap</b> (dibuang). Bagaimana pengaruhnya di
+              frekuensi rendah dan tinggi, dan apa rekomendasinya?</td>
+            <td>Part yang dibuang keluar dari sistem dan tidak kembali ke antrean. Lihat juga berapa part <b>baik</b> yang
+              keluar per jam, bukan hanya L<sub>q</sub>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="key">
+      <span class="tag">Ringkas</span>
+      <p>Satu mesin, part datang tiap ±10 menit, proses ±7,5 menit, mesin kadang rusak. Yang diukur: rata-rata jumlah
+        part di antrean. Soal 10 membandingkan 6 cara memodelkan kerusakan, Soal 11 mengganti pola kerusakan, Soal 12-13
+        mengganti nasib part yang sedang diproses saat mesin rusak.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="step-no">9</span><h3>Ceritanya: mesin fotokopi yang kadang macet</h3></div>
+    <p>Example 1 di buku sebenarnya tentang mesin pabrik yang memproses part. Supaya mudah, kita tetap bayangkan
+      tempat fotokopi.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Yang terjadi</th><th>Angka di soal</th><th>Bahasa sehari-hari</th></tr></thead>
+        <tbody>
+          <tr><td>Kedatangan</td><td class="mono">Exp, rata-rata 10 mnt</td><td>Orang datang acak, kira-kira 6 orang per jam</td></tr>
+          <tr><td>Lama proses</td><td class="mono">Exp, rata-rata 7,5 mnt</td><td>Fotokopi rata-rata 7,5 menit, kadang cepat kadang lama</td></tr>
+          <tr><td>Mesin macet (frekuensi rendah)</td><td class="mono">TTF 1000 mnt, TTR 50 mnt</td><td>Rata-rata macet tiap ±16,7 jam, sekali macet ±50 menit</td></tr>
+          <tr><td>Mesin macet (frekuensi tinggi, Soal 11)</td><td class="mono">TTF 2 mnt, TTR 0,1 mnt</td><td>Macet tiap ±2 menit, tapi cuma ±6 detik</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">TTF = <i>time to failure</i> (lama sampai rusak), TTR = <i>time to repair</i> (lama perbaikan).
+      Di kedua frekuensi, mesin macet 4,76% dari total waktu: 50 ÷ 1050 = 0,1 ÷ 2,1.</p>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="step-no">10</span><h3>Enam cara memodelkan mesin macet (Kasus A-F)</h3></div>
+    <p>Pertanyaan utama buku: kalau kita menyederhanakan cara memodelkan mesin macet, seberapa salah hasilnya?</p>
+    <div class="cases">
+      <div class="case"><span class="letter">A</span><p><b>Abaikan macetnya.</b> "Anggap saja mesin tidak pernah macet."</p></div>
+      <div class="case"><span class="letter">B</span><p><b>Perlambat fotokopinya.</b> "Macetnya dirata-rata saja: anggap fotokopi 8 menit, bukan 7,5."</p></div>
+      <div class="case correct"><span class="letter">C · yang benar</span><p><b>Semua acak.</b> Kedatangan, fotokopi, kapan macet, dan lama macet semuanya acak seperti aslinya.</p></div>
+      <div class="case"><span class="letter">D</span><p><b>Macet terjadwal.</b> Fotokopi acak, tapi mesin macet tepat tiap 1000 menit selama tepat 50 menit.</p></div>
+      <div class="case"><span class="letter">E</span><p><b>Semua tetap.</b> Orang datang tepat tiap 10 menit, fotokopi tepat 7,5 menit, macet terjadwal.</p></div>
+      <div class="case"><span class="letter">F</span><p><b>Kedatangan dan fotokopi tetap, macet acak.</b> Seperti jalur produksi yang ritmenya teratur.</p></div>
+    </div>
+    <div class="demo">
+      <div class="demo-title">Hasil laporan akhir: rata-rata orang mengantre (L<sub>q</sub>), 50 replikasi, part dilanjutkan setelah mesin pulih</div>
+      <div class="bars" id="case-bars"></div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--queue)"></i>macet jarang tapi lama</span>
+        <span><i class="sw" style="background:var(--down)"></i>macet sering tapi sebentar</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="lab">
+    <div class="step-head"><span class="step-no">11</span><h3>Lab simulasi: coba sendiri semua kombinasi</h3></div>
+    <p>Simulator ini memakai logika yang sama dengan model JaamSim di laporan, dijalankan 100.000 menit di browser.
+      Area oranye adalah saat mesin macet. Karena acak, hasil satu run bisa sedikit berbeda dari angka laporan
+      (rata-rata 50 replikasi di laporan akhir).</p>
+    <div class="demo">
+      <div class="controls">
+        <div class="field">
+          <label for="lab-case">Kasus</label>
+          <select id="lab-case">
+            <option value="A">A · abaikan macet</option>
+            <option value="B">B · fotokopi 8 mnt</option>
+            <option value="C" selected>C · semua acak (benar)</option>
+            <option value="D">D · macet terjadwal</option>
+            <option value="E">E · semua tetap</option>
+            <option value="F">F · tetap, macet acak</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="lab-freq">Pola macet</label>
+          <select id="lab-freq">
+            <option value="Low" selected>Jarang tapi lama (Soal 10)</option>
+            <option value="High">Sering tapi sebentar (Soal 11)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="lab-policy">Kalau macet saat dipakai</label>
+          <select id="lab-policy">
+            <option value="Resume" selected>Lanjutkan (Soal 10-11)</option>
+            <option value="Reprocess">Ulang dari awal (Soal 12)</option>
+            <option value="Scrap">Dibuang (Soal 13)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="lab-zoom">Tampilkan</label>
+          <select id="lab-zoom">
+            <option value="all" selected>Seluruh run (0-100.000 mnt)</option>
+            <option value="mid">Zoom menit 20.000-30.000</option>
+            <option value="short">Zoom 300 menit pertama</option>
+          </select>
+        </div>
+        <button type="button" id="lab-run">Jalankan</button>
+      </div>
+      <canvas id="cv-lab" height="230" aria-label="Grafik antrean lab simulasi"></canvas>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--queue)"></i>orang mengantre</span>
+        <span><i class="sw" style="background:var(--down-soft);border:1px solid var(--down)"></i>mesin macet</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="lbl">L<sub>q</sub> run ini</span><span class="val" id="lab-lq">-</span></div>
+        <div class="stat"><span class="lbl">L<sub>q</sub> di laporan</span><span class="val" id="lab-report">-</span></div>
+        <div class="stat"><span class="lbl">Selesai per jam</span><span class="val" id="lab-good">-</span></div>
+        <div class="stat"><span class="lbl">Dibuang</span><span class="val" id="lab-scrap">-</span></div>
+        <div class="stat"><span class="lbl">Waktu mesin macet</span><span class="val" id="lab-down">-</span></div>
+        <div class="stat"><span class="lbl">Masih antre di akhir</span><span class="val" id="lab-end">-</span></div>
+      </div>
+      <p class="callout" id="lab-msg">-</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="step-no">12</span><h3>Soal 10: apakah model mendukung kesimpulan buku?</h3></div>
+    <p><b>Jawaban: ya.</b> Model yang benar (C) memberi antrean rata-rata <span class="num">4,01</span> orang. Semua
+      jalan pintas memberi angka lebih kecil: D 3,26, B 3,20, A 2,25, F 1,08, E 0,50. Urutannya sama dengan tabel di buku.</p>
+    <div class="analogy">
+      <span class="tag">Analogi</span>
+      <p>Kasus E seperti petugas yang menulis laporan "tempat fotokopi kita tidak pernah ramai" karena ia menganggap
+        semua orang datang tepat tiap 10 menit dan fotokopi tepat 7,5 menit. Di atas kertas mesin selalu sempat selesai
+        sebelum orang berikutnya datang. Kenyataannya orang datang bergerombol, dan antrean terbentuk.</p>
+    </div>
+    <p><b>Soal 10(b): bisakah melihat kapan mesin macet dari grafik antrean?</b> Bisa, jelas sekali. Setiap kali macet,
+      antrean naik hampir lurus karena orang terus datang sementara mesin diam. Di laporan akhir, dari 88 kali macet,
+      puncak antrean rata-rata 9 orang dan paling tinggi 33 orang.</p>
+    <p><b>Berapa lama kembali normal?</b> Setelah mesin pulih, antrean butuh median sekitar <b>93 menit (±1,5 jam)</b>
+      untuk kembali ke 2 orang atau kurang. Lambat, karena mesin hanya punya sisa kapasitas sekitar 21%: tiap jam ia
+      bisa melayani 8 orang, sementara yang datang 6 orang, jadi antrean hanya berkurang ±2 orang per jam.</p>
+    <div class="analogy">
+      <span class="tag">Analogi</span>
+      <p>Seperti jalan tol setelah kecelakaan. Kecelakaannya dibereskan dalam 50 menit, tapi kemacetan baru benar-benar
+        hilang berjam-jam kemudian, karena mobil yang sudah menumpuk harus "dicicil" sambil mobil baru terus masuk.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="step-no">13</span><h3>Soal 11: macet sering tapi sebentar</h3></div>
+    <p>Total waktu macetnya sama-sama 4,76%. Bedanya hanya pola: <b>jarang tapi lama</b> lawan <b>sering tapi sebentar</b>.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Yang dibandingkan soal</th><th class="num">Jarang-lama</th><th class="num">Sering-sebentar</th></tr></thead>
+        <tbody>
+          <tr><td>Rata-rata kali macet per orang</td><td class="num">0,008</td><td class="num">3,751</td></tr>
+          <tr><td>Rata-rata lama sekali macet</td><td class="num">49,94 mnt</td><td class="num">0,10 mnt</td></tr>
+          <tr><td>Rata-rata waktu menyelesaikan fotokopi</td><td class="num">7,9 mnt</td><td class="num">7,9 mnt</td></tr>
+          <tr><td>% waktu mesin macet</td><td class="num">4,73%</td><td class="num">4,76%</td></tr>
+          <tr><td>L<sub>q</sub> Kasus C</td><td class="num">4,01</td><td class="num">2,92</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="analogy">
+      <span class="tag">Analogi</span>
+      <p><b>Sering-sebentar</b> seperti kertas yang tersendat sebentar tiap beberapa halaman: fotokopi jadi sedikit lebih
+        lama, tapi tidak ada yang sampai menumpuk. <b>Jarang-lama</b> seperti mesin mati total dan menunggu teknisi:
+        orang yang datang selama itu menumpuk semua.</p>
+    </div>
+    <p><b>Apakah % macet harus persis 4,76%?</b> Tidak harus persis, cukup dekat. % macet hasil simulasi adalah hasil
+      "lemparan dadu". Pada pola sering-sebentar ada ±47.620 kali macet dalam satu run, jadi rata-ratanya sangat stabil
+      (4,76%). Pada pola jarang-lama hanya ±95 kali macet, jadi masih meleset sedikit (4,73%). Makin panjang
+      simulasinya, makin dekat ke 4,76%.</p>
+    <div class="analogy">
+      <span class="tag">Analogi</span>
+      <p>Lempar koin 10 kali, bisa keluar 7 angka (70%). Lempar 10.000 kali, hasilnya pasti dekat 50%.</p>
+    </div>
+    <p><b>Kesimpulannya berbeda dari buku:</b> untuk macet sering-sebentar, cara B (anggap fotokopi sedikit lebih lama)
+      ternyata sudah cukup akurat, karena macetnya "terserap" di dalam tiap fotokopi. Untuk macet jarang-lama, cara B
+      salah besar.</p>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="step-no">14</span><h3>Soal 12: kalau macet, fotokopi diulang dari awal</h3></div>
+    <div class="analogy">
+      <span class="tag">Analogi</span>
+      <p>Mencetak skripsi 75 halaman, listrik padam di halaman 60, dan mesin harus mulai lagi dari halaman 1.</p>
+    </div>
+    <ul>
+      <li><b>Macet jarang-lama</b>: hampir tidak berpengaruh, karena hanya ±0,8% orang yang kebetulan sedang fotokopi
+        saat macet.</li>
+      <li><b>Macet sering-sebentar, lama fotokopi acak</b> (C, D): hampir sama dengan dilanjutkan
+        (L<sub>q</sub> 2,92 lawan 2,92, praktis sama persis dengan 50 replikasi). Ini karena sifat <b>memoryless</b> distribusi eksponensial.</li>
+      <li><b>Macet sering-sebentar, lama fotokopi tetap 7,5 menit</b> (E, F): <b>kacau</b>. Mesin macet rata-rata tiap
+        2 menit, jadi peluang 7,5 menit lewat tanpa macet hanya 2,4%. Hampir tidak ada yang selesai, antrean tumbuh
+        sampai ribuan orang. Coba di Lab: Kasus F, sering-sebentar, ulang dari awal.</li>
+    </ul>
+    <div class="analogy">
+      <span class="tag">Analogi memoryless</span>
+      <p>Menunggu ojek online di tempat yang benar-benar acak: sudah menunggu 10 menit tidak membuat ojek "lebih segera"
+        datang. Sama dengan fotokopi yang waktunya eksponensial: sudah berjalan 5 menit, sisa waktunya tetap acak seperti
+        baru mulai. Jadi mengulang dari awal tidak terlalu merugikan.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="step-no">15</span><h3>Soal 13: kalau macet, kertasnya dibuang</h3></div>
+    <div class="analogy">
+      <span class="tag">Analogi</span>
+      <p>Kertas yang sedang dicetak rusak tergulung mesin. Orangnya pulang dengan tangan kosong dan tidak kembali.</p>
+    </div>
+    <ul>
+      <li><b>Macet jarang-lama</b>: hanya 0,7-0,8% yang dibuang. Antrean sedikit lebih pendek karena orang yang gagal
+        tidak antre lagi.</li>
+      <li><b>Macet sering-sebentar</b>: 79-100% dibuang (100% di Kasus E). Hanya 0,00-1,26 orang per jam yang berhasil.</li>
+    </ul>
+    <div class="key">
+      <span class="tag">Jebakan</span>
+      <p>Di kasus ini L<sub>q</sub> hampir 0, kelihatannya bagus. Padahal antrean sepi karena hampir semua orang pergi
+        tanpa hasil. Seperti warung yang terlihat lengang bukan karena pelayanannya cepat, tapi karena pembeli kabur.
+        Karena itu jumlah yang berhasil dilayani per jam harus selalu ikut dilihat.</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><span class="step-no">16</span><h3>Rekomendasi dalam bahasa sehari-hari</h3></div>
+    <ol>
+      <li><b>Macet jarang tapi lama?</b> Modelkan macetnya apa adanya (acak). Jalan pintas apa pun meremehkan antrean.</li>
+      <li><b>Macet sering tapi sebentar, dan pekerjaan bisa dilanjutkan?</b> Boleh pakai jalan pintas B: anggap prosesnya
+        sedikit lebih lama.</li>
+      <li><b>Pekerjaan harus diulang atau dibuang kalau macet?</b> Wajib modelkan macetnya apa adanya, karena hasilnya bisa
+        kacau total.</li>
+      <li><b>Untuk pengelola tempat fotokopi:</b> kalau macet membuat kertas rusak, kurangi <i>seberapa sering</i> macet
+        (servis rutin di sela-sela pelanggan), bukan hanya mempercepat perbaikan. Kalau bisa, pilih mesin yang bisa
+        melanjutkan cetakan setelah macet.</li>
+      <li><b>Sediakan ruang tunggu</b> untuk lonjakan setelah macet panjang (bisa sampai ±33 orang) dan perkirakan antrean
+        butuh ±1,5 jam (median 93 menit) untuk normal kembali.</li>
+    </ol>
+  </section>
+
+  <section class="step" id="data">
+    <div class="step-head"><span class="step-no">17</span><h3>Dari model ke laporan: bagaimana datanya diperoleh dan dicek</h3></div>
+    <p>Semua angka di laporan akhir berasal dari satu rantai kerja yang bisa diulang siapa saja. Tidak ada angka yang
+      diketik tangan.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Langkah</th><th>Yang terjadi</th><th>Analogi</th></tr></thead>
+        <tbody>
+          <tr><td><b>1. Model</b></td><td>File <span class="mono">downtime_final.cfg</span> berisi aturan main: objek, distribusi, dan
+            daftar angka yang harus dicatat (<span class="mono">RunOutputList</span>).</td><td>Resep masakan.</td></tr>
+          <tr><td><b>2. Jalankan</b></td><td>JaamSim dijalankan tanpa jendela (<span class="mono">-b -h</span>): 36 skenario × 50 replikasi
+            = 1.800 run, ±7 menit.</td><td>Dapur memasak 1.800 porsi sesuai resep.</td></tr>
+          <tr><td><b>3. Data mentah</b></td><td>Setiap run selesai, JaamSim menulis satu baris angka ke file
+            <span class="mono">.dat</span>.</td><td>Catatan kasir: satu baris per transaksi.</td></tr>
+          <tr><td><b>4. Olah</b></td><td>Skrip Python menghitung rata-rata, selang kepercayaan, uji t, lalu membuat tabel dan grafik.</td>
+            <td>Akuntan merekap catatan kasir jadi laporan bulanan.</td></tr>
+          <tr><td><b>5. Laporan</b></td><td>Typst membaca tabel dan angka langsung dari file hasil skrip.</td>
+            <td>Laporan dicetak langsung dari rekap, tidak disalin ulang.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Seed dan replikasi</h3>
+    <p>Komputer tidak benar-benar melempar dadu. Ia memakai deretan angka "acak" yang ditentukan oleh <b>seed</b>.
+      Seed sama, deretan sama, hasil sama persis. Itu yang membuat simulasi bisa diulang dan dicek.</p>
+    <ul>
+      <li><b>Antar-replikasi harus berbeda.</b> Replikasi 1, 2, ..., 50 masing-masing memakai potongan deretan yang berbeda,
+        supaya benar-benar seperti 50 hari yang berbeda.</li>
+      <li><b>Antar-kasus sengaja sama</b> (<i>common random numbers</i>). Replikasi ke-7 Kasus B dan Kasus C memakai lemparan
+        dadu yang sama, jadi perbedaan hasilnya murni karena cara memodelkan, bukan karena kebetulan. Inilah dasar uji t
+        berpasangan.</li>
+      <li><b>Percobaan akhir memakai seed baru</b> (101-104, progres memakai 1-4) dan 50 replikasi, karena analisis di laporan
+        progres menunjukkan Kasus C-Low butuh ±45 replikasi untuk presisi ±0,2.</li>
+    </ul>
+    <div class="key">
+      <span class="tag">Pelajaran nyata</span>
+      <p>Percobaan pertama memakai pengaturan <span class="mono">GlobalSubstreamSeed</span>. Ternyata pengaturan itu membuat
+        ke-50 replikasi memakai deretan yang sama, jadi semua hasilnya kembar. Seperti memfotokopi satu lembar kuesioner
+        50 kali lalu menyebutnya 50 responden. Pemeriksaan otomatis menolaknya, datanya dibuang, dan percobaan diulang dengan
+        seed per distribusi.</p>
+    </div>
+
+    <h3>18 pemeriksaan otomatis</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Kelompok</th><th>Yang dicek</th><th>Analogi</th></tr></thead>
+        <tbody>
+          <tr><td><b>Keaslian</b></td><td>Sidik jari SHA-256 setiap file data dicatat saat run dan dicek ulang; program JaamSim
+            juga. Kalau satu angka saja diubah, sidik jarinya berubah total.</td><td>Segel dan nomor seri pada amplop soal ujian.</td></tr>
+          <tr><td><b>Kelengkapan</b></td><td>1.800 baris, 36 kombinasi, dan 50 nilai berbeda per skenario acak.</td>
+            <td>Menghitung jumlah lembar jawaban sebelum dinilai.</td></tr>
+          <tr><td><b>Kesesuaian soal</b></td><td>Parameter dibaca langsung dari file model: 10 mnt, 7,5 mnt, 1000/50, 2/0,1, run 100.000 mnt.
+            Input acak rata-ratanya cocok (±0,02%). Kedatangan konstan tepat 10.000, kerusakan konstan tepat 95 dan 47.619 kali.</td>
+            <td>Mencocokkan resep yang dipakai dapur dengan resep di buku.</td></tr>
+          <tr><td><b>Konservasi</b></td><td>Datang = selesai + dibuang + masih antre (+1 kalau ada yang sedang di mesin), di setiap
+            replikasi.</td><td>Uang di laci kasir harus sama dengan catatan penjualan.</td></tr>
+          <tr><td><b>Validasi</b></td><td>Kasus A cocok dengan rumus M/M/1 (2,25); urutan Kasus A-F sama dengan buku; % macet
+            mendekati 4,76%.</td><td>Timbangan dicek dengan anak timbangan yang beratnya sudah pasti.</td></tr>
+          <tr><td><b>Reproduksibilitas</b></td><td>Sebagian skenario dijalankan ulang terpisah dan hasilnya identik sampai digit
+            terakhir; grafik antrean (Soal 10b) memberi L<sub>q</sub> yang sama dengan run utama.</td>
+            <td>Resep dimasak ulang di dapur lain, rasanya persis sama.</td></tr>
+          <tr><td><b>Perhitungan</b></td><td>Rata-rata dari skrip sama dengan ringkasan bawaan JaamSim; tabel laporan dihitung ulang
+            dari data mentah.</td><td>Dua akuntan merekap catatan yang sama dan hasilnya cocok.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Hasil percobaan akhir: 18 dari 18 pemeriksaan lulus. Semua bisa dicek ulang dengan satu perintah
+      (<span class="mono">pipeline.py verify</span>) tanpa menjalankan simulasi lagi.</p>
+  </section>
+
+  <section class="step" id="kamus">
+    <div class="step-head"><span class="step-no">18</span><h3>Kamus istilah</h3></div>
+    <dl class="glossary">
+      <dt>Entitas</dt><dd>Benda yang bergerak di sistem: orang, part, lembar logam.</dd>
+      <dt>Server</dt><dd>Yang melayani entitas: mesin fotokopi, mesin pabrik, kasir.</dd>
+      <dt>Event</dt><dd>Kejadian yang mengubah keadaan sistem: datang, selesai, macet, pulih.</dd>
+      <dt>Distribusi</dt><dd>Pola keacakan. Eksponensial: acak, kebanyakan pendek, sesekali sangat panjang. Konstan: selalu sama.</dd>
+      <dt>Memoryless</dt><dd>Sifat eksponensial: waktu yang sudah lewat tidak memengaruhi sisa waktu.</dd>
+      <dt>TTF / TTR</dt><dd>Lama sampai rusak / lama perbaikan.</dd>
+      <dt>L<sub>q</sub>, W<sub>q</sub>, W</dt><dd>Rata-rata jumlah antre, rata-rata waktu tunggu, rata-rata waktu di sistem.</dd>
+      <dt>Utilisasi (ρ)</dt><dd>Fraksi waktu mesin sibuk.</dd>
+      <dt>Replikasi</dt><dd>Satu kali menjalankan simulasi dengan bilangan acak yang berbeda.</dd>
+      <dt>Selang kepercayaan (CI)</dt><dd>Rentang tempat nilai sebenarnya hampir pasti berada, misalnya 4,01 ± 0,19.</dd>
+      <dt>Warm-up</dt><dd>Periode awal yang dibuang karena simulasi dimulai dari kondisi kosong yang tidak biasa.</dd>
+      <dt>Steady-state</dt><dd>Sistem yang berjalan terus tanpa akhir alami; yang diukur adalah rata-rata jangka panjang.</dd>
+      <dt>Verifikasi</dt><dd>Mengecek program berjalan sesuai rancangan.</dd>
+      <dt>Validasi</dt><dd>Mengecek model mirip kenyataan.</dd>
+      <dt>Uji t berpasangan</dt><dd>Mengecek apakah beda dua kasus nyata atau kebetulan, dengan mengadu keduanya memakai lemparan dadu yang sama.</dd>
+      <dt>Seed</dt><dd>Angka awal penghasil deretan bilangan acak. Seed sama, hasil simulasi sama persis.</dd>
+      <dt>Common random numbers</dt><dd>Memakai lemparan dadu yang sama untuk kasus-kasus yang dibandingkan, supaya perbandingannya adil.</dd>
+      <dt>SHA-256</dt><dd>Sidik jari file: satu angka saja berubah, sidik jarinya berubah total. Dipakai untuk membuktikan data tidak diubah.</dd>
+      <dt>Petri net</dt><dd>Gambar logika sistem: lingkaran (place) menyimpan token, batang (transisi) memindahkan token saat sebuah event terjadi.</dd>
+    </dl>
+  </section>
+
+  <footer>Angka hasil diambil dari laporan akhir kelompok (model JaamSim, 50 replikasi × 100.000 menit per skenario, 18/18 pemeriksaan lulus).
+    Rujukan: Banks, Carson, Nelson, Nicol, <i>Discrete-Event System Simulation</i>, edisi ke-5.</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Data dari laporan akhir (Lq, part baik per jam, % dibuang; rata-rata 50 replikasi) ----------
+  const REPORT = {
+    "A-Low-Resume":[2.25,6.0,0.0],
+    "A-Low-Reprocess":[2.25,6.0,0.0],
+    "A-Low-Scrap":[2.25,6.0,0.0],
+    "A-High-Resume":[2.25,6.0,0.0],
+    "A-High-Reprocess":[2.25,6.0,0.0],
+    "A-High-Scrap":[2.25,6.0,0.0],
+    "B-Low-Resume":[3.2,6.0,0.0],
+    "B-Low-Reprocess":[3.2,6.0,0.0],
+    "B-Low-Scrap":[3.2,6.0,0.0],
+    "B-High-Resume":[3.2,6.0,0.0],
+    "B-High-Reprocess":[3.2,6.0,0.0],
+    "B-High-Scrap":[3.2,6.0,0.0],
+    "C-Low-Resume":[4.01,6.0,0.0],
+    "C-Low-Reprocess":[4.06,6.0,0.0],
+    "C-Low-Scrap":[3.73,5.95,0.7],
+    "C-High-Resume":[2.92,6.0,0.0],
+    "C-High-Reprocess":[2.92,6.0,0.0],
+    "C-High-Scrap":[0.03,1.26,78.9],
+    "D-Low-Resume":[3.26,6.0,0.0],
+    "D-Low-Reprocess":[3.31,6.0,0.0],
+    "D-Low-Scrap":[3.07,5.95,0.7],
+    "D-High-Resume":[2.92,6.0,0.0],
+    "D-High-Reprocess":[2.9,6.0,0.0],
+    "D-High-Scrap":[0.01,0.85,85.9],
+    "E-Low-Resume":[0.5,6.0,0.0],
+    "E-Low-Reprocess":[0.5,6.0,0.0],
+    "E-Low-Scrap":[0.5,6.0,0.0],
+    "E-High-Resume":[0.0,6.0,0.0],
+    "E-High-Reprocess":["5.000 (terus naik)",0.0,0.0],
+    "E-High-Scrap":[0.0,0.0,100.0],
+    "F-Low-Resume":[1.08,6.0,0.0],
+    "F-Low-Reprocess":[1.2,6.0,0.0],
+    "F-Low-Scrap":[1.0,5.95,0.8],
+    "F-High-Resume":[0.0,6.0,0.0],
+    "F-High-Reprocess":["4.426 (terus naik)",0.69,0.0],
+    "F-High-Scrap":[0.0,0.14,97.6]
+  };
+  const CASE_LQ = { A:[2.25,2.25], B:[3.2,3.2], C:[4.01,2.92], D:[3.26,2.92], E:[0.5,0.0], F:[1.08,0.0] };
+
+  // ---------- Util ----------
+  const fmt = (x, d = 2) => Number(x).toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const expo = (r, m) => -m * Math.log(1 - r());
+
+  // ---------- Simulasi kejadian diskrit: satu mesin, opsional macet ----------
+  // c: {T, iat, iatRandom, svc, svcRandom, fail: null | {ttf, ttr, random}, policy, seed, traceTo}
+  function simulate(c) {
+    const rA = mulberry32(c.seed * 7919 + 1), rS = mulberry32(c.seed * 7919 + 2);
+    const rF = mulberry32(c.seed * 7919 + 3), rR = mulberry32(c.seed * 7919 + 4);
+    const drawA = () => (c.iatRandom ? expo(rA, c.iat) : c.iat);
+    const drawS = () => (c.svcRandom ? expo(rS, c.svc) : c.svc);
+    const f = c.fail;
+    const drawF = () => (f.random ? expo(rF, f.ttf) : f.ttf);
+    const drawR = () => (f.random ? expo(rR, f.ttr) : f.ttr);
+
+    let t = 0, tA = drawA(), tC = Infinity, tF = f ? drawF() : Infinity, tR = Infinity;
+    const q = []; let head = 0, front = null, busy = null, down = false;
+    let area = 0, busyT = 0, downT = 0, done = 0, scrap = 0, nFail = 0, nHit = 0, waitSum = 0;
+    const arrT = [];
+    const trace = [[0, 0]], downs = []; let downStart = 0;
+    const qlen = () => q.length - head + (front !== null ? 1 : 0);
+    const rec = () => { if (t <= c.traceTo) trace.push([t, qlen()]); };
+
+    function start() {
+      if (busy || down) return;
+      let s;
+      if (front !== null) { s = front; front = null; }
+      else if (head < q.length) {
+        s = q[head]; waitSum += t - arrT[head]; head++;
+        if (head > 4096 && head * 2 > q.length) { q.splice(0, head); arrT.splice(0, head); head = 0; }
+      } else return;
+      busy = { rem: s }; tC = t + s; rec();
+    }
+
+    for (;;) {
+      const tn = Math.min(tA, tC, tF, tR);
+      const until = Math.min(tn, c.T);
+      const dt = until - t;
+      area += qlen() * dt;
+      if (busy && !down) busyT += dt;
+      if (down) downT += dt;
+      t = until;
+      if (tn > c.T) {
+        if (down && downStart <= c.traceTo) downs.push([downStart, Math.min(c.T, c.traceTo)]);
+        break;
+      }
+      if (tn === tR) {
+        down = false; tR = Infinity; tF = t + drawF();
+        if (downStart <= c.traceTo) downs.push([downStart, Math.min(t, c.traceTo)]);
+        if (busy) tC = t + busy.rem; else start();
+      } else if (tn === tC) {
+        busy = null; tC = Infinity; done++; start();
+      } else if (tn === tF) {
+        down = true; nFail++; tF = Infinity; downStart = t; tR = t + drawR();
+        if (busy) {
+          nHit++;
+          if (c.policy === "Resume") { busy.rem = tC - t; tC = Infinity; }
+          else if (c.policy === "Reprocess") { front = drawS(); busy = null; tC = Infinity; rec(); }
+          else { busy = null; scrap++; tC = Infinity; }
+        }
+      } else {
+        q.push(drawS()); arrT.push(t); tA = t + drawA(); rec(); start();
+      }
+    }
+    const served = head; // jumlah yang pernah mulai dilayani dari antrean
+    return {
+      Lq: area / c.T, util: busyT / c.T, downFrac: downT / c.T, done, scrap, nFail, nHit,
+      goodPerHour: 60 * done / c.T, endQueue: qlen(), Wq: served ? waitSum / served : 0, trace, downs
+    };
+  }
+
+  // ---------- Canvas helpers ----------
+  function prepCanvas(cv) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = cv.clientWidth, h = cv.getAttribute("height") * 1;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    cv.style.height = h + "px";
+    const ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    return { ctx, w, h };
+  }
+  function niceMax(v) {
+    if (v <= 5) return 5;
+    const p = Math.pow(10, Math.floor(Math.log10(v)));
+    for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= v) return m * p;
+    return 10 * p;
+  }
+  function drawTrace(cv, res, t0, t1) {
+    const { ctx, w, h } = prepCanvas(cv);
+    const L = 44, R = 10, T = 10, B = 26;
+    const pw = w - L - R, ph = h - T - B;
+    let ymax = 0;
+    const tr = res.trace;
+    // nilai antrean pada t0
+    let i = 0; while (i + 1 < tr.length && tr[i + 1][0] <= t0) i++;
+    for (let k = i; k < tr.length && tr[k][0] <= t1; k++) ymax = Math.max(ymax, tr[k][1]);
+    ymax = niceMax(Math.max(ymax, 4));
+    const X = (t) => L + ((t - t0) / (t1 - t0)) * pw;
+    const Y = (v) => T + ph - (v / ymax) * ph;
+    ctx.font = "11px " + css("--font-mono");
+    ctx.fillStyle = css("--down-soft");
+    for (const [a, b] of res.downs) {
+      if (b < t0 || a > t1) continue;
+      const xa = X(Math.max(a, t0)), xb = X(Math.min(b, t1));
+      ctx.fillRect(xa, T, Math.max(1, xb - xa), ph);
+    }
+    ctx.strokeStyle = css("--line"); ctx.lineWidth = 1; ctx.fillStyle = css("--muted");
+    ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    for (let k = 0; k <= 4; k++) {
+      const v = (ymax * k) / 4, y = Y(v);
+      ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(L + pw, y); ctx.stroke();
+      ctx.fillText(fmt(v, v % 1 ? 1 : 0), L - 6, y);
+    }
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    for (let k = 0; k <= 4; k++) {
+      const tv = t0 + ((t1 - t0) * k) / 4;
+      ctx.fillText(fmt(tv, 0), X(tv), T + ph + 6);
+    }
+    // garis antrean: maksimum per kolom piksel agar tetap ringan
+    ctx.strokeStyle = css("--queue"); ctx.lineWidth = 1.3;
+    const cols = Math.max(1, Math.floor(pw));
+    const colMax = new Float64Array(cols).fill(-1), colMin = new Float64Array(cols).fill(Infinity);
+    let cur = tr[i] ? tr[i][1] : 0;
+    let k = i + 1, lastCol = -1;
+    for (let cIdx = 0; cIdx < cols; cIdx++) {
+      const ta = t0 + ((t1 - t0) * cIdx) / cols, tb = t0 + ((t1 - t0) * (cIdx + 1)) / cols;
+      let mx = cur, mn = cur;
+      while (k < tr.length && tr[k][0] < tb) { cur = tr[k][1]; if (cur > mx) mx = cur; if (cur < mn) mn = cur; k++; }
+      colMax[cIdx] = mx; colMin[cIdx] = mn; lastCol = cIdx;
+      if (tr.length && k >= tr.length && tb > tr[tr.length - 1][0] && ta > tr[tr.length - 1][0]) { /* tetap nilai terakhir */ }
+    }
+    ctx.beginPath();
+    for (let cIdx = 0; cIdx <= lastCol; cIdx++) {
+      const x = L + cIdx + 0.5;
+      if (cIdx === 0) ctx.moveTo(x, Y(colMin[cIdx]));
+      ctx.lineTo(x, Y(colMin[cIdx])); ctx.lineTo(x, Y(colMax[cIdx]));
+    }
+    ctx.stroke();
+    ctx.fillStyle = css("--muted"); ctx.textAlign = "left"; ctx.textBaseline = "top";
+    ctx.fillText("antre", 4, T - 2);
+    ctx.textAlign = "right"; ctx.fillText("menit", L + pw, T + ph + 6 + 12);
+  }
+
+  // ---------- 3. Demo distribusi ----------
+  let distMode = "exp", distSeed = 11;
+  function drawDist() {
+    const r = mulberry32(distSeed * 131 + 7);
+    const xs = [];
+    for (let k = 0; k < 400; k++) xs.push(distMode === "exp" ? expo(r, 7.5) : 7.5);
+    const { ctx, w, h } = prepCanvas(document.getElementById("cv-dist"));
+    const L = 34, R = 8, T = 10, B = 26, pw = w - L - R, ph = h - T - B;
+    const binW = 2, nb = 20; // 0-40 menit
+    const counts = new Array(nb).fill(0);
+    for (const x of xs) counts[Math.min(nb - 1, Math.floor(x / binW))]++;
+    const ymax = niceMax(Math.max(...counts));
+    ctx.font = "11px " + css("--font-mono");
+    ctx.strokeStyle = css("--line"); ctx.fillStyle = css("--muted"); ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    for (let k = 0; k <= 4; k++) {
+      const v = (ymax * k) / 4, y = T + ph - (v / ymax) * ph;
+      ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(L + pw, y); ctx.stroke();
+      ctx.fillText(fmt(v, 0), L - 6, y);
+    }
+    ctx.fillStyle = css("--accent");
+    const bw = pw / nb;
+    counts.forEach((cnt, b) => {
+      const bh = (cnt / ymax) * ph;
+      ctx.fillRect(L + b * bw + 1, T + ph - bh, bw - 2, bh);
+    });
+    ctx.fillStyle = css("--muted"); ctx.textAlign = "center"; ctx.textBaseline = "top";
+    for (let m = 0; m <= 40; m += 10) ctx.fillText(m + " mnt", L + (m / 40) * pw, T + ph + 6);
+    const mean = xs.reduce((a, b) => a + b, 0) / xs.length;
+    document.getElementById("dist-mean").textContent = fmt(mean) + " mnt";
+    document.getElementById("dist-min").textContent = fmt(Math.min(...xs)) + " mnt";
+    document.getElementById("dist-max").textContent = fmt(Math.max(...xs)) + " mnt";
+  }
+  function setDist(mode) {
+    distMode = mode;
+    document.getElementById("dist-exp").setAttribute("aria-pressed", mode === "exp");
+    document.getElementById("dist-const").setAttribute("aria-pressed", mode === "const");
+    drawDist();
+  }
+  document.getElementById("dist-exp").addEventListener("click", () => setDist("exp"));
+  document.getElementById("dist-const").addEventListener("click", () => setDist("const"));
+  document.getElementById("dist-again").addEventListener("click", () => { distSeed++; drawDist(); });
+
+  // ---------- 5. Simulator kecil ----------
+  let miniSeed = 1, miniRes = null;
+  function runMini() {
+    const iat = +document.getElementById("mini-iat").value;
+    const svc = +document.getElementById("mini-svc").value;
+    const rnd = document.getElementById("mini-random").checked;
+    document.getElementById("mini-iat-out").textContent = fmt(iat, 1) + " mnt";
+    document.getElementById("mini-svc-out").textContent = fmt(svc, 1) + " mnt";
+    const rho = svc / iat;
+    miniRes = simulate({ T: 50000, iat, iatRandom: rnd, svc, svcRandom: rnd, fail: null, policy: "Resume", seed: miniSeed, traceTo: 2000 });
+    drawTrace(document.getElementById("cv-mini"), miniRes, 0, 2000);
+    document.getElementById("mini-rho").textContent = fmt(rho);
+    document.getElementById("mini-lq").textContent = fmt(miniRes.Lq);
+    document.getElementById("mini-wq").textContent = fmt(miniRes.Wq, 1) + " mnt";
+    const th = document.getElementById("mini-theory");
+    if (!rnd) th.textContent = "tidak dipakai";
+    else if (rho >= 1) th.textContent = "tak terhingga";
+    else th.textContent = fmt((rho * rho) / (1 - rho));
+    const msg = document.getElementById("mini-msg");
+    if (rho >= 1) msg.textContent = "Mesin lebih lambat daripada orang datang (ρ ≥ 1): antrean terus bertambah dan tidak pernah habis.";
+    else if (!rnd) msg.textContent = "Tanpa keacakan, selama fotokopi lebih cepat dari jarak kedatangan, hampir tidak ada yang mengantre. Nyalakan lagi \"Waktu acak\" dan bandingkan.";
+    else if (rho > 0.85) msg.textContent = "Mesin sibuk lebih dari 85%: lihat betapa cepatnya antrean melonjak dibanding saat ρ = 0,75.";
+    else msg.textContent = "Coba: matikan \"Waktu acak\", lalu geser lama fotokopi ke 9,5 menit. Setelah itu nyalakan lagi.";
+  }
+  ["mini-iat", "mini-svc", "mini-random"].forEach((id) => document.getElementById(id).addEventListener("input", runMini));
+  document.getElementById("mini-run").addEventListener("click", () => { miniSeed++; runMini(); });
+
+  // ---------- 6. Replikasi ----------
+  let repBase = 100, repVals = [];
+  function runRep() {
+    repVals = [];
+    for (let k = 0; k < 10; k++) {
+      repVals.push(simulate({ T: 30000, iat: 10, iatRandom: true, svc: 7.5, svcRandom: true, fail: null, policy: "Resume", seed: repBase + k, traceTo: 0 }).Lq);
+    }
+    drawRep();
+  }
+  function drawRep() {
+    const n = repVals.length, mean = repVals.reduce((a, b) => a + b, 0) / n;
+    const sd = Math.sqrt(repVals.reduce((a, b) => a + (b - mean) ** 2, 0) / (n - 1));
+    const hw = 2.262 * sd / Math.sqrt(n);
+    const { ctx, w, h } = prepCanvas(document.getElementById("cv-rep"));
+    const L = 16, R = 16, pw = w - L - R;
+    const lo = 0, hi = Math.max(5, Math.ceil(Math.max(...repVals) + 0.5));
+    const X = (v) => L + ((v - lo) / (hi - lo)) * pw;
+    ctx.font = "11px " + css("--font-mono");
+    ctx.strokeStyle = css("--line"); ctx.beginPath(); ctx.moveTo(L, 96); ctx.lineTo(L + pw, 96); ctx.stroke();
+    ctx.fillStyle = css("--muted"); ctx.textAlign = "center"; ctx.textBaseline = "top";
+    for (let v = lo; v <= hi; v++) { ctx.fillText(String(v), X(v), 102); ctx.beginPath(); ctx.moveTo(X(v), 93); ctx.lineTo(X(v), 99); ctx.stroke(); }
+    ctx.fillStyle = css("--accent-soft"); ctx.fillRect(X(mean - hw), 20, X(mean + hw) - X(mean - hw), 60);
+    ctx.strokeStyle = css("--accent"); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(mean), 16); ctx.lineTo(X(mean), 84); ctx.stroke();
+    ctx.strokeStyle = css("--down"); ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(X(2.25), 12); ctx.lineTo(X(2.25), 90); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = css("--queue");
+    repVals.forEach((v, k) => { ctx.beginPath(); ctx.arc(X(v), 30 + (k % 5) * 11, 4.5, 0, Math.PI * 2); ctx.fill(); });
+    const inside = Math.abs(mean - 2.25) <= hw;
+    document.getElementById("rep-text").textContent =
+      "Hasil 10 replikasi: " + repVals.map((v) => fmt(v)).join("; ") + ". Rata-rata " + fmt(mean) + " ± " + fmt(hw) +
+      " (CI 95%: " + fmt(mean - hw) + " sampai " + fmt(mean + hw) + "). " +
+      (inside ? "Nilai teori 2,25 ada di dalam rentang ini." : "Kali ini nilai teori 2,25 tepat di luar rentang; itu wajar terjadi sekitar 5% dari waktu.");
+  }
+  document.getElementById("rep-run").addEventListener("click", () => { repBase += 10; runRep(); });
+
+  // ---------- 9. Grafik kasus ----------
+  (function drawBars() {
+    const box = document.getElementById("case-bars");
+    const max = 4.6;
+    for (const k of Object.keys(CASE_LQ)) {
+      const [lo, hi] = CASE_LQ[k];
+      const row = document.createElement("div"); row.className = "bar-row";
+      row.innerHTML = '<span class="letter">' + k + '</span><div class="bar-pair">' +
+        '<div class="bar lo" style="width:' + (lo / max) * 82 + '%"><span>' + fmt(lo) + '</span></div>' +
+        '<div class="bar hi" style="width:' + (hi / max) * 82 + '%"><span>' + fmt(hi) + '</span></div></div>';
+      box.appendChild(row);
+    }
+  })();
+
+  // ---------- 10. Lab ----------
+  let labSeed = 1, labRes = null;
+  function labConfig() {
+    const cs = document.getElementById("lab-case").value;
+    const fr = document.getElementById("lab-freq").value;
+    const pol = document.getElementById("lab-policy").value;
+    const det = cs === "E" || cs === "F";
+    const constFail = cs === "D" || cs === "E";
+    const fail = (cs === "A" || cs === "B") ? null :
+      { ttf: fr === "Low" ? 1000 : 2, ttr: fr === "Low" ? 50 : 0.1, random: !constFail };
+    return { cs, fr, pol, cfg: { T: 100000, iat: 10, iatRandom: !det, svc: cs === "B" ? 8 : 7.5, svcRandom: !det, fail, policy: pol, seed: labSeed, traceTo: 100000 } };
+  }
+  function labWindow() {
+    const z = document.getElementById("lab-zoom").value;
+    return z === "mid" ? [20000, 30000] : z === "short" ? [0, 300] : [0, 100000];
+  }
+  function runLab() {
+    const { cs, fr, pol, cfg } = labConfig();
+    labRes = simulate(cfg);
+    const [t0, t1] = labWindow();
+    drawTrace(document.getElementById("cv-lab"), labRes, t0, t1);
+    const unstable = labRes.endQueue > 100;
+    document.getElementById("lab-lq").textContent = unstable ? fmt(labRes.Lq, 0) : fmt(labRes.Lq);
+    const rep = REPORT[cs + "-" + fr + "-" + pol];
+    document.getElementById("lab-report").textContent = typeof rep[0] === "string" ? rep[0] : fmt(rep[0]);
+    document.getElementById("lab-good").textContent = fmt(labRes.goodPerHour);
+    const arrivals = labRes.done + labRes.scrap + labRes.endQueue;
+    document.getElementById("lab-scrap").textContent = fmt(arrivals ? (100 * labRes.scrap) / arrivals : 0, 1) + "%";
+    document.getElementById("lab-down").textContent = fmt(100 * labRes.downFrac) + "%";
+    document.getElementById("lab-end").textContent = fmt(labRes.endQueue, 0);
+    ["lab-lq", "lab-end"].forEach((id) => document.getElementById(id).parentElement.classList.toggle("warn", unstable));
+    document.getElementById("lab-scrap").parentElement.classList.toggle("warn", labRes.scrap > 0.2 * arrivals);
+    document.getElementById("lab-msg").textContent = labMessage(cs, fr, pol, labRes, unstable);
+  }
+  function labMessage(cs, fr, pol, r, unstable) {
+    if (cs === "A") return "Kasus A: mesin dianggap tidak pernah macet, jadi pola macet dan perlakuan tidak berpengaruh. Ini batas bawah yang terlalu optimis.";
+    if (cs === "B") return "Kasus B: macet tidak dimodelkan, hanya fotokopi diperlambat jadi 8 menit. Cukup akurat untuk macet sering-sebentar, tapi meremehkan antrean untuk macet jarang-lama.";
+    if (unstable) return "Antrean terus bertambah sampai akhir run: sistem tidak stabil. Waktu fotokopi tetap 7,5 menit, tapi mesin macet rata-rata tiap 2 menit, jadi hampir tidak ada yang sempat selesai.";
+    if (pol === "Scrap" && r.scrap > 0.2 * (r.done + r.scrap + r.endQueue)) return "Antrean terlihat sepi, padahal sebagian besar dibuang. Lihat \"Selesai per jam\": jauh di bawah 6 orang per jam yang datang.";
+    if (fr === "Low") return "Lihat area oranye: setiap kali mesin macet, antrean naik lurus, lalu turun pelan-pelan setelah mesin pulih. Pakai \"Zoom menit 20.000-30.000\" untuk melihat lebih jelas.";
+    return "Macet sering-sebentar: area oranye sangat tipis dan rapat. Antrean tidak melonjak karena tiap macet cuma ±6 detik. Pakai \"Zoom 300 menit pertama\" untuk melihat macetnya.";
+  }
+  ["lab-case", "lab-freq", "lab-policy"].forEach((id) => document.getElementById(id).addEventListener("change", runLab));
+  document.getElementById("lab-zoom").addEventListener("change", () => {
+    if (!labRes) return runLab();
+    const [t0, t1] = labWindow();
+    drawTrace(document.getElementById("cv-lab"), labRes, t0, t1);
+  });
+  document.getElementById("lab-run").addEventListener("click", () => { labSeed++; runLab(); });
+
+  // ---------- Gambar ulang saat ukuran atau tema berubah ----------
+  function redrawAll() {
+    drawDist();
+    if (miniRes) drawTrace(document.getElementById("cv-mini"), miniRes, 0, 2000);
+    if (repVals.length) drawRep();
+    if (labRes) { const [t0, t1] = labWindow(); drawTrace(document.getElementById("cv-lab"), labRes, t0, t1); }
+  }
+  let rt = null;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(redrawAll, 120); });
+  try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawAll); } catch (e) {}
+  try { new MutationObserver(redrawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); } catch (e) {}
+
+  // ---------- Mulai ----------
+  drawDist();
+  runMini();
+  runRep();
+  runLab();
+})();
+</script>

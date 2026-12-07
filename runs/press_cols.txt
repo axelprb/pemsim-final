@@ -1,0 +1,1 @@
+idx cap1 cap2 cap3 prod scrap b1 b2 b3 b1max b2max b3max shear_work shear_idle shear_stop shear_down shear_die punch_work punch_idle punch_stop punch_down punch_die form_work form_idle form_stop form_down form_die bend_work bend_idle bend_stop bend_down bend_die shear_nf punch_nf form_nf bend_nf

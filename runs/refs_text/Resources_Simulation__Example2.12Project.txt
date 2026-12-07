@@ -1,0 +1,103 @@
+=== sheet: One Trial (37x12)
+ | Example 2.12:  Project Simulation (An Activity Network) |  |  |  |  |  |  |  |  |  | 
+ | Click the button to recalculate the spreadsheet and generate a new trial. |  |  |  |  |  |  |  |  |  | 
+ | Paths | Activities | Lower Limit | Upper Limit |  |  |  |  |  |  | 
+ |  |  |  |  |  | You may change the Example by changing any of the values in green. |  |  |  |  | 
+ |  |  |  | Maximum |  |  |  |  |  |  | 
+ | 1.0 | 1.0 | 2.0 | 4.0 |  |  |  |  |  |  | 
+ |  | 2.0 | 2.0 | 4.0 |  |  |  |  |  |  | 
+ |  | 3.0 | 2.0 | 4.0 |  |  |  |  |  |  | 
+ | 2.0 | 1.0 | 3.0 | 6.0 |  |  |  |  |  |  | 
+ |  | 2.0 | 3.0 | 6.0 |  |  |  |  |  |  | 
+ | 3.0 | 3.0 | 6.0 | 12.0 |  |  |  |  |  |  | 
+ |  |  |  | Seed for Random Numbers  |  |  | 12345.0 |  |  |  | 
+ | Number of Customers =  |  |  | 100.0 |  |  |  |  |  |  | 
+ | Simulation Table |  |  |  |  |  |  |  |  |  | 
+ | Path 1 |  |  | Path 2 |  | Path 3 | Completion Times |  |  |  | Critical 
+Path
+ | Activity 1 | Activity 2 | Activity 3 | Activity 1 | Activity 2 | Activity 1 | Path 1 | Path 2 | Path 3 | Project | 
+ | 3.2014598846435547 | 2.3125747442245483 | 3.1963932514190674 | 3.4026727080345154 | 4.1351258754730225 | 10.660322785377502 | 8.71042788028717 | 7.537798583507538 | 10.660322785377502 | 10.660322785377502 | 3.0
+ |  |  |  |  |  | 2.3125747442245483 |  |  |  |  | 
+ |  |  | 3.2014598846435547 |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  | 3.1963932514190674 | 
+ |  |  |  | 3.4026727080345154 |  |  |  |  | 4.1351258754730225 |  | 
+ |  |  |  |  |  | 10.660322785377502 |  |  |  |  | 
+=== sheet: Experiment (410x10)
+Experiment:  Repeated Trials of the Project Simulation |  |  |  |  |  |  |  |  | 
+Number of Trials: |  | 400.0 |  |  |  |  |  |  | You may change any value in green and re-run the experiment.
+Link to Measure of Performance (Sample Values): |  |  |  |  |  |  |  |  | After making changes, click on Run Experiment.
+Name of Measures: |  |  | Links |  |  |  |  |  | These cells are linked to the output of a trial, and is the source
+Project Completion Time  |  |  | 10.74302762746811 |  |  |  |  |  | of the data in Column B under Project Completion Time .
+Critical Path  |  |  | 2.0 | Click on Run Experiment to generate 400 trials, and to create a histogram |  |  |  |  | 
+ |  |  |  | to show the distribution of the 400 samples of Project Completion Time . |  |  |  |  | 
+Response Table |  |  | Multi-Trial Summary |  |  | Seed for Random Numbers  |  |  | 12345.0
+Trial | Project Completion Time  | Critical Path  | Bins | Frequency |  |  |  |  | 
+1.0 | 10.660322785377502 | 3.0 | 6.0 | 0.0 |  |  |  |  | 
+2.0 | 9.574335515499115 | 2.0 | 7.0 | 2.0 |  |  |  |  | 
+3.0 | 9.926288723945618 | 1.0 | 8.0 | 5.0 |  |  |  |  | 
+4.0 | 10.845054566860199 | 2.0 | 9.0 | 35.0 |  |  |  |  | 
+5.0 | 9.437887787818909 | 1.0 | 10.0 | 132.0 |  |  |  |  | 
+6.0 | 10.80819457769394 | 2.0 | 11.0 | 129.0 |  |  |  |  | 
+7.0 | 9.769675433635712 | 2.0 | 12.0 | 97.0 |  |  |  |  | 
+8.0 | 11.748585104942322 | 3.0 |  |  |  |  |  |  | 
+9.0 | 11.186684310436249 | 2.0 | Average | 10.206802884489298 |  |  |  |  | 
+10.0 | 11.260424494743347 | 3.0 | Median | 10.140815734863281 |  |  |  |  | 
+11.0 | 11.357820689678192 | 2.0 |  |  |  |  |  |  | 
+12.0 | 6.654140830039978 | 1.0 | Minimum | 6.654140830039978 |  |  |  |  | 
+13.0 | 9.868886590003967 | 3.0 | Maximum | 11.993265509605408 |  |  |  |  | 
+14.0 | 9.37413775920868 | 3.0 |  |  |  |  |  |  | 
+15.0 | 10.723706424236298 | 2.0 | Path | Frequency | Rel.Freq. |  |  |  | 
+16.0 | 11.449888586997986 | 3.0 | 1.0 | 102.0 | 0.255 |  |  |  | 
+17.0 | 9.052945733070374 | 1.0 | 2.0 | 129.0 | 0.3225 |  |  |  | 
+18.0 | 9.475128054618835 | 1.0 | 3.0 | 169.0 | 0.4225 |  |  |  | 
+19.0 | 10.518699824810028 | 2.0 | All | 400.0 | 1.0 |  |  |  | 
+20.0 | 10.177221655845642 | 1.0 |  |  |  |  |  |  | 
+21.0 | 10.059092164039612 | 1.0 |  |  |  |  |  |  | 
+22.0 | 8.730508267879486 | 2.0 |  |  |  |  |  |  | 
+23.0 | 10.300418078899384 | 2.0 |  |  |  |  |  |  | 
+24.0 | 11.93085515499115 | 3.0 |  |  |  |  |  |  | 
+25.0 | 9.486961007118225 | 1.0 |  |  |  |  |  |  | 
+26.0 | 9.566204488277435 | 2.0 |  |  |  |  |  |  | 
+27.0 | 9.703269124031067 | 3.0 |  |  |  |  |  |  | 
+28.0 | 10.136215567588806 | 1.0 |  |  |  |  |  |  | 
+29.0 | 9.864872574806213 | 1.0 |  |  |  |  |  |  | 
+30.0 | 8.33418220281601 | 2.0 |  |  |  |  |  |  | 
+31.0 | 10.58574789762497 | 2.0 |  |  |  |  |  |  | 
+32.0 | 10.946377694606781 | 2.0 |  |  |  |  |  |  | 
+33.0 | 8.420206725597382 | 2.0 |  |  |  |  |  |  | 
+34.0 | 11.243882060050964 | 3.0 |  |  |  |  |  |  | 
+35.0 | 10.538936734199524 | 1.0 |  |  |  |  |  |  | 
+36.0 | 11.508216261863708 | 3.0 |  |  |  |  |  |  | 
+37.0 | 10.302855134010315 | 1.0 |  |  |  |  |  |  | 
+38.0 | 9.897450864315033 | 2.0 |  |  |  |  |  |  | 
+39.0 | 9.891401410102844 | 3.0 |  |  |  |  |  |  | 
+40.0 | 11.388027548789978 | 3.0 |  |  |  |  |  |  | 
+41.0 | 9.630127608776093 | 2.0 |  |  |  |  |  |  | 
+42.0 | 9.698601186275482 | 2.0 |  |  |  |  |  |  | 
+43.0 | 8.48256504535675 | 1.0 |  |  |  |  |  |  | 
+44.0 | 10.437363982200623 | 3.0 |  |  |  |  |  |  | 
+45.0 | 8.937099158763885 | 2.0 |  |  |  |  |  |  | 
+46.0 | 10.107452273368835 | 3.0 |  |  |  |  |  |  | 
+47.0 | 11.96772015094757 | 3.0 |  |  |  |  |  |  | 
+48.0 | 9.900490701198578 | 2.0 |  |  |  |  |  |  | 
+49.0 | 10.007651031017303 | 2.0 |  |  |  |  |  |  | 
+50.0 | 8.526457250118256 | 2.0 |  |  |  |  |  |  | 
+=== sheet: Explain (20x9)
+Explanation of Model Logic: |  |  |  |  |  |  |  | 
+You may change any of the values with a green background to change the activity times.  You may start with this spreadsheet and use it as a guide or template, and create your own activity network. |  |  |  |  |  |  |  | The "Seed" for a Random Number Generator:
+
+When you type a seed value and click the button "Reset Seed", the Visual Basic code sets the so-called random seed for Visual Basic's random number generator, Rnd( ).  The seed value determines the first "random" value generated by the Rnd( ) function.  All the supplied VB functions (in all the Example workbooks) for generating random values are based on Visual Basic's  Rnd( ) function.
+The Model's Activity Times
+
+For activity times, the model uses the function Uniform(low, high), written in Visual Basic and supplied in the workbook.  The low and high values, as well as the returned value, are reals, not integers.  All values between low and high are equally likely to occur.
+
+The Uniform(low, high) function uses the Visual Basic RND( ) function, which generates a random value between 0 and 1.  The first value generated by RND( ) depends on the "seed" you specify on either the "One Trial" or "Experiment" worksheet.  The seed is any arbitrary positive integer (less than 2^31 - 1, approximately 2.1 billion).
+
+The Uniform(low, high) function generates its "random" value by the simple linear transformation:
+
+Uniform = low + (high - low) * Rnd() |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | Why we do not use RAND and RANDBETWEEN:
+
+In the Example workbooks, we do NOT use Excel's built-in macro functions RAND() and RANDBETWEEN(low,high), for generating random values.  The reason is simple:  we cannot control their so-called "seed" value.  But we can control Visual Basic's Rnd() function and its seed.
+
+Being able to control the seed value of a random number generator allows us to repeat an experiment and get the exact same results.  The seed determines the first and subsequent values generated by the random generator Rnd( ), which allows repeatability.

@@ -1,0 +1,225 @@
+http://www.bcnn.net/
+Kellogg School of Management
+Times New Roman
+Microsoft Excel Worksheet
+Microsoft Equation 3.0
+Chapter 2 Simulation Examples
+Simulation of Queueing Systems
+Simulation of Queueing Systems   
+Grocery Store Example      [Simulation of Queueing Systems]
+Able-Baker Call Center Example      [Simulation of Queueing Systems]
+(1/6)Example 2: Abel-Baker Call Center
+(2/6)Example 2: Abel-Baker Call Center
+(3/6)Example 2: Abel-Baker Call Center
+(4/6)Example 2: Abel-Baker Call Center
+(5/6)Example 2: Abel-Baker Call Center
+(6/6)Example 2: Abel-Baker Call Center
+Simulation of Inventory Systems   
+s Example      [Simulation of Inventory Systems]
+Order-Up-To Level Inventory Example      [Simulation of Inventory Systems]
+Other Examples of Simulation
+Chapter 8: Random-Variant Generation
+Microsoft PowerPoint
+Worksheet 
+Excel.Sheet.80
+Equation 
+Equation.30
+www.bcnn.net
+Wingdings
+Arial Black
+Regular
+Version 2.40
+___PPT2001
+___PPTMAC11
+&Monotype Typography
+___PPT12
+___PPT10
+Rectangle 2
+___PPT9
+Rectangle 3
+Group 4
+Rectangle 5
+Rectangle 6
+Rectangle 7
+Rectangle 8
+Rectangle 9
+Rectangle 10
+Rectangle 11
+Rectangle 12
+Rectangle 13
+Rectangle 14
+Rectangle 15
+Rectangle 16
+Text Box 17
+Group 2
+Rectangle 4
+Group 5
+Rectangle 17
+Rectangle 18
+1_Pixel
+Rectangle 24
+Rectangle 25
+Rectangle 26
+2_Pixel
+Rectangle 1026
+Rectangle 1027
+Rectangle 1028
+Rectangle 1029
+visible
+style.visibility
+Picture 1024
+Picture 2
+Object 1024
+Object 1025
+Object 0
+Object 1
+Picture 12
+Object 17
+AutoShape 8
+AutoShape 9
+AutoShape 10
+Picture 13
+Group 25
+(#ppt_x)
+(#ppt_y+0.4)
+(#ppt_y)
+#ppt_w
+#ppt_h
+#ppt_x
+1+#ppt_h/2
+#ppt_y
+Group 29
+Group 42
+Group 218
+Group 94
+Picture 4
+Picture 1028
+Picture 9
+The News Dealer
+s Example: A classical inventory problem concerns the purchase and sale of newspapers.
+News stand buys papers for 33 cents each and sells them for 50 cents each.
+Newspaper not sold at the end of the day are sold as scrap for 5 cents each.
+Newspaper can be purchased in bundles of 10 (can only buy 10, 20,
+ 50, 60
+Random Variables:
+Types of newsdays.
+Demand.
+Profits =
+(revenue from sales) 
+ (cost of newspaper) 
+ (lost profit form excess demand) 
++ (salvage from sale of scrap papers)
+News Dealer
+s Example
+[Simulation of Inventory Systems]
+Three types of newsdays: 
+; with probabilities of 0.35, 0.45 and 0.20, respectively.
+Distribution of newspaper demand
+Picture 5
+The manual solution had a profit of $131.00, not far from the average over 400 days, $137.61.
+But the result for a one-day simulation could have been the minimum value or the maximum value.
+Hence, it is useful to conduct many trials.
+On the 
+One Trial
+ sheet in Excel spreadsheet of Example 2.3. 
+Observe the results by clicking the button 
+Generate New Trail.
+Notice that the results vary quite a bit in the profit frequency graph and in the total profit.
+Picture 3
+Reliability problem: 
+A machine with different failure types of which repairman is called to install or repair the part.  
+Possible random variables: time to failure, time to service.
+Possible decision variables: decide strategy of repair verses replace, number of repairman to hire.
+Random normal numbers:
+e.g. a bomber problem 
+ where the point of impact is normally distributed around the aim point.
+Possible decision variables: number of bombs to drop for a certain level of damage.
+[Content_Types].xml 
+_rels/.rels 
+tableStyles.xml
+[Content_Types].xmlPK
+_rels/.relsPK
+tableStyles.xmlPK
+[Content_Types].xml
+drs/slideMasters/slideMaster1.xml
+drs/slideMasters/slideMaster1.xmlPK
+drs/shapexml.xml
+drs/downrev.xmlD
+drs/shapexml.xmlPK
+drs/downrev.xmlPK
+Click to edit Master title style
+Click to edit Master text stylesSecond levelThird levelFourth levelFifth level
+theme/theme/themeManager.xml
+theme/theme/theme1.xml
+theme/theme/_rels/themeManager.xml.rels
+theme/theme/themeManager.xmlPK
+theme/theme/theme1.xmlPK
+theme/theme/_rels/themeManager.xml.relsPK
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<a:clrMap xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
+[Content_Types].xml|
+drs/slideLayouts/slideLayout1.xml
+drs/slideLayouts/slideLayout1.xmlPK
+Simulation Examples
+Banks, Carson, Nelson & NicolDiscrete-Event System Simulation
+_rels/.relsl
+To present several examples of simulations that can be performed by devising a simulation table either manually or with a spreadsheet.The simulation table provides a systematic method for tracking the system state over time.To provide insight into the methodology of discrete-system simulation and the descriptive statistics used for predicting system performance.
+The simulations are carried out by following steps:Determine the input characteristics.Construct a simulation table.For each repetition i, generate a value for each input, evaluate the function, and calculate the value of the response yi.Simulation examples are in queueing, inventory, reliability and network analysis.
+A queueing system is described by its calling population, nature of arrivals, service mechanism, system capacity and the queueing discipline (details in Chapter 6.)In a single-channel queue:The calling population is infinite.Arrivals for service occur one at a time in a random fashion, once they join the waiting line, they are eventually served.Arrivals and services are defined by the distribution of the time between arrivals and service times.Key concepts:The system state is the number of units in the system and the status of the server (busy or idle).An event  is a set of circumstances that causes an instantaneous change in the system state, e.g., arrival and departure events.The simulation clock is used to track simulated time.
+Event list: to help determine what happens next.Tracks the future times at which different types of events occur. (this chapter simplifies the simulation by tracking each unit explicitly.)Events usually occur at random times.The randomness needed to imitate real life is made possible through the use of random numbers, they can be generated using:Random digits tables: form random numbers by selecting the proper number of digits and placing a decimal point to the left of the value selected, e.g., Table A.1 in book.Simulation packages and spreadsheets.Details in chapter 7.
+Single-channel queue illustration: Assume that the times between arrivals were generated by rolling a die 5 times and recording the up face.  Input generated:The 1st customer is assumed to arrive at clock time 0. 2nd customer arrives two time units later (at clock time 2), and so on.Assume the only possible service times are 1,2,3 and 4 time units and they are  equally likely to occur. Input generated:
+Resulting simulation table emphasizing clock times:Another presentation method, by chronological ordering of events:
+Simulation of Queueing Systems 		
+Grocery store example: with only one checkout counter.Customers arrive at random times from 1 to 8 minutes apart, with equal probability of occurrence:The service times vary from 1 to 6 minutes, with probabilities:
+drs/downrev.xmlDO
+Grocery Store Example	
+				[Simulation of Queueing Systems]
+To analyze the system by simulating arrival and service of 100 customers.Chosen for illustration purpose, in actuality, 100 customers is too small a sample size to draw any reliable conclusions.Initial conditions are overlooked to keep calculations simple.A set of uniformly distributed random numbers is needed to generate the arrivals at the checkout counter:Should be uniformly distributed between 0 and 1.Successive random numbers are independent.With tabular simulations, random digits can be converted to random numbers.List 99 random numbers to generate the times between arrivals.Good practice to start at a random position in the random digit table and proceed in a systematic direction (never re-use the same stream of digits in a given problem.
+Generated time-between-arrivals:Using the same methodology, service times are generated:
+For manual simulation, Simulation tables are designed for the problem at hand, with columns added to answer questions posed:
+Service could not begin until time 4 (server was busy until that time)
+2nd customer was in the system for 5 minutes.
+Service ends at time 16, but the 6th customer did not arrival until time 18.  Hence, server was idle for 2 minutes
+Tentative inferences:About half of the customers have to wait, however, the average waiting time is not excessive.The server does not have an undue amount of idle time.Longer simulation would increase the accuracy of findings.Note: The entire table can be generated using the Excel spreadsheet for Example 2.1 at www.bcnn.net
+Key findings from the simulation table:
+Able-Baker Call Center Example	
+A computer technical support center with two personnel taking calls and provide service.Two support staff: Able and Baker (multiple support channel).A simplifying rule: Able gets the call if both staff are idle.Goal: to find how well the current arrangement works.Random variable: Arrival time between callsService times (different distributions for Able and Baker).A simulation of the first 100 callers are made More callers would yield more reliable results, 100 is chosen for purposes of illustration.
+Interarrival distribution of calls for technical support
+drs/e2oDoc.xml
+drs/e2oDoc.xmlPK
+Times between arrivals
+Cumulative Probability
+Random Number Assignment
+Service times Distribution of Abel
+Service Times
+Service Time Distribution of Baker
+drs/downrev.xmlDO]k
+Simulation Table
+drs/downrev.xmlDOMk
+Customer Number
+arrivalRandomNumber
+TimeBetweenArrivals
+Clock time of  arrivals
+Services RandomNumber
+Service time start
+Service time 
+Service time ends
+Time in Queue
+Key findings from the simulation table:Abel utilization= (Abel  Service Time /Simulation Time)=(61/72)=0.847 %Baker utilization=(Baker Service Time / Simulation Time)=(56/72)=0.777%Number of customer serviced by Abel=18 from (30 customers) i.e., 60%Number of customer serviced by Baker=12 from (30 customers) i.e., 40%Abel average service time=(Number of customer serviced by Abel)/Abel service time =61/18=3.39 minBaker average service time=(Number of customer serviced by Baker)/Baker service time =56/12=4.46 minAverage waiting time for all= (waiting time/number of customer)=(16/30)=0.53minAverage waiting time for customers who wait= (Waiting time/ number of customer who wait)= 16/10=1.6 minAverage interarrival times=(Sum of all interarrival times)/number of customers -1= 69/29=2.379 minAverage system service time= (Sum of all service times/number of customers)=72/30=2.4 min
+The steps of simulation are implemented in a spreadsheet available on the website (www.bcnn.net).In the first spreadsheet, we found the result from the trial:62% of the callers had no delay12% had a delay of one or two minutes.
+In the second spreadsheet, we run an experiment with 400 trials (each consisting of the simulation of 100 callers) and found the following:19% of the average delays are longer than two minutes.Only 2.75% are longer than 3 minutes.
+Simulation of Inventory Systems 		
+A simple inventory system, an (M, N) inventory system:Periodic review of length, N, at which time the inventory level is checked.An order is made to bring the inventory up to the level M.At the end of the ith review period, an order quantity, Qi, is placed.Demand is shown to be uniform over time.  However, in general, demands are not usually known with certainty.
+A simple inventory system (cont.):Total cost (or profit) of an inventory system is the performance measure.Carrying stock in inventory has associated cost.Purchase/replenishment has order cost.Not fulfilling order has shortage cost.
+Demand and the random digit assignment is as follow:
+Simulate the demands for papers over 20-day time period to determine the total profit under a certain policy, e.g. purchase 70 newspaperThe policy is changed to other values and the simulation is repeated until the best value is found.
+From the manual solutionThe simulation table for the decision to purchase 70 newspapers is for 20 days:
+From Excel: running the simulation for 400 trials (each for 20 days)Average total profit = $137.61.Only 45 of the 400 results in a total profit of more than $160.
+Order-Up-To Level Inventory Example	
+				[Simulation of Inventory Systems]
+A company sells refrigerators with an inventory system that:Review the inventory situation after a fixed number of days (say N) and order up to a level (say M).		Order quantity = 	(Order-up-to level) - (Ending inventory) 				+ (Shortage quantity)Random variables: Number of refrigerators ordered each day.Lead time: the number of days after the order is placed with the supplier before its arrival.See Excel solution for Example 2.4 for details.
+Simulation table for (M=11, N=5) inventory System
+Frequency distribution of average ending inventory for 100 trials (each 25 days)
+Lead-time demand:Lead time is the random variable: the time from placement of an order until the order is received.Other possible random variable: demand.Possible decision variables: how much and how often to order.Project simulation:A project can be represented as a network of activities: some activities must be carried out sequentially, others can be done in parallel.Possible random variables: times to complete the activities.Possible decision variables: sequencing of activities, number of workers to hire.
+Introduced simulation concepts by means of examples, illustrated general areas of application, and motivated the remaining chapters.Ad-hoc simulation tables were used:Events in tables were generated by using uniformly distributed random numbers, and resulting responses were analyzed.Ac-hoc simulation table may fail due to system complexities.  More systematic methodology, e.g., event scheduling approach, is described in Chapter 3.Key takeaways:A simulation is a statistical experiment and results have variation.As the number of replications increases, there is an increased opportunity for greater variation.
+HRoE!#EfQvE7

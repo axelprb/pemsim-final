@@ -1,0 +1,277 @@
+Kellogg School of Management
+Times New Roman
+Microsoft Equation 3.0
+MathType 5.0 Equation
+Chapter 12  Comparison and Evaluation of Alternative System Designs
+Comparison of Two System Designs
+Independent Sampling with Equal Variances       [Comparison of 2 systems]
+Independent Sampling with Unequal Variances    [Comparison of 2 systems]
+Common Random Numbers (CRN)       [Comparison of 2 systems]
+CRN with Specified Precision        [Comparison of 2 systems]
+Comparison of Several System Designs
+Bonferroni Approach [Multiple Comparisons]
+Bonferroni Approach to Selecting the Best     [Multiple Comparisons]
+Bonferroni Approach for Screening       [Multiple Comparisons]
+Metamodeling
+Simple Linear Regression [Metamodeling]
+Test for Significance of Regression        [Metamodeling]
+Multiple Linear Regression [Metamodeling]
+Random-Number Assignment for Regression    [Metamodeling]
+Optimization via Simulation
+Robust Heuristics       [Optimization via Simulation]
+Control sampling variability       [Optimization via Simulation]
+Embedded OLE Servers
+Slide Titles
+Chapter 8: Random-Variant Generation
+Microsoft PowerPoint
+Equation 
+Equation.30
+Equation.DSMT40
+Wingdings
+Arial Black
+Symbol
+ew Roman
+___PPT12
+___PPT10
+Rectangle 2
+Rectangle 3
+Group 4
+Rectangle 5
+Rectangle 6
+Rectangle 7
+Rectangle 8
+Rectangle 9
+Rectangle 10
+Rectangle 11
+Rectangle 12
+Rectangle 13
+Rectangle 14
+Rectangle 15
+Rectangle 16
+Text Box 17
+Group 2
+Rectangle 4
+Group 5
+Rectangle 17
+Rectangle 18
+1_Pixel
+Slide Number Placeholder 6
+Goal: compare two possible configurations of a system
+e.g., two possible ordering policies in a supply-chain system, two possible scheduling rules in a job shop.
+Approach: the method of replications is used to analyze the output data.
+The mean performance measure for system i is denoted by qi (i = 1,2).
+To obtain point and interval estimates for the difference in mean performance, namely q1 
+From replication r of system i, the simulation analyst obtains an estimate Yir of the mean performance measure qi .
+Assuming that the estimators Yir are (at least approximately) unbiased: 
+q1 = E(Y1r ),  r = 1, 
+ , R1;        q2 = E(Y2r ),  r = 1, 
+Goal: compute a confidence interval for q1 
+ q2 to compare the two system designs
+Confidence interval for q1 
+ q2 (c.i.):
+If c.i. is totally to the left of 0, strong evidence for the hypothesis that q1 
+ q2  < 0 (q1 < q2 ).
+If c.i. is totally to the right of 0, strong evidence for the hypothesis that q1 
+ q2  > 0 (q1 > q2 ).
+If c.i. is totally contains 0, no strong statistical evidence that one system is better than the other
+If enough additional data were collected (i.e., Ri increased), the c.i. would most likely shift, and definitely shrink in length, until conclusion of q1 < q2  or q1 > q2 would be drawn.
+In this chapter:
+A two-sided 100(1-
+)% c.i. for q1 
+ q2 always takes the form of:
+3 techniques discussed assume that the basic data Yir are approximately normally distributed.
+Object 4
+Object 9
+Statistically significant versus practically significant
+Statistical significance: is the observed difference           larger than the variability in           ?
+Practical significance: is the true difference q1 
+ q2 large enough to matter for the decision we need to make?
+Confidence intervals do not answer the question of practical significance directly, instead, they bound the true difference within a range.
+Object 5
+Object 6
+Object 17
+Object 18
+Object 20
+Object 7
+Object 8
+AutoShape 9
+Object 10
+Object 11
+Vehicle inspection example:
+4 input random variables:
+An, interarrival time between vehicles n and n+1,
+Sn(i), inspection time for task i for vehicle n in model 1 (i=1,2,3; refers to brake, headlight and steering task, respectively).
+When using CRN:
+Same values should be generated for A1, A2, A3, 
+in both models.
+Mean service time for model 2 is 10% less.  2 possible approaches to obtain the service times:
+Let Sn(i), be the service times generated for model 1, use:
+Sn(i) - 0.1E[Sn(i)] 
+Let Zn(i),  as the standard normal variate, s = 0.5 minutes, use: 
+E[Sn(i)] + s Zn(i)
+For synchronized runs: the service times for a vehicle were generated at the instant of arrival and stored as its attribute and used as needed.
+Object 14
+Object 19
+Object 21
+Goal: The error in our estimate of q1 
+ q2 to be less than    . 
+Approach: determine the number of replications R such that the half-width of c.i.:
+Vehicle inspection example (cont.):
+R0 = 10, complete synchronization of random numbers yield 95% c.i.: 
+Suppose e = 0.5 minutes for practical significance, we know R is the smallest integer satisfying R 
+ R0 and:
+Since                            , a conservation estimate of R is:
+Hence, 35 replications are needed (25 additional).
+Object 12
+Object 15
+Object 16
+To compare K alternative system designs
+Based on some specific performance measure, qi, of system i , for i = 1, 2, 
+Procedures are classified as:
+Fixed-sample-size procedures: predetermined sample size is used to draw inferences via hypothesis tests of confidence intervals.
+Sequential sampling (multistage): more and more data are collected until an estimator with a prespecified precision is achieved or until one of several alternative hypotheses is selected.
+Some goals/approaches of system comparison:
+Estimation of each parameter q,.
+Comparison of each performance measure qi, to control q1.
+All pairwise comparisons, qi, - qi, for all i not equal to j
+Selection of the best qi.
+AutoShape 11
+Should be used only when a small number of comparisons are made 
+Practical upper limit: about 20 comparisons
+3 possible applications:
+Individual c.i.
+s:  Construct a 100(1- aj)% c.i. for parameter qi, where # of comparisons = K.
+Comparison to an existing system:   Construct a 100(1- aj)% c.i. for parameter qi- q1 (i = 2,3, 
+K), where # of comparisons = K 
+All pairwise:  For any 2 different system designs, construct a 100(1- aj)% c.i. for parameter qi- qj. Hence, total # of comparisons = K(K 
+ 1)/2.
+Among K system designs, to find the best system
+ - the maximum expected performance, where the ith design has expected performance qi.
+Focus on parameters: 
+If system design i is the best, it is the difference in performance between the best and the second best.
+If system design i is not the best, it is the difference between system i and the best.
+Goal: the probability of selecting the best system is at least 
+ a, whenever                         .
+Hence, both the probability of correct selection 1-a, and the practically significant difference e, are under our control.
+A two-stage procedure.
+Object 13
+A screening (subset selection) procedure is useful when a two-stage procedure isn
+t possible or when too many systems.
+Screening procedure: The retained subset contains the true best system with probability 
+ 1-a when the data are normally distributed (independent sampling or CRN).
+Specify 1-
+, common sample size from each system and R
+Make R replications of system i to obtain Y1i, Y2i, 
+ < YRi for system i = 1,2, 
+Calculate the sample means for all systems     .
+Calculate sample variance of the difference for every system pair     .
+If bigger is better, then retain system i in the selected subset if:
+If smaller is better, then retain system i in the selected subset if:
+Goal: describe the relationship between variables and the output response.
+The simulation output response variable, Y, is related to k independent variables x1, x2, 
+, xk (the design variables).
+The true relationship between variables Y and x is represented by a (complex) simulation model.
+Approximate the relationship by a simpler mathematical function called a metamodel, some metamodel forms:
+Linear regression.
+Multiple linear regression.
+Slide Number Placeholder 5
+Picture 7
+AutoShape 13
+ corrected sum of cross products of x and Y
+AutoShape 14
+ corrected sum of squares of x
+The adequacy of a simple linear relationship should be tested prior to using the model.
+Testing whether the order of the model tentatively assumed is correct, commonly called the 
+lack-of-fit
+ test.
+The adequacy of the assumptions that errors are NID(0,s2) can and should be checked by residual analysis.
+Picture 11
+AutoShape 7
+AutoShape 8
+Picture 9
+Suppose simulation output Y has several independent variables (decision variables).  The possible relationship forms are:
+Y = b0 + b1x1 + b2x2 + 
++ bmxm + e
+Y = b0 + b1x1 + b2x2 + e
+Y = b0 + b1x1 + b2x2 + b3x1x2 + e
+Optimization usually deals with problems with certainty, but in stochastic discrete-event simulation, the result of any simulation run is a random variable.
+Let x1,x2,
+,xm be the m controllable design variables & Y(x1,x2,
+,xm) be the observed simulation output performance on one run:
+To optimize Y(x1,x2,
+,xm) with respect to x1,x2,
+,xm is to maximize or minimize the mathematical expectation (long-run average) of performance, E[Y(x1,x2,
+,xm)].
+Example: select the material handling system that has the best chance of costing less than $D to purchase and operate.
+Objective: maximize Pr(Y(x1,x2,
+Define a new performance measure:
+Maximize E(Y
+(x1,x2,
+,xm)) instead.
+[Content_Types].xml 
+_rels/.rels 
+tableStyles.xml
+[Content_Types].xmlPK
+_rels/.relsPK
+tableStyles.xmlPK
+[Content_Types].xml
+drs/slideMasters/slideMaster1.xml
+drs/slideMasters/slideMaster1.xmlPK
+drs/shapexml.xml
+drs/downrev.xmlD
+drs/shapexml.xmlPK
+drs/downrev.xmlPK
+Click to edit Master title style
+Click to edit Master text stylesSecond levelThird levelFourth levelFifth level
+theme/theme/themeManager.xml
+theme/theme/theme1.xml
+theme/theme/_rels/themeManager.xml.rels
+theme/theme/themeManager.xmlPK
+theme/theme/theme1.xmlPK
+theme/theme/_rels/themeManager.xml.relsPK
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<a:clrMap xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
+[Content_Types].xml|
+drs/slideLayouts/slideLayout1.xml
+drs/slideLayouts/slideLayout1.xmlPK
+Comparison and Evaluation of Alternative System Designs
+Banks, Carson, Nelson & NicolDiscrete-Event System Simulation
+Purpose: comparison of alternative system designs.Approach: discuss a few of many statistical methods that can be used to compare two or more system designs.Statistical analysis is needed to discover whether observed differences are due to:Differences in design or,The random fluctuation inherent in the models.
+For two-system comparisons: Independent sampling.Correlated sampling (common random numbers).For multiple system comparisons:Bonferroni approach: confidence-interval estimation, screening, and selecting the best.Metamodels
+Vehicle-safety inspection example: The station performs 3 jobs: (1) brake check, (2) headlight check, and (3) steering check.  Vehicles arrival: Possion with rate = 9.5/hour.Present system: Three stalls in parallel (one attendant makes all 3 inspections at each stall).Service times for the 3 jobs: normally distributed with means 6.5, 6.0 and 5.5 minutes, respectively.Alternative system:Each attendant specializes in a single task, each vehicle will pass through three work stations in seriesMean service times for each job decreases by 10% (5.85, 5.4, and 4.95 minutes).Performance measure: mean response time per vehicle (total time from vehicle arrival to its departure).
+Independent Sampling with Equal Variances
+					 [Comparison of 2 systems]
+Different and independent random number streams are used to simulate the two systemsAll observations of simulated system 1 are statistically independent of all the observations of simulated system 2.The variance of the sample mean,   , is:For independent samples:
+If it is reasonable to assume that s21 = s22 (approximately) or if R1 = R2, a two-sample-t confidence-interval approach can be used:The point estimate of the mean performance difference is:The sample variance for system i is: The pooled estimate of s2 is:		C.I. is given by:Standard error:
+Independent Sampling with Unequal Variances				[Comparison of 2 systems]
+If the assumption of equal variances cannot safely be made, an approximate 100(1-a)% c.i. for can be computed as:With degrees of freedom:Minimum number of replications R1 > 7 and R2 > 7 is recommended.		
+Common Random Numbers (CRN)							[Comparison of 2 systems]
+For each replication, the same random numbers are used to simulate both systems.For each replication r, the two estimates, Yr1 and Yr2, are correlated.However, independent streams of random numbers are used on different replications, so the pairs (Yr1 ,Ys2 ) are mutually independent.Purpose: induce positive correlation between           (for each r) to reduce variance in the point estimator of          .Variance of           arising from CRN is less than that of independent sampling (with R1=R2).
+r12 is positive
+The estimator based on CRN is more precise, leading to a shorter confidence interval for the difference.Sample variance of the differences                :Standard error:
+It is never enough to simply use the same seed for the random-number generator(s):The random numbers must be synchronized: each random number used in one model for some purpose should be used for the same purpose in the other model.e.g., if the ith random number is used to generate a service time at work station 2 for the 5th arrival in model 1, the ith random number should be used for the very same purpose in model 2.
+Vehicle inspection example (cont.): compare the two systems using independent sampling and CRN where R = R1 = R2 =10 (see Table 12.2 for results):Independent sampling:CRN without synchronization:CRN with synchronization:The upper bound indicates that system 2 is at almost 1.30 minutes faster in expectation.  Is such a difference practically significant?
+CRN with Specified Precision								[Comparison of 2 systems]
+Bonferroni Approach	[Multiple Comparisons]
+To make statements about several parameters simultaneously, (where all statements are true simultaneously).Bonferroni inequality:The smaller aj is, the wider the jth confidence interval will be.Major advantage: inequality holds whether models are run with independent sampling or CRNMajor disadvantage: width of each individual interval increases as the number of comparisons increases.
+Overall error probability, provides an upper bound on the probability of a false conclusion
+Bonferroni Approach to Selecting the Best					[Multiple Comparisons]
+Vehicle inspection example (cont.):  Calculate the overall sample means:Select the system with smallest	  is the best.Form the confidence intervals:Note, for maximization problem:The difference for comparison is:The c.i. is:
+Bonferroni Approach for Screening							[Multiple Comparisons]
+Simple Linear Regression	[Metamodeling]
+Suppose the true relationship between Y and x is suspected to be linear, the expected value of Y for a given x is: 	E(Y|x) = b0 + b1x 		where b0 is the intercept on the Y axis, and b1 is the slope.Each observation of Y can be described by the model:			Y = b0 + b1x + e	where e  is the random error with mean zero and constant variance s2
+Suppose there are n pairs observations, the method of least squares is commonly used to estimate b0 and b1.The sum of squares of the deviation between the observations and the regression line is minimized.
+Test for Significance of Regression								[Metamodeling]
+Hypothesis testing: Failure to reject H0 indicates no linear relationship between x and Y.If H0 is rejected, implies that x can explain the variability in Y, but there may be in higher-order terms.
+Straight-line model is adequate
+Higher-order term is necessary
+The appropriate test statistics:The mean squared error is:			which is an unbiased estimator of s2 = V(ei).t0 has the t-distribution with n-2 degrees of freedom.Reject H0 if |t0| > ta/2, n-2.
+Multiple Linear Regression	[Metamodeling]
+Random-Number Assignment for Regression				[Metamodeling]
+Independent sampling:Assign a different seed or stream to different design points.Guarantees that the responses Y from different design points will be significantly independent.CRN:Use the same random number seeds or streams for all of the design points.A fairer comparison among design points (subjected to the same experimental conditions)Typically reduces variance of estimators of slope parameters, but increases variance of intercept parameter
+Robust Heuristics		
+				[Optimization via Simulation]
+The most common algorithms found in commercial optimization via simulation software.Effective on difficult, practical problems.However, do not guarantee finding the optimal solution.Example: genetic algorithms and tabu search.It is important to control the sampling variability.
+Control sampling variability	 
+To determine how much sampling (replications or run length) to undertaken at each potential solution.Ideally, sampling should increase as heuristic closes in on the better solutions.If specific and fixed number of replications per solution is required, analyst should:Conduct preliminary experiment.Simulate several designs (some at extremes of the solution space and some nearer the center).Compare the apparent best and apparent worst of these designs.Find the minimum for the number of replications required to declare these designs to be statistically significantly different.After completion of optimization run, perform a 2nd set of experiments on the top 5 to 10 designs identified by the heuristic, rigorously evaluate which are the best or near-best of these designs.
+Basic introduction to comparative evaluation of alternative system design:Emphasized comparisons based on confidence intervals.Discussed the differences and implementation of independent sampling and common random numbers.Introduced concept of metamodels.

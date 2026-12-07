@@ -1,0 +1,87 @@
+--- slide 1
+Lecture 5
+Introduction
+ to 
+Probability Distribution
+‹#›
+--- slide 2
+Probability  Distribution: A listing  of  all  possible  outcomes  of  an  experiment  and  the corresponding probability. A probability distribution shows the possible outcomes of an experiment and the probability of each of these outcomes.
+Example: Here's an example probability distribution that results from the rolling of a single fair dice.
+Probability Distribution
+‹#›
+x
+1
+2
+3
+4
+5
+6
+sum
+p(x)
+1/6
+1/6
+1/6
+1/6
+1/6
+1/6
+6/6=1
+--- slide 3
+There are two types of probability distribution.
+1.	Discrete probability distribution
+2.	Continuous probability distribution
+Discrete probability Distribution: A discrete distribution describes the probability of occurrence of each value of a discrete random variable. A discrete random variable is a random variable that has countable values, such as a list of non-negative integers. Thus, a discrete probability distribution is often presented in tabular form.
+There are many types of discrete probability distributions. Some of them    are given below:
+Bernoulli Distribution
+Binomial Distribution
+Poisson Distribution
+Types of Probability Distributions
+‹#›
+--- slide 4
+Binomial Distribution: A binomial distribution can be thought of as     simply the probability of a SUCCESS or FAILURE outcome in an      experiment or survey that is repeated multiple times. Binomial              distribution probability function is defined by:
+n is the number of trials 
+x is the number of observed successes 
+p is the probability of success on each trial 
+q is the probability of failure = 1 - p
+Mean: The mean of Binomial distribution, µ = np. 
+Variance: The variance of Binomial distribution,  
+Binomial Distribution
+‹#›
+--- slide 5
+Example of Binomial Distribution
+‹#›
+--- slide 6
+S
+                                                      = 0.3125
+Binomial Distribution
+‹#›
+By using nCr formula
+--- slide 7
+Binomial Distribution
+‹#›
+--- slide 8
+Number of Heads
+Probability
+Cumulative Probability
+RD Assignment
+2
+0.31
+0.31
+1 – 31
+≥ 4
+0.18
+0.49
+32 – 49
+≤ 2
+0.50
+0.99
+50 – 99
+0
+0.03
+1.00
+00
+‹#›
+Distribution Table
+According to the given problem
+--- slide 9
+The End
+‹#›

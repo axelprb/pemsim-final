@@ -1,0 +1,298 @@
+Kellogg School of Management
+Times New Roman
+Microsoft Equation 3.0
+Microsoft Excel Worksheet
+Chapter 11  Output Analysis for a Single Model
+Type of Simulations
+Stochastic Nature of Output Data
+Measures of performance
+Point Estimator  [Performance Measures]
+Confidence-Interval Estimation       [Performance Measures]
+Output Analysis for Terminating Simulations
+Statistical Background         [Terminating Simulations]
+C.I. with Specified Precision        [Terminating Simulations]
+Quantiles    [Terminating Simulations]
+Output Analysis for Steady-State Simulation
+Initialization Bias  [Steady-State Simulations]
+Error Estimation   [Steady-State Simulations]
+Replication Method   [Steady-State Simulations]
+Sample Size   [Steady-State Simulations]
+Batch Means for Interval Estimation       [Steady-State Simulations]
+Embedded OLE Servers
+Slide Titles
+Chapter 8: Random-Variant Generation
+Microsoft PowerPoint
+W$/HCo6rJ!Eu
+Software: Microsoft Office
+DDDDQTDDDD\7
+UDDDDDDDDDDDDDDD_
+DDDDDDDDDDDDDDD_
+TDDDDDDDDDDDDDQk:O
+TDDDDDDDDDDDD_
+DDDDDDXTpkI1=
+Equation 
+Equation.30
+Worksheet 
+Excel.Sheet.80
+Wingdings
+Arial Black
+Symbol
+ew Roman
+___PPT12
+___PPT10
+Rectangle 2
+___PPT9
+Rectangle 3
+Group 4
+Rectangle 5
+Rectangle 6
+Rectangle 7
+Rectangle 8
+Rectangle 9
+Rectangle 10
+Rectangle 11
+Rectangle 12
+Rectangle 13
+Rectangle 14
+Rectangle 15
+Rectangle 16
+Text Box 17
+Group 2
+Rectangle 4
+Group 5
+Rectangle 17
+Rectangle 18
+1_Pixel
+Slide Number Placeholder 6
+Object 5
+Object 9
+Terminating verses non-terminating simulations
+Terminating simulation:
+Runs for some duration of time TE, where E is a specified event that stops the simulation.
+Starts at time 0 under well-specified initial conditions.
+Ends at the stopping time TE.
+Bank example: Opens at 8:30 am (time 0) with no customers present and 8 of the 11 teller working (initial conditions), and closes at 4:30 pm (Time TE = 480 minutes).
+The simulation analyst chooses to consider it a terminating system because the object of interest is one day
+s operation.
+Model output consist of one or more random variables (r. v.) because the model is an input-output transformation and the input variables are r.v.
+M/G/1 queueing example: 
+Poisson arrival rate = 0.1 per minute; 
+service time ~ N(m = 9.5, s =1.75).
+System performance: long-run mean queue length, LQ(t).
+Suppose we run a single simulation for a total of 5,000 minutes
+Divide the time interval [0, 5000) into 5 equal subintervals of 1000 minutes.
+Average number of customers in queue from time (j-1)1000 to j(1000) is Yj .
+M/G/1 queueing example (cont.): 
+Batched average queue length for 3 independent replications:
+Inherent variability in stochastic simulation both within a single replication and across different replications.
+The average across 3 replications,               can be regarded as independent observations, but averages within a replication, Y11, 
+, Y15, are not.
+Object 4
+Consider the estimation of a performance parameter, q (or f), of a simulated system.
+Discrete time data: [Y1, Y2, 
+, Yn], with ordinary mean: q
+Continuous-time data: {Y(t), 0 
+ TE} with time-weighted mean: f
+Point estimation for discrete time data.
+The point estimator:
+Is unbiased if its expected value is 
+, that is if:
+Is biased if:
+Object 10
+AutoShape 9
+Object 12
+Object 14
+Object 6
+Object 7
+Slide Number Placeholder 5
+Object 8
+Prediction Interval (PI):
+A measure of risk.
+A good guess for the average cycle time on a particular day is our estimator but it is unlikely to be exactly right.
+PI is designed to be wide enough to contain the actual average cycle time on any particular day with high probability.
+Normal-theory prediction interval:
+The length of PI will not go to 0 as R increases because we can never simulate away risk.
+s limit is:
+Object 11
+The half-length H of a 100(1 
+ a)% confidence interval for a mean q, based on the t distribution, is given by:
+Suppose that an error criterion e is specified with probability 1 - a, a sufficiently large sample size should satisfy:
+AutoShape 10
+Object 13
+Call Center Example: estimate the agent
+s utilization r over the first 2 hours of the workday.
+Initial sample of size R0 = 4 is taken and an initial estimate of the population variance is S02 = (0.072)2 = 0.00518.
+The error criterion is e = 0.04 and confidence coefficient is 1-a = 0.95, hence, the final sample size must be at least:
+For the final sample size:
+R = 15 is the smallest integer satisfying the error criterion, so R - R0 = 11 additional replications are needed.
+After obtaining additional outputs, half-width should be checked.
+Object 58
+In this book, a proportion or probability is treated as a special case of a mean.
+When the number of independent replications Y1, 
+, YR is large enough that ta/2,n-1 = za/2, the confidence interval for a probability p is often written as:
+A quantile is the inverse of the probability to the probability estimation problem: 
+Text Box 7
+Text Box 8
+Freeform 9
+Slide Number Placeholder 4
+sorted data
+this is our point estimate
+Slide Number Placeholder 3
+Object 3
+AutoShape 15
+AutoShape 16
+AutoShape 17
+Text Box 13
+Text Box 14
+The sample size is a design choice, with several considerations in mind:
+Any bias in the point estimator that is due to artificial or arbitrary initial conditions (bias can be severe if run length is too short).
+Desired precision of the point estimator.
+Budget constraints on computer resources.
+Notation: the estimation of q from a discrete-time output process.
+One replication (or run), the output data: Y1, Y2, Y3, 
+With several replications, the output data for replication r: Yr1, Yr2, Yr3, 
+AutoShape 6
+A plot of the ensemble averages,            , versus 1000j, for j = 1,2, 
+Illustrates the downward bias of the initial observations.
+Picture 8
+Picture 9
+If {Y1, 
+, Yn} are not statistically independent, then S2/n is a biased estimator of the true variance.
+Almost always the case when {Y1, 
+, Yn} is a sequence of output observations from within a single replication (autocorrelated sequence, time-series).
+Suppose the point estimator q is the sample mean
+Variance of    is almost impossible to estimate.
+For system with steady state, produce an output process that is approximately covariance stationary (after passing the transient phase).
+The covariance between two random variables in the time series depends only on the lag (the # of observations between them).
+For a covariance stationary time series, {Y1, 
+, Yn}:
+Lag-k autocovariance is:
+Lag-k autocorrelation is:
+If a time series is covariance stationary, then the variance of      is:
+The expected value of the variance estimator is:
+AutoShape 12
+Freeform 15
+01-06-~1
+Picture 16
+Object 15
+Use to estimate point-estimator variability and to construct a confidence interval.
+Approach: make R replications, initializing and deleting from each one the same way.
+Important to do a thorough job of investigating the initial-condition bias:
+Bias is not affected by the number of replications, instead, it is affected only by deleting more data (i.e., increasing T0) or extending the length of each run (i.e. increasing TE).
+Basic raw output data {Yrj, r = 1, ..., R; j = 1, 
+, n} is derived by:
+Individual observation from within replication r.
+Batch mean from within replication r of some number of discrete-time observations.
+Batch mean of a continuous-time process over time interval j.
+Line 8
+AutoShape 11
+AutoShape 13
+M/G/1 queueing example:
+Suppose R = 10, each of length TE = 15,000 minutes, starting at time 0 in the empty and idle state, initialized for T0 = 2,000 minutes before data collection begins.
+Each batch means is the average number of customers in queue for a 1,000-minute interval.
+The 1st two batch means are deleted (d = 2).
+The point estimator and standard error are:
+The 95% C.I. for long-run mean queue length is:
+A high degree of confidence that the long-run mean queue length is between 4.84 and 12.02 (if d and n are 
+ enough).
+To estimate a long-run performance measure, q, within    with confidence 100(1-a)%.
+M/G/1 queueing example (cont.):
+We know: R0 = 10, d = 2 and S02 = 25.30.
+To estimate the long-run mean queue length, LQ, within e = 2 customers with 90% confidence (a = 10%).
+Initial estimate:
+Hence, at least 18 replications are needed, next try R = 18,19, 
+ using                              .  We found that:
+Additional replications needed is R 
+ R0 = 19-10 = 9.
+Picture 11
+Using a single, long replication:
+Problem: data are dependent so the usual estimator is biased.
+Solution: batch means.
+Batch means: divide the output data from 1 replication (after appropriate deletion) into a few large batches and then treat the means of these batches as if they were independent.
+A continuous-time process, {Y(t), T0 
+ T0+TE}:
+k batches of size m = TE/k, batch means:
+A discrete-time process, {Yi, i = d+1,d+2, 
+k batches of size m = (n 
+ d)/k, batch means:
+AutoShape 7
+AutoShape 8
+Text Box 10
+[Content_Types].xml 
+_rels/.rels 
+tableStyles.xml
+[Content_Types].xmlPK
+_rels/.relsPK
+tableStyles.xmlPK
+[Content_Types].xml
+drs/slideMasters/slideMaster1.xml
+drs/slideMasters/slideMaster1.xmlPK
+drs/shapexml.xml
+drs/downrev.xmlD
+drs/shapexml.xmlPK
+drs/downrev.xmlPK
+Click to edit Master title style
+Click to edit Master text stylesSecond levelThird levelFourth levelFifth level
+theme/theme/themeManager.xml
+theme/theme/theme1.xml
+theme/theme/_rels/themeManager.xml.rels
+theme/theme/themeManager.xmlPK
+theme/theme/theme1.xmlPK
+theme/theme/_rels/themeManager.xml.relsPK
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<a:clrMap xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
+[Content_Types].xml|
+drs/slideLayouts/slideLayout1.xml
+drs/slideLayouts/slideLayout1.xmlPK
+Output Analysis for a Single Model
+Banks, Carson, Nelson & NicolDiscrete-Event System Simulation
+Objective: Estimate system performance via simulationIf q is the system performance, the precision of the estimator    can be measured by:The standard error of     .The width of a confidence interval (CI) for q.Purpose of statistical analysis:To estimate the standard error or CI .To figure out the number of observations required to achieve desired error/CI.Potential issues to overcome: Autocorrelation, e.g. inventory cost for subsequent weeks lack statistical independence.Initial conditions, e.g. inventory on hand and # of backorders at time 0 would most likely influence the performance of week 1.
+Distinguish the two types of simulation: transient vs. steady state.Illustrate the inherent variability in a stochastic discrete-event simulation.Cover the statistical estimation of performance measures.Discusses the analysis of transient simulations.Discusses the analysis of steady-state simulations.
+Non-terminating simulation:Runs continuously, or at least over a very long period of time.Examples: assembly lines that shut down infrequently, telephone systems, hospital emergency rooms.Initial conditions defined by the analyst.Runs for some analyst-specified period of time TE.Study the steady-state (long-run) properties of the system, properties that are not influenced by the initial conditions of the model.Whether a simulation is considered to be terminating or non-terminating depends on bothThe objectives of the simulation study andThe nature of the system.
+Point Estimator		[Performance Measures]
+Point estimation for continuous-time data.The point estimator:Is biased in general where:               .An unbiased or low-bias estimator is desired.Usually, system performance measures can be put into the common framework of q or f:e.g., the proportion of days on which sales are lost through an out-of-stock situation, let:
+Performance measure that does not fit: quantile or percentile:Estimating quantiles: the inverse of the problem of estimating a proportion or probability.Consider a histogram of the observed values Y:Find     such that 100p% of the histogram is to the left of (smaller than)    .
+Confidence-Interval Estimation							[Performance Measures]
+To understand confidence intervals fully, it is important to distinguish between measures of error, and measures of risk, e.g., confidence interval versus prediction interval.Suppose the model is the normal distribution with mean q, variance s2 (both unknown).Let Yi be the average cycle time for parts produced on the ith replication of the simulation (its mathematical expectation is q).Average cycle time will vary from day to day, but over the long-run the average of the averages will be close to q.Sample variance across R replications:
+Confidence Interval (CI):A measure of error.Where Yi. are normally distributed.We cannot know for certain how far     is from q  but CI attempts to bound that error.A CI, such as 95%, tells us how much we can trust the interval to actually bound the error between    and q .The more replications we make, the less error there is in      (converging to 0 as R goes to infinity).
+A terminating simulation: runs over a simulated time interval [0, TE].A common goal is to estimate:In general, independent replications are used, each run using a different random number stream and independently chosen initial conditions.
+Statistical Background									[Terminating Simulations]
+Important to distinguish within-replication data from across-replication data.For example, simulation of a manufacturing systemTwo performance measures of that system: cycle time for parts and work in process (WIP).Let Yij be the cycle time for the jth part produced in the ith replication.Across-replication data are formed by summarizing within-replication data     .
+Across Replication:For example: the daily cycle time averages (discrete time data)The average:The sample variance:The confidence-interval half-width:Within replication:For example: the WIP (a continuous time data)The average:The sample variance:
+Overall sample average,    , and the interval replication sample averages,    ,  are always unbiased estimators of the expected daily average cycle time or daily average WIP.Across-replication data are independent (different random numbers) and identically distributed (same model), but within-replication data do not have these properties.
+C.I. with Specified Precision								[Terminating Simulations]
+R is the # of replications
+S2 is the sample variance
+Assume that an initial sample of size R0 (independent) replications has been observed.Obtain an initial estimate S02 of the population variance s2.Then, choose sample size R such that R 
+ za/2, an initial estimate of R:R is the smallest integer satisfying R 
+ R0  andCollect R - R0 additional observations.The 100(1-a)% C.I. for q:
+Quantiles				[Terminating Simulations]
+Find q such that Pr(Y 
+The sample proportion
+The best way is to sort the outputs and use the (R*p)th smallest value, i.e., find q such that 100p% of the data in a histogram of Y is to the left of q.Example: If we have R=10 replications and we want the p = 0.8 quantile, first sort, then estimate q by the (10)(0.8) = 8th smallest value (round if necessary).
+Confidence Interval of Quantiles:  An approximate (1-a)100% confidence interval for q can be obtained by finding two values ql  and qu.ql cuts off 100pl% of the histogram (the Rpl smallest value of the sorted data).qu cuts off 100pu% of the histogram (the Rpu smallest value of the sorted data).			
+Example: Suppose R = 1000 reps, to estimate the p = 0.8 quantile with a 95% confidence interval.First, sort the data from smallest to largest.Then estimate of q by the (1000)(0.8) = 800th smallest value, and the point estimate is 212.03.And find the confidence interval:The point estimate is The 95% c.i. is [188.96, 256.79]		
+A portion of the 1000 sorted values:
+Consider a single run of a simulation model to estimate a steady-state or long-run characteristics of the system.The single run produces observations Y1, Y2, ... (generally the samples of an autocorrelated time series).Performance measure:Independent of the initial conditions.
+(with probability 1)
+Initialization Bias		[Steady-State Simulations]
+Methods to reduce the point-estimator bias caused by using artificial and unrealistic initial conditions:Intelligent initialization.Divide simulation into an initialization phase and data-collection phase.Intelligent initializationInitialize the simulation in a state that is more representative of long-run conditions.If the system exists, collect data on it and use these data to specify more nearly typical initial conditions.If the system can be simplified enough to make it mathematically solvable, e.g. queueing models, solve the simplified model to find long-run expected or most likely conditions, use that to initialize the simulation.
+Divide each simulation into two phases:An initialization phase, from time 0 to time T0.A data-collection phase, from T0 to the stopping time T0+TE.The choice of T0 is important:After T0, system should be more nearly representative of steady-state behavior.System has reached steady state: the probability distribution of the system state is close to the steady-state probability distribution (bias of response variable is negligible).
+M/G/1 queueing example: A total of 10 independent replications were made.Each replication beginning in the empty and idle state.Simulation run length on each replication was T0+TE = 15,000 minutes.Response variable: queue length, LQ(t,r) (at time t of the rth replication).Batching intervals of 1,000 minutes, batch meansEnsemble averages: To identify trend in the data due to initialization biasThe average corresponding batch means across replications:The preferred method to determine deletion point.
+R replications
+Cumulative average sample mean (after deleting d observations):Not recommended to determine the initialization phase.It is apparent that downward bias is present and this bias can be reduced by deletion of one or more observations.
+No widely accepted, objective and proven technique to guide how much data to delete to reduce initialization bias to a negligible level.Plots can, at times, be misleading but they are still recommended. Ensemble averages reveal a smoother and more precise trend as the # of replications, R, increases.Ensemble averages can be smoothed further by plotting a moving average.Cumulative average becomes less variable as more data are averaged.The more correlation present, the longer it takes for      to approach steady state.Different performance measures could approach steady state at different rates.
+Error Estimation		 [Steady-State Simulations]
+Stationary time series Yi exhibiting positive autocorrelation.Stationary time series Yi exhibiting negative autocorrelation.Nonstationary time series with an upward trend
+The expected value of the variance  estimator is:If Yi are independent, then S2/n is an unbiased estimator of If the autocorrelation rk are primarily positive, then S2/n is biased low as an estimator of           .If the autocorrelation rk are primarily negative, then S2/n is biased high as an estimator of          .
+Replication Method		 [Steady-State Simulations]
+Each replication is regarded as a single sample for estimating q.  For replication r:The overall point estimator:If d and n are chosen sufficiently large:qn,d ~ q.             is an approximately unbiased estimator of q.To estimate standard error of     , the sample variance and standard error:
+Length of each replication (n) beyond deletion point (d): 				(n - d) > 10dNumber of replications (R) should be as many as time permits, up to about 25 replications.For a fixed total sample size (n), as fewer data are deleted (  d):C.I. shifts: greater bias.Standard error of               decreases: decrease variance.
+Reducingbias
+Increasing variance
+Sample Size		 [Steady-State Simulations]
+An alternative to increasing R is to increase total run length T0+TE within each replication.Approach:Increase run length from (T0+TE) to (R/R0)(T0+TE), andDelete additional amount of data, from time 0 to time (R/R0)T0.Advantage: any residual bias in the point estimator should be further reduced.However, it is necessary to have saved the state of the model at time T0+TE and to be able to restart the model.
+Batch Means for Interval Estimation
+					 [Steady-State Simulations]
+Starting either with continuous-time or discrete-time data, the variance of the sample mean is estimated by:If the batch size is sufficiently large, successive batch means will be approximately independent, and the variance estimator will be approximately unbiased.No widely accepted and relatively simple method for choosing an acceptable batch size m (see text for a suggested approach). Some simulation software does it automatically.
+Stochastic discrete-event simulation is a statistical experiment.Purpose of statistical experiment: obtain estimates of the performance measures of the system.Purpose of statistical analysis: acquire some assurance that these estimates are sufficiently precise.Distinguish: terminating simulations and steady-state simulations.Steady-state output data are more difficult to analyzeDecisions: initial conditions and run lengthPossible solutions to bias: deletion of data and increasing run lengthStatistical precision of point estimators are estimated by standard-error or confidence intervalMethod of independent replications was emphasized.

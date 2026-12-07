@@ -1,0 +1,4 @@
+Scenario	Replication	[Out].NumberAdded		[Q1].QueueLengthAverage		[Q1].QueueLengthMaximum		[P1].StateTimes		[P1].Utilisation		[Gen].NumberGenerated	
+1	1	49.0		1.94		2.0		{"Breakdown" = 0.0[h], "Idle" = 0.0[h], "Maintenance" = 0.0[h], "Stopped" = 0.7833333333333333[h], "Working" = 0.8833333333333333[h]}		0.53		54.0	
+2	1	49.0		2.88		3.0		{"Breakdown" = 0.0[h], "Idle" = 0.0[h], "Maintenance" = 0.0[h], "Stopped" = 0.7666666666666667[h], "Working" = 0.9[h]}		0.54		55.0	
+3	1	49.0		3.8		4.0		{"Breakdown" = 0.0[h], "Idle" = 0.0[h], "Maintenance" = 0.0[h], "Stopped" = 0.75[h], "Working" = 0.9166666666666666[h]}		0.55		56.0	

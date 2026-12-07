@@ -1,0 +1,103 @@
+=== sheet: One Trial (44x17)
+Example 2.10:  Hitting a Target (Ammunition Depot) |  |  |  |  |  |  |  |  |  |  |  |  | 
+Click the button, or hit the F9 key, to generate a new trial. |  |  |  |  |  |  |  |  |  |  |  |  | 
+Seed for Random Numbers  |  | 12345.0 |  |  |  | Point of Impact of Each Bomb(1-10) |  |  |  |  |  |  | 
+ |  |  |  |  | Bomb | 1.0 | 2.0 | 3.0 | 4.0 | 5.0 | 6.0 | 7.0 | 8.0
+Standard Deviation in X Direction = |  |  |  | 400.0 | X | 891.8201520871577 | -1257.2838107742268 | 429.64874681842514 | 24.452766922101095 | -321.0276531032204 | -77.27867022663246 | 131.43543344752814 | 304.4655352707692
+Standard Deviation in Y Direction = |  |  |  | 200.0 | Y | -400.70743104469864 | -159.37031416333855 | 25.302161467845497 | 243.64966406388513 | 146.48317226250097 | 260.6806998505784 | -228.33951346577885 | -61.95016402608478
+ |  |  |  |  | Hit ? | Miss | Miss | Hit | Hit | Hit | Hit | Hit | Hit
+Outside Boundary of Ammunition Depot |  |  |  |  |  |  |  |  |  |  |  |  | 
+Point k | Xk | Yk | Dx | Dy | a |  |  |  |  |  |  |  | 
+0.0 | -400.0 | 200.0 |  - |  - |  - |  |  |  |  |  |  |  | 
+1.0 | -30.0 | 530.0 | 370.0 | 330.0 | 206000.0 |  | Miss |  |  |  |  |  | 
+2.0 | 315.0 | 530.0 | 345.0 | 0.0 | 182850.0 |  |  |  |  |  |  |  | 
+3.0 | 500.0 | 400.0 | 185.0 | -130.0 | 139000.0 |  |  |  |  |  |  |  | 
+4.0 | 500.0 | -200.0 | 0.0 | -600.0 | 300000.0 | Miss |  |  |  |  |  |  | 
+5.0 | 250.0 | -425.0 | -250.0 | -225.0 | 162500.0 | Miss |  |  |  |  |  |  | 
+6.0 | -125.0 | -425.0 | -375.0 | 0.0 | 159375.0 |  |  |  |  |  |  |  | 
+7.0 | -400.0 | -100.0 | -275.0 | 325.0 | 157500.0 |  | Miss |  |  |  |  |  | 
+8.0 | -400.0 | 200.0 | 0.0 | 300.0 | 120000.0 |  | Miss |  |  |  |  |  | 
+Note: Repeat first point at end of list |  |  |  |  | Note:  "Miss" on row k in the grey grid means the bomb is outside the depot on the side defined by points k and k-1. |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  | You can change the shape of the depot and the standard deviations in the X and Y direction.  To change the shape, change the green (X,Y) values, as long as it remains a convex shape.  (If not convex, the model does not work correctly.)
+The target is always the origin (0,0). |  |  | 
+ |  |  |  |  |  |  |  |  |  | Warning:  By inserting new rows into the table above, you may add more points to make a more complex shape.  Be forewarned that depending on how you insert a new row, Excel may break some of the formulas, so check them out.
+If you insert a new row in the middle of the (X,Y) table (for example, at row 13), most likely Excel will adjust all formulas (and the chart) correctly. |  |  | 
+ |  |  |  |  |  |  |  |  |  | The solution presented here, which requires a convex shape, works only for the book's 4th edition.  In the book's first 3 editions, the shape is non-convex.  With some changes, the solution can be modified for the specific shape in the 3rd edition.  Hint:  It requires for a miss that the bomb land outside two of the lines, that is, that the "> condition" be true for 2 lines simultaneously.  The solution presented here is based on the fact that if a bomb lands "outside" one (or more) of the lines, it misses the depot.  (See "Explain" worksheet for more information.) |  |  | 
+ | You probably want the scale of the graph to be at least 3 standard deviations (and preferably 4 or 5) on each side of the origin.  Even at 3 standard deviations, a small percentage of the bombs will fall outside the graph.  (What percent?)  Right click on an axis to adjust its scale. |  |  |  |  |  |  |  |  |  |  |  | 
+=== sheet: Experiment (410x10)
+Experiment:  Repeated Trials of the Bombing of the Ammunition Depot |  |  |  |  |  |  |  |  | 
+Number of Trials: |  | 400.0 |  |  |  |  |  |  | Change any value that is this color.
+Link to Measure of Performance: |  |  |  |  |  |  |  |  | Then click on Run Experiment.
+Name of Measure |  |  | Link |  |  |  |  |  | This cell is linked to the output of a trial,
+Number of Hits |  |  | 5.0 |  |  |  |  |  | and is the source of the data in Column B under No. Hits.
+ |  |  |  | Click on Run Experiment to generate 400 trials, and to create |  |  |  |  | 
+ |  |  |  | a histogram to show the distribution of the 400 samples of Number of Hits. |  |  |  |  | 
+Response Table |  |  | Multi-Trial Summary |  |  | Seed for Random Numbers  |  |  | 12345.0
+Trial | Number of Hits |  | Bins | Frequency |  |  |  |  | 
+1.0 | 6.0 |  | 0.0 | 0.0 |  |  |  |  | 
+2.0 | 9.0 |  | 1.0 | 0.0 |  |  |  |  | 
+3.0 | 7.0 |  | 2.0 | 2.0 |  |  |  |  | 
+4.0 | 4.0 |  | 3.0 | 7.0 |  |  |  |  | 
+5.0 | 7.0 |  | 4.0 | 14.0 |  |  |  |  | 
+6.0 | 8.0 |  | 5.0 | 45.0 |  |  |  |  | 
+7.0 | 6.0 |  | 6.0 | 93.0 |  |  |  |  | 
+8.0 | 7.0 |  | 7.0 | 113.0 |  |  |  |  | 
+9.0 | 4.0 |  | 8.0 | 89.0 |  |  |  |  | 
+10.0 | 7.0 |  | 9.0 | 30.0 |  |  |  |  | 
+11.0 | 8.0 |  | 10.0 | 7.0 |  |  |  |  | 
+12.0 | 6.0 |  |  |  |  |  |  |  | 
+13.0 | 7.0 |  | Average | 6.7675 |  |  |  |  | 
+14.0 | 7.0 |  | Median | 7.0 |  |  |  |  | 
+15.0 | 7.0 |  | Mode | 7.0 |  |  |  |  | 
+16.0 | 9.0 |  | Minimum | 2.0 |  |  |  |  | 
+17.0 | 7.0 |  | Maximum | 10.0 |  |  |  |  | 
+18.0 | 10.0 |  |  |  |  |  |  |  | 
+19.0 | 6.0 |  |  |  |  |  |  |  | 
+20.0 | 5.0 |  |  |  |  |  |  |  | 
+21.0 | 8.0 |  |  |  |  |  |  |  | 
+22.0 | 6.0 |  |  |  |  |  |  |  | 
+23.0 | 8.0 |  |  |  |  |  |  |  | 
+24.0 | 5.0 |  |  |  |  |  |  |  | 
+25.0 | 6.0 |  |  |  |  |  |  |  | 
+26.0 | 6.0 |  |  |  |  |  |  |  | 
+27.0 | 8.0 |  |  |  |  |  |  |  | 
+28.0 | 7.0 |  |  |  |  |  |  |  | 
+29.0 | 9.0 |  |  |  |  |  |  |  | 
+30.0 | 6.0 |  |  |  |  |  |  |  | 
+31.0 | 8.0 |  |  |  |  |  |  |  | 
+32.0 | 10.0 |  |  |  |  |  |  |  | 
+33.0 | 7.0 |  |  |  |  |  |  |  | 
+34.0 | 8.0 |  |  |  |  |  |  |  | 
+35.0 | 7.0 |  |  |  |  |  |  |  | 
+36.0 | 7.0 |  |  |  |  |  |  |  | 
+37.0 | 6.0 |  |  |  |  |  |  |  | 
+38.0 | 6.0 |  |  |  |  |  |  |  | 
+39.0 | 7.0 |  |  |  |  |  |  |  | 
+40.0 | 7.0 |  |  |  |  |  |  |  | 
+41.0 | 6.0 |  |  |  |  |  |  |  | 
+42.0 | 6.0 |  |  |  |  |  |  |  | 
+43.0 | 6.0 |  |  |  |  |  |  |  | 
+44.0 | 6.0 |  |  |  |  |  |  |  | 
+45.0 | 7.0 |  |  |  |  |  |  |  | 
+46.0 | 10.0 |  |  |  |  |  |  |  | 
+47.0 | 7.0 |  |  |  |  |  |  |  | 
+48.0 | 5.0 |  |  |  |  |  |  |  | 
+49.0 | 7.0 |  |  |  |  |  |  |  | 
+50.0 | 8.0 |  |  |  |  |  |  |  | 
+=== sheet: Explain (3x9)
+Explanation of Model Logic: |  |  |  |  |  |  |  | 
+How to Determine if a Bomb Hits the Building:
+The depot shape as defined by Points 0, 1, 2, ... must be a convex shape for the model to work, and the points must be listed in clockwise order around the depot.
+Note that the first point (Point 0) must be repeated as the last point (Point 8 in the example).  Each adjacent pair of points defines one outside boundary line of the depot.
+
+First, compute the difference in the X values for the pair of endpoints defining each side of the depot.  Do the same for the Y values.  These are in the columns headed by Dx and Dy, respectively (delta-X or difference in X values, and similar for Y).
+Second, compute the value in the column headed by "a", given by 
+                              a = (Dx * Y)  -  (Dy * X)
+See the Excel formulas to confirm these equations.  
+Continue on the right for an explanation of how these values are used. |  |  |  |  |  |  |  | Explanation (continued):
+The calculated constants in the columns headed by Dx, Dy and a are used to calculate whether a bomb hits the depot.  It uses the equation of the line for each outside boundary of the depot, namely:
+                               Dx Y = Dy X + a
+A bomb will fall outside the depot if the following inequality is true for one or more of the boundary lines:
+                               Dx Yk > Dy Xk + a
+in which case the table above has a "Miss" message to indicate a "Miss" on that side of the depot.  
+This representation is more convenient than the slope, intercept representation (Y = mX+b,   m=Dy/Dx) because it does not have to treat a vertical line as a special case (with its infinite slope).  Also, it does not have to treat "above" the depot as Y>mX+b and "below" as Y < mX+b.

@@ -1,0 +1,156 @@
+=== sheet: One Trial (36x11)
+ | Example 2.11:  Lead-Time Demand |  |  |  |  |  |  |  |  | 
+ | Click the button to recalculate the spreadsheet and generate a new trial. |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  | Lead Time Demand
+(Column G) | 
+ | Distribution of Daily Demand |  |  |  | Distribution of Lead Time |  |  |  |  | 
+ | Demand (Rolls) | Probability | Cumulative
+Probability |  | Lead Time | Probability | Cumulative
+Probability |  | Bins | Frequency
+ |  |  |  |  |  |  |  |  | 2.0 | 0.0
+ | 3.0 | 0.25 | 0.25 |  | 1.0 | 0.36 | 0.36 |  | 4.0 | 3.0
+ | 4.0 | 0.25 | 0.5 |  | 2.0 | 0.42 | 0.78 |  | 6.0 | 7.0
+ | 5.0 | 0.25 | 0.75 |  | 3.0 | 0.22 | 1.0 |  | 8.0 | 4.0
+ | 6.0 | 0.25 | 1.0 |  |  |  |  |  | 10.0 | 2.0
+ | Seed for Random Numbers  |  |  | 12345.0 |  |  |  |  | 12.0 | 3.0
+ |  |  |  |  |  |  |  |  | 14.0 | 1.0
+ | Simulation Table |  |  |  |  |  |  |  | 16.0 | 0.0
+ | Cycle | Lead Time | Demand
+Day 1 | Demand Day 2 | Demand Day 3 | Lead Time Demand |  |  | 18.0 | 0.0
+ | 1.0 | 2.0 | 4.0 | 4.0 | 0.0 | 8.0 |  |  |  | 
+ | 2.0 | 2.0 | 5.0 | 4.0 | 0.0 | 9.0 |  |  |  | 
+ | 3.0 | 1.0 | 6.0 | 0.0 | 0.0 | 6.0 |  |  |  | 
+ | 4.0 | 1.0 | 5.0 | 0.0 | 0.0 | 5.0 |  |  |  | 
+ | 5.0 | 2.0 | 3.0 | 3.0 | 0.0 | 6.0 |  |  |  | 
+ | 6.0 | 1.0 | 6.0 | 0.0 | 0.0 | 6.0 |  |  |  | 
+ | 7.0 | 3.0 | 4.0 | 3.0 | 4.0 | 11.0 |  |  |  | 
+ | 8.0 | 2.0 | 3.0 | 5.0 | 0.0 | 8.0 |  |  |  | 
+ | 9.0 | 2.0 | 6.0 | 6.0 | 0.0 | 12.0 |  |  |  | 
+ | 10.0 | 1.0 | 6.0 | 0.0 | 0.0 | 6.0 |  |  |  | 
+ | 11.0 | 1.0 | 6.0 | 0.0 | 0.0 | 6.0 |  |  |  | 
+ | 12.0 | 1.0 | 3.0 | 0.0 | 0.0 | 3.0 |  |  |  | 
+ | 13.0 | 2.0 | 5.0 | 5.0 | 0.0 | 10.0 |  |  |  | 
+ | 14.0 | 1.0 | 5.0 | 0.0 | 0.0 | 5.0 |  |  |  | 
+ | 15.0 | 1.0 | 3.0 | 0.0 | 0.0 | 3.0 |  |  |  | 
+ | 16.0 | 2.0 | 5.0 | 3.0 | 0.0 | 8.0 |  |  |  | 
+ | 17.0 | 3.0 | 3.0 | 5.0 | 5.0 | 13.0 |  |  |  | 
+ | 18.0 | 2.0 | 5.0 | 6.0 | 0.0 | 11.0 |  |  |  | 
+ | 19.0 | 2.0 | 3.0 | 4.0 | 0.0 | 7.0 |  |  |  | 
+ | 20.0 | 1.0 | 4.0 | 0.0 | 0.0 | 4.0 |  |  |  | 
+=== sheet: Experiment (210x10)
+Experiment:  Repeated Trials of Lead-Time Demand |  |  |  |  |  |  |  |  | 
+Number of Trials: |  | 200.0 |  |  |  |  |  |  | You may change any value that is this color (green).
+Link to Measure of Performance: |  |  |  |  |  |  |  |  | Then click on Run Experiment.
+Name of Measure: |  |  | Link |  |  |  |  |  | This cell is linked to the output of a trial, and is
+Lead-Time Demand |  |  | 8.0 |  |  |  |  |  | the source of the data in Column B under Lead-Time Demand.
+ |  |  |  | Click on Run Experiment to generate 200 trials, and to create |  |  |  |  | 
+ |  |  |  | a histogram to show the distribution of the 200 samples of Lead-Time Demand. |  |  |  |  | 
+Response Table |  |  | Multi-Trial Summary |  | Seed for Random Numbers  |  |  | 12345.0 | 
+Trial | Lead-Time Demand |  | Bins | Frequency |  |  |  |  | 
+1.0 | 10.0 |  | 2.0 | 0.0 |  |  |  |  | 
+2.0 | 4.0 |  | 4.0 | 44.0 |  |  |  |  | 
+3.0 | 3.0 |  | 6.0 | 45.0 |  |  |  |  | 
+4.0 | 3.0 |  | 8.0 | 23.0 |  |  |  |  | 
+5.0 | 3.0 |  | 10.0 | 35.0 |  |  |  |  | 
+6.0 | 6.0 |  | 12.0 | 27.0 |  |  |  |  | 
+7.0 | 3.0 |  | 14.0 | 12.0 |  |  |  |  | 
+8.0 | 9.0 |  | 16.0 | 6.0 |  |  |  |  | 
+9.0 | 4.0 |  | 18.0 | 8.0 |  |  |  |  | 
+10.0 | 17.0 |  |  |  |  |  |  |  | 
+11.0 | 3.0 |  | Total =  | 200.0 |  |  |  |  | 
+12.0 | 10.0 |  |  |  |  |  |  |  | 
+13.0 | 3.0 |  |  |  |  |  |  |  | 
+14.0 | 4.0 |  | Average | 8.035 |  |  |  |  | 
+15.0 | 12.0 |  | Median | 8.0 |  |  |  |  | 
+16.0 | 5.0 |  |  |  |  |  |  |  | 
+17.0 | 8.0 |  | Minimum | 3.0 |  |  |  |  | 
+18.0 | 9.0 |  | Maximum | 18.0 |  |  |  |  | 
+19.0 | 4.0 |  |  |  |  |  |  |  | 
+20.0 | 3.0 |  |  |  |  |  |  |  | 
+21.0 | 3.0 |  |  |  |  |  |  |  | 
+22.0 | 6.0 |  | NOTE:  Bin 2 is all values <= 4 and > 2. |  |  |  |  |  | 
+23.0 | 5.0 |  |            Bin 3 is all values <= 6 and > 4. |  |  |  |  |  | 
+24.0 | 14.0 |  | Frequency counts the number of trials falling in the associated bin. |  |  |  |  |  | 
+25.0 | 11.0 |  | For the Lead-Time Demand example, each trial consists of a simulation of 20 cycles. |  |  |  |  |  | 
+26.0 | 5.0 |  | The experiment consists of 200 trials. |  |  |  |  |  | 
+27.0 | 9.0 |  |  |  |  |  |  |  | 
+28.0 | 4.0 |  | NOTE: This experiment "wastes" 19 responses on each trial, since it uses just the first response. |  |  |  |  |  | 
+29.0 | 9.0 |  |  |  |  |  |  |  | 
+30.0 | 5.0 |  |  |  |  |  |  |  | 
+31.0 | 11.0 |  |  |  |  |  |  |  | 
+32.0 | 10.0 |  |  |  |  |  |  |  | 
+33.0 | 17.0 |  |  |  |  |  |  |  | 
+34.0 | 10.0 |  |  |  |  |  |  |  | 
+35.0 | 5.0 |  |  |  |  |  |  |  | 
+36.0 | 6.0 |  |  |  |  |  |  |  | 
+37.0 | 13.0 |  |  |  |  |  |  |  | 
+38.0 | 6.0 |  |  |  |  |  |  |  | 
+39.0 | 11.0 |  |  |  |  |  |  |  | 
+40.0 | 8.0 |  |  |  |  |  |  |  | 
+41.0 | 9.0 |  |  |  |  |  |  |  | 
+42.0 | 6.0 |  |  |  |  |  |  |  | 
+43.0 | 16.0 |  |  |  |  |  |  |  | 
+44.0 | 3.0 |  |  |  |  |  |  |  | 
+45.0 | 12.0 |  |  |  |  |  |  |  | 
+46.0 | 12.0 |  |  |  |  |  |  |  | 
+47.0 | 6.0 |  |  |  |  |  |  |  | 
+48.0 | 6.0 |  |  |  |  |  |  |  | 
+49.0 | 15.0 |  |  |  |  |  |  |  | 
+50.0 | 4.0 |  |  |  |  |  |  |  | 
+=== sheet: Explain (32x17)
+ | Explanation of Model Logic: |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  | The solution uses this special formatting in the Demand columns so that a zero is not displayed.  This would not be such a good idea if a zero demand was allowed. |  |  |  | 
+ | What do we want to know about Lead-Time Demand?
+On the "Experiment" worksheet, we can run many trials to get an estimate of mean lead-time demand.  However, we may well be interested in more than just the mean of the distribution of lead-time.
+What is the difference between the histogram on the "One Trial" worksheet and the one on the "Experiment" worksheet?  A histogram is an estimate of the distribution of a random variable.  What exactly is being measured by each histogram, and how are they different and similar? |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  | Special Formatting:  
+When you don't want to display a zero value:
+Click on the menu item Format/Cells and choose the Number tab.  Then select the Category called "Accounting" and the following:
+Decimal places:  0  (zero)
+Symbol:    None  (you don't want a $ sign or any other symbol
+
+To see an example of this format, look at the 3 cells to the right which have values of -1, 0 and 1 respectively.  For many simulation applications, we will not have negative values.  This format displays a zero (0) value as a dash or minus sign ("-"), positive numbers in the usual way, and negative values in parentheses.
+
+If you select one of those 3 cells above and click on Format/Cells, you will see the chosen Accounting format.  While the format dialog is open, click on the Custom category and you will see the actual format commands for that particular Accounting format.  Look closely and you will see the "-" which is the format for a 0 (zero) value.  If you wished, you could modify this format  and make a zero appear as a blank.  (Modifying an existing custom format does not change it; rather, it creates a new custom format.)  
+
+The example on the right has a custom format. |  |  |  | 
+ | How to generate random values:
+For demand and lead time, the solution uses the VB function "Discrete" supplied in this workbook.  To see an example, look at the formula in cells F18 and J22.  To see the Visual Basic code, enter alt+F11 or click Tools/Macro/Visual Basic Editor on the menu.
+How to use it:     Discrete(Range for Cumul Prob,  Range for Values) |  |  |  |  |  |  |  |  |  |  |  | 
+ | Exercise:  Suppose you wanted a better estimate of the distribution of lead-time demand?
+Would you (1) increase the number of cycles on the "One Trial" worksheet?  Or, (2), increase the number of trials on the "Experiment" worksheet?
+
+Similar question:  Suppose you wanted a better estimate of the mean lead-time demand?
+
+Challenge:  Suppose you want an estimate of the frequency of cycle in which lead-time demand is 15 or more units? |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  | What you can do:
+
+You can change any of the data items that are green.
+That is, you can change the problem by changing the input data and observing the consequences. |  |  |  | 
+=== sheet: Example Report (38x7)
+ | How to Save a Copy of the Simulation Table for a Homework Report |  |  |  |  | 
+ | In Excel, almost anything you do causes the Simulation Table to re-compute, causing all the numbers to change.  This happens simply because the Simulation Table has lots of formulas and some of the formulas depend on random values from the RAND() function or VBA code that uses the VB RND() function (which generates a random value between 0 and 1.
+This doesn't make for happy campers when you're trying to complete a homework assignment or write a report.  To prevent this and get a nice-looking copy of a representative Simulation Table, follow the instructions below. |  |  |  |  | 
+ | Copy the Simulation Table.  Then use Paste Special (on the Edit menu) 3 times, first to paste values, second to paste format and third to paste column width.  Doing it that way gets you the following nice table of values (no formulas) which will not change values every time you sneeze: |  |  |  |  | 
+ | Cycle | Lead Time | Demand 
+Day 1 | Demand Day 2 | Demand Day 3 | Lead Time Demand
+ | 1.0 | 3.0 | 5.0 | 5.0 | 4.0 | 14.0
+ | 2.0 | 2.0 | 4.0 | 5.0 | 0.0 | 9.0
+ | 3.0 | 3.0 | 5.0 | 5.0 | 3.0 | 13.0
+ | 4.0 | 1.0 | 5.0 | 0.0 | 0.0 | 5.0
+ | 5.0 | 1.0 | 4.0 | 0.0 | 0.0 | 4.0
+ | 6.0 | 1.0 | 3.0 | 0.0 | 0.0 | 3.0
+ | 7.0 | 2.0 | 3.0 | 5.0 | 0.0 | 8.0
+ | 8.0 | 2.0 | 5.0 | 5.0 | 0.0 | 10.0
+ | 9.0 | 1.0 | 6.0 | 0.0 | 0.0 | 6.0
+ | 10.0 | 1.0 | 5.0 | 0.0 | 0.0 | 5.0
+ | 11.0 | 2.0 | 6.0 | 5.0 | 0.0 | 11.0
+ | 12.0 | 2.0 | 5.0 | 5.0 | 0.0 | 10.0
+ | 13.0 | 1.0 | 4.0 | 0.0 | 0.0 | 4.0
+ | 14.0 | 2.0 | 5.0 | 4.0 | 0.0 | 9.0
+ | 15.0 | 3.0 | 3.0 | 4.0 | 4.0 | 11.0
+ | 16.0 | 1.0 | 4.0 | 0.0 | 0.0 | 4.0
+ | 17.0 | 2.0 | 3.0 | 6.0 | 0.0 | 9.0
+ | 18.0 | 2.0 | 5.0 | 4.0 | 0.0 | 9.0
+ | 19.0 | 2.0 | 5.0 | 4.0 | 0.0 | 9.0
+ | 20.0 | 3.0 | 4.0 | 5.0 | 3.0 | 12.0

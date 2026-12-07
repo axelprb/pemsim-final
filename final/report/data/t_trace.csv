@@ -1,0 +1,10 @@
+Soal,Yang diminta,Bukti di laporan,Pemeriksaan,Status
+10,"Model Example 1, Kasus A-F, run 100.000 mnt","Tabel I-II, Gbr. 2-4","V6, V8, V9",LULUS
+10(a),Apakah model mendukung kesimpulan buku?,"Tabel VI, Gbr. 5","V13, V14",LULUS
+10(b),Plot antrean vs waktu; kapan rusak; waktu kembali normal,Gbr. 6,V16,LULUS
+11,"TTF Exp(2), TTR Exp(0,1)","Tabel I, file model",V6,LULUS
+11,"Downtime per part, durasi, waktu service, % down",Tabel VIII,"V10, V12",LULUS
+11,% down identik atau dekat; efek run lebih panjang,Bag. V-C,V10,LULUS
+11,Kesimpulan sama dengan buku? Rekomendasi,"Tabel IX, Bag. VI",V5,LULUS
+12,Part diproses ulang (draw baru / mulai ulang),"Tabel X, Bag. V-D",V12,LULUS
+13,Part di-scrap; pengaruh rendah vs tinggi; rekomendasi,"Tabel X, Bag. V-D, VI","V11, V12",LULUS

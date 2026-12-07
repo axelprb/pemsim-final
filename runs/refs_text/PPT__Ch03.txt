@@ -1,0 +1,332 @@
+Kellogg School of Management
+Times New Roman
+Microsoft Excel Worksheet
+Chapter 3 General Principles
+Concepts in Discrete-Event Simulation
+Event Scheduling/Time Advance Algorithm
+List Processing    [Event Scheduling]
+Future Events     [Event Scheduling]
+Generation of an external arrival
+3-phase approach
+Manual Simulation Using Event Scheduling
+Grocery Store Example          [Manual Simulation]
+Manual Simulation
+Dump-Truck Example          [Manual Simulation]
+Lists: Basic Properties and Operations
+Using Arrays            [List Processing]
+Dump-Truck Example          [List Processing]
+Using Dynamic Allocation and Linked Lists               [List Processing]
+Embedded OLE Servers
+Slide Titles
+Chapter 8: Random-Variant Generation
+Microsoft PowerPoint
+Farzaneh
+Worksheet 
+Excel.Sheet.80
+Wingdings
+Arial Black
+Symbol
+ew Roman
+___PPT12
+___PPT10
+Rectangle 2
+___PPT9
+Rectangle 3
+Group 4
+Rectangle 5
+Rectangle 6
+Rectangle 7
+Rectangle 8
+Rectangle 9
+Rectangle 10
+Rectangle 11
+Rectangle 12
+Rectangle 13
+Rectangle 14
+Rectangle 15
+Rectangle 16
+Text Box 17
+Group 2
+Rectangle 4
+Group 5
+Rectangle 17
+Rectangle 18
+1_Pixel
+Slide Number Placeholder 6
+An activity typically represents a service time, an interarrival time, or any processing time whose duration has been characterized/defined by the modeler.
+An activity
+s duration may be specified:
+Deterministic
+Statistical
+A function depending on system variables and/or entity attributes.
+Duration is not affected by the occurrence of other events, hence, activity is also called an unconditional wait.
+Completion of an activity is an event, often called a primary event.
+For example
+If the current simulated time is CLOCK = 100 minutes, and an inspection time of exactly 5 minutes is just beginning, then an event notice is created that specified the type of event and the event time (100+5 = 105 min).
+A delay
+s duration is determined by system conditions (not specified by the modeler ahead of time.)
+Also called a conditional wait.
+For example, a customer
+s delay in a waiting line may be dependent on the number and duration of service of other customers ahead in line and, whether a server has a failure during the delay.
+Dynamic: Function of time and constantly changing over time.
+System state, entity attributes, the number of active entities, the contents of sets, and the activities and delays currently in progress are all function of time.
+Example: Able-Baker Call Center System.  A discrete-event model has the following components:
+System state:
+The number of callers waiting to be served at time t
+Indicator that Able is idle or busy at time t
+Indicator that Baker is idle or busy at time t
+Entities: neither the caller nor the servers need to be explicitly represented, except in terms of the state variables, unless certain caller averages are desired.
+Events:
+Arrival
+Service completion by Able
+Service completion by Baker
+Activities:
+Interarrival time.
+Service time by Able
+Service time by Baker
+Delay: a caller
+s wait in queue until Able or Baker becomes free.
+The mechanism for advancing simulation time and guaranteeing that all events occur in correct chronological order.
+At any given time t, the future event list (FEL) contains all previously scheduled future events and their associated event times (t1,t2, 
+FEL is ordered by event time, and the event time satisfy:
+where t is the value of CLOCK
+Text Box 5
+Text Box 6
+AutoShape 8
+AutoShape 11
+Title 6
+Slide Number Placeholder 5
+Content Placeholder 12
+Table 13
+(3,t1) 
+ Type 3 event to occur at time t1
+(1,t2) 
+ Type 1 event to occur at time t2
+(1,t3) 
+ Type 1 event to occur at time t3
+(2,tn) 
+ Type 2 event to occur at time tn
+Title 1
+Content Placeholder 2
+Slide Number Placeholder 3
+Table 4
+(4,t*) 
+ Type 4 event to occur at time t*
+An exogenous event is a happening 
+outside the system
+ that impinges on the system, e.g., arrival and service completion in a queueing system.
+Arrival event:
+ that impinges on the system.
+For example, an arrival to a queueing system, at time 0, the 1st arrival event is generated and is scheduled on the FEL. When the clock eventually is advanced to the time of this first arrival, a second arrival event is generated.
+The end of an interarrival interval is an example of a primary event (primary event is managed by placing an event notice on the FEL.)
+Content Placeholder 7
+Picture 8
+03-3.bmp
+Picture 6
+Process-interaction approach
+Concentrates on the processes: a process is a time-sequenced list of events, activities and delays that define the life cycle of one entity as it moves through a system.
+Usually, many processes are active simultaneously in a model, and the interaction among processes could be quite complex.
+A popular approach because it has intuitive appeal and ease of simulation package implementation.
+An example of a 
+customer process
+Grocery Store Example: Single-channel queue.  Reconsider the single checkout counter problem.
+The system consists of those customers in the waiting plus the one (if any) checking out.
+For this example, a stopping time of 60 minutes is set.
+Model components:
+System state: LQ(t) 
+ # of customers in line at time t, LS(t) - # being served at time t.
+Entities: the server and customers are not explicitly modeled, except in terms of the state variables.
+Events: arrival (A), departure (D), stopping event (E).
+Event notices (event type, event time):
+(A, t), representing an arrival event to occur at future time t;
+(D, t), representing a customer departure at future time t;
+(E, 60), representing the simulation stop event at future time 60.
+Activities: interarrival time and service time.
+Delay: customer time spent in waiting line.
+Picture 4
+FEL will always contain two or three event notices.
+Event logic 
+ execution of arrival event.
+ execution of departure event.
+Object 5
+AutoShape 9
+AutoShape 10
+Suppose the simulation analyst desires to estimate mean response time and mean proportion of customers who spend 5 or more minutes in the system. 
+It is necessary to expand the previous model to represent the individual customers explicitly.
+Customer entity with arrival time as an attribute will be added to the list of model components, 
+Customer entities will be stored in a list to be called 
+CHECKOUTLINE
+ as: C1, C2, C3, 
+Three new cumulative statistics will be collected.
+S, the sum of customer response times for all customers who have departed by the current time.
+F, the total number of customers who spend 4 or more minutes at the checkout counter.
+ND the total number of departures up to the current simulation time.
+At time 18, when the departure event (D, 18, C3) is being executed, the response time for customer C3 is computed by:
+Response time = CLOCK TIME 
+ attribute 
+time of arrival
+ = 18 
+ = 4 minutes
+The S is incremented by 4 minutes, and F and ND by one customer.
+Text Box 4
+Object 218
+AutoShape 220
+(Ci, t) 
+customer Ci who arrived at time t
+AutoShape 221
+(A, t, Ci) 
+the arrival of customer Ci at future time t
+AutoShape 222
+(D, t, Ci) 
+the departure of customer Ci at future time t
+Object 50
+Object 52
+Object 54
+Purpose: to estimate the loader and scale utilizations (% of time busy.)
+The model has the following components:
+System State [ LQ(t), L(t), WQ(t), Q(t)], where
+LQ(t) = number of trucks in loader queue
+L(t) = number of trucks (0, 1, or 2) being loaded
+WQ(t) = number of trucks in weigh queue
+W(t) = number of trucks (0 or 1) being weighed
+Event notices:
+(ALQ, t, DTi), dump truck i arrives at loader queue (ALQ) at time t
+(EL, t, DTi), dump truck i ends loading (EL) at time t
+(EW, t, DTi), dump truck i ends weighing (EQ) at time t
+Entities:
+The six dump trucks (DT1, 
+, DT6)
+Lists:
+Loader queue, all trucks waiting to begin loading, ordered in FCFS basis.
+Weigh queue, all trucks waiting to be weighed, ordered on a FCFS basis.
+Loading time, weighing time, and travel time.
+Delay:
+Delay at loader queue, and delay at scale
+Object 749
+AutoShape 751
+AutoShape 752
+AutoShape 753
+AutoShape 754
+Using process-interaction approach, we view the model from the viewpoint of one dumper truck and its 
+life cycle.
+Considering a life cycle as beginning at the loader queue, we can picture a dump-truck process as:
+Lists are a set of ordered or ranked records.
+In simulation, each record represents one entity or one event notice.
+They have top or head (1st item) and bottom or tail.
+Ways to traverse the list (to find the 2nd, 3rd, etc. items on the list) are necessary.
+An entity identifier and its attributes are fields in the entity record.
+Each record on a list has a field that holds a 
+next pointer
+ that points to the next record on the list.
+Two basic methods for keeping track of record ranking in a list:
+Method 1: Store the 1st record in R(1), 2nd in R(2), 
+, and list in R(tailptr).
+Extremely inefficient.
+For example, adding a record  in position 41 in a list of 100 items, it requires that the last 60 records be physically moved down one array position to make space for the new record.
+Method 2: Use head pointer.
+A variable that points to the record at the top of the list, denoted as headptr.
+For example, if the record in position R(11) were the record at the top of the list, then headptr would have the value 11.
+Recall the dump-truck problem: At clock time 10, there is waiting line of 3 dump trucks occurred at the weigh queue, specifically, DT3, DT2 and DT4 (in this order.)
+Suppose the model is tracking one attribute of each dump truck: its arrival time at the weigh queue, updated each time it arrives.
+Suppose that the entities are stored in records in an array dimensioned from 1 to 6, one record for each dump truck. 
+Each entity is represented by a record with 3 fields:
+The first is an entity identifier,
+The second is the arrival time at the weigh queue,
+The last is pointer field to 
+point to
+ the next record.
+[ DTi, arrival time at weigh queue, next index]
+At time 0, the records would be initialized as follows:
+R(1) = [DT1, 0.0, 0],  R(2) = [DT2, 0.0, 0],  R(3) = [DT3, 0.0, 0]
+R(4) = [DT4, 0.0, 0],  R(5) = [DT5, 0.0, 0],  R(6) = [DT6, 0.0, 0]
+At clock time 10, the list of entities in the weigh queue would be defined by:
+headptr = 3
+R(1) = [DT1, 0.0, 0],    R(2) = [DT2, 10.0, 4],  R(3) = [DT3, 5.0, 2]
+R(4) = [DT4, 10.0, 0],  R(5) = [DT5, 0.0, 0],   R(6) = [DT6, 0.0, 0]
+To traverse the list, start with the head pointer, go to that record, retrieve that record
+s next point, and proceed.  To create the list in its logical order, for example:
+headptr = 3,  
+R(3) = [DT3, 5.0, 2], R(2) = [DT2, 10.0, 4], R(4) = [DT4, 10.0, 0]
+The zero entry for next point in R(4), as well as tailptr = 4, indicates that DT4 is at the end of the list.
+[Content_Types].xml 
+_rels/.rels 
+tableStyles.xml
+[Content_Types].xmlPK
+_rels/.relsPK
+tableStyles.xmlPK
+[Content_Types].xml
+drs/slideMasters/slideMaster1.xml
+drs/slideMasters/slideMaster1.xmlPK
+drs/shapexml.xml
+drs/downrev.xmlD
+drs/shapexml.xmlPK
+drs/downrev.xmlPK
+Click to edit Master title style
+Click to edit Master text stylesSecond levelThird levelFourth levelFifth level
+theme/theme/themeManager.xml
+theme/theme/theme1.xml
+theme/theme/_rels/themeManager.xml.rels
+theme/theme/themeManager.xmlPK
+theme/theme/theme1.xmlPK
+theme/theme/_rels/themeManager.xml.relsPK
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<a:clrMap xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
+[Content_Types].xml|
+drs/slideLayouts/slideLayout1.xml
+drs/slideLayouts/slideLayout1.xmlPK
+General Principles
+Banks, Carson, Nelson & NicolDiscrete-Event System Simulation
+Develops a common framework for the modeling of complex systems.Covers the basic blocks for all discrete-event simulation models.Introduces and explains the fundamental concepts and methodologies underlying all discrete-event simulation packages.These concepts and methodologies are not tied to any particular simulation package.
+Deals exclusively with dynamic, stochastic systems.Discrete-event models are appropriate for those systems for which changes in system state occur only at discrete points in time.Covers general principles and concepts:Event scheduling/time advance algorithm.The three prevalent world views.Introduces some of the notions of list processing.
+System: a collection of entities that interact together over time, e.g., people and machines.Model: an abstract representation of a system.System state: a collection of variables that contain all the info necessary to describe the system at any time.Entity: any object or component in the system, e.g., a server, a customer, a machine.Attributes: the properties of a given entity.
+Lists: a collection of associated entities, ordered in some logical fashion, a.k.a, sets, queues and chains.Event: an instantaneous occurrence that changes the state of a system, e.g., an arrival of a new customer.Event list: a list of event notices for future events, ordered by time of occurrence, a.k.a. the future event list (FEL)Activity: a duration of time of specified length which is known when it begins , e.g., a service time.Clock: a variable representing simulated time.Note: different simulation packages use different terminology for the same or similar concepts.
+The definition of the model components provides a static description of the model.A description of the dynamic relationships and interactions between the components is also needed.e.g., how does each event affect system state? What events mark the beginning or end of each activity? What is the system state at time 0?A discrete-event simulation is:The modeling over time of a system all of whose state changes occur at discrete points in time.Proceeds by producing a sequence of system snapshots.
+Update system snapshot ti
+Remove event from FEL and execute event, i = i +1
+Advance clock to ti+1
+Step 1. Remove the event notice from the imminent event.Step 2. Advance clock to imminent event time.Step 3. Execute imminent event. Update system state.Step 4. Generate future event list.Step 5. Update comulative statistics and counters.
+drs/e2oDoc.xml
+drs/downrev.xmlDOKk
+drs/e2oDoc.xmlPK
+_rels/.relsl
+System state
+Future event list
+Advancing simulation time and updating system image.
+List Processing 			[Event Scheduling]
+The management of a list.The major list processing operations performed on a FEL are:Removal of the imminent eventAddition of a new event to the listOccasionally removal of some event (cancellation of an event).Efficiency of search within the list depends on the logical organization of the list and how the search is conducted.When an event with event time t* is generated, its correct position on the FEL can be found via:A top-down search, orA bottom-up search.
+Future Events	 			[Event Scheduling]
+Service completion event:Conditional eventTriggered only on the condition that a customer is present and a server is free. A service time is an example of an activity. Alternate generation of runtimes and downtimes for a machine subject to breakdowns.Stopping event, E:At time 0, schedule a stop simulation event at a specified future time TE.Run length TE is determined by the simulation itself.  Generally, TE is the time of occurrence of some specified event E.
+The system snapshot at time 0 is defined by the initial conditions and the generation of exogenous events.Bootstrapping : Generating of an external arrival stream.
+Generation of an external arrival by bootstrp
+The most prevalent world views are:Event-scheduling world view (variable time advance.)Process-interaction world view (variable time advance.)Activity-scanning world view (fixed time increment.)Event-scheduling approachConcentrates on events and their effect on system stateSummarized in the previous slides; manual simulation will be discussed next.
+Activity-scanning approach:Concentrates on activities of a model and those conditions that allow an activity to begin.At each clock advance, the conditions for each activity are checked, and if the conditions are true, then the corresponding activities begins.Simple in concept but slow runtime on computers.The modified approach is called the three-phase approach.Events are considered to be activities of duration zero time units.Activities are divided into 2 categories: B-type: activities that are bound to occur, e.g. primary events.C-type: activities or events that are conditional upon certain conditions being trueSimulation proceeds with repeated execution of the 3 phases: from removal of events, then execute B-type events, and then execute C-type events.
+The simulation proceeds with repeated execution of the 3-phase until it is completed:Phase A. Remove the imminent event from the FEL and advance the clock to its event time.Phase B. Execute all B-type events, that were removed from FEL.Phase C. Scan the conditions that trigger each C-type activity.
+Commercial Use:Process-interaction approach has been adopted by simulation packages most popular in the U.S.Activity-scanning packages are popular in the UK and Europe.
+Grocery Store Example	         [Manual Simulation]
+Initial conditions are the 1st customer arrives at time 0 and begin service.Only two statistics: server utilization (B) & maximum queue lengths (MQ).Simulation table:
+Departure at time 4
+Arrival at time 8
+Terminating event at time 60
+When an event-scheduling algorithm is computerized, only one snapshot (the current one or partially updated one) is kept in computer memory.A new snapshot can be derived only from the previous snapshot, newly generated random variables, and the event logic.The current snapshot must contain all information necessary to continue the simulation.
+Simulation Table:
+Dump-Truck Example	         [Manual Simulation]
+Six dump trucks are used to haul coal from the entrance of a small mine to the railroad.Each truck is loaded by one of two loaders.After loading, the truck immediately moves to the scale to be weighed.The loaders and the scale have a FCFS waiting line (or queue) for trucks.After being weighed, a truck begins a travel time (during which the truck unloads) and returns to the loader queue.
+The distributions of loading time, weighing time and travel time are:
+When an end-loading (EL) event occurs, say for truck j at time t, other events are triggered:If the scale is idle [W(t) = 0], truck j begins weighing and an end-weighing event (EW) is scheduled on the FEL. Otherwise, truck j joins the weigh queue.If there is another truck waiting for a loader, it will be removed from the loader queue and begin loading by the scheduling of an end-loading event (EL) on the FEL.Both this logic for the occurrence of the end-loading event and the appropriate logic for the other two events should be incorporated into an event diagram.
+At time 0, 5 trucks at the loaders and 1 is at the scale
+The imminent event is an EL event with time 5, hence clock is advanced to time t=5
+Truck 3 joins the weigh queue (because the scale is occupied.)
+Truck 4 begins to load, schedule an EL event for future time 10
+Two cumulative statistics are maintained:BL = total busy time of both loaders from time 0 to time tBS = total busy time of the scale from time 0 to time tFrom the simulation table, we know that:Both loaders are busy from time 0 to time 20, so BL = 40 at time = 20.From time 20 to time 24, only one loader is busy, thus BL increases by only 4 minutes over the time interval [20, 24].From time 25 to time 36, both loaders are idle (L(25) = 0), so BL does not change.
+Under the activity-scanning approach, the conditions for beginning each activity are:		Activity		Condition		Load time	Truck is at front of loader queue, and at 				least one loader is idle.		Weighing time	Truck is at front of weigh queue, and weigh scale 			is idle.		Travel time	Truck has just completed a weighing.
+The main operations on a list are:Removing a record from the top of the listRemoving a record from any location on the listAdding an entity record to the top or bottom of the listAdding a record at an arbitrary position in the list, specified by the ranking rule.In the event-scheduling approach, when time is advanced and the imminent event is due to be executed:First, the removal operation takes place.If an arbitrary event is being canceled, or an entity is removed from a list based on some of its attributes to being an activity, then the second removal operation is performedIf a queue has the ranking rule earliest due date first, then, upon arrival at the queue, an entity must be added to the list determined by the due-date ranking rule.
+For simulation on a computer:All records are stored in arrays: arrays hold successive records in contiguous locations in computer memory, referenced by array index.All entities and event notices are represented by structure (as in C) or classes (as in Java) allocated from RAM memory as needed, and tracked by pointers to a record or structure.
+Using Arrays	         		[List Processing]
+The array method of list storage is typical of FORTRAN.Most modern simulation packages do not use arrays for list storage, but rather use dynamically allocated records.Advantages of arrays: Any specified record (say the ith record) can be retrieved quickly without searching, merely by referencing R(i)Disadvantages of arrays:The list is rearranged when items are added to the middle of a list.Have a fixed size which is determined at compile time.
+Dump-Truck Example	         [List Processing]
+At clock time 12, dump truck DT3 begins weighing and thus leaves the weigh queue.To remove the DT3 entity record form the top of the list, update the head pointer by setting it equal to the next pointer value of the record at the top of the list:				headptr = R(headptr, next)In this example, we get: headptr = R(3, next) = 2.  Hence, dump truck DT2 in R(2) is now at the top of the list.
+Using Dynamic Allocation and Linked Lists         						[List Processing]
+Used in procedural languages, such as C++ and Java, and in most simulation languages.Entity records are dynamically created when an entity is created.Event notice records are dynamically created whenever an event is scheduled on the future event list.Basic mechanics:The languages maintain a linked list of free chunks of computer memory and allocate a chunk of desired size upon request to running programs.When an entity exits from the simulated system, and also after an event occurs and the event notice is no longer needed, the corresponding records are free.
+A record is referenced by a pointer instead of by an array index.A pointer to a record can be thought of as the physical or logical address in computer memory of the record.If the 3rd item on the list is needed, we need to traverse the list, counting items until we reach the record.Notation for records:Entities: [ID, attributes, next pointer]Event notices: [event type, event time, other data, next pointer]List types:Singly-linked lists: one-way linkage from the head of the list to its tail.Doubly-linked lists: records have two pointer fields, one for the next record and one for the previous record.
+Event notices in the dump truck problem are expanded to include a pointer to the next event notice on the future event list, and can be represented by:			[event type, event time, DTi, nextptr]Keep in mind that the records may be stored anywhere in computer memory.For example, [EL,10, DT3, nextptr]At future event list at clock time 10, the future event list as a linked list:
+Introduced the major concepts and building blocks in simulation:Entities and attributes.Events and activities.Three major world views:Event-scheduling.Process interaction.Activity scanning.Basic notions of list processing are introduced to gain understanding of this important underlying methodologies.

@@ -1,0 +1,6 @@
+Eksperimen,File,Ukuran,SHA-256 (16 karakter awal)
+main,downtime_final.dat,384 KB,ae447f64c653ac2e
+warmup,exp_warmup.dat,73 KB,1deaea036391b125
+trace,exp_trace_C_low.dat,1 KB,5873b78cfb8b1974
+trace,exp_trace_C_low-QTrace.log,567 KB,3b7f6bf10f487047
+repro,exp_repro.dat,8 KB,ae87d9f07beef63e

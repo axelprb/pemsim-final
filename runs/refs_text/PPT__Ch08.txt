@@ -1,0 +1,227 @@
+Kellogg School of Management
+Times New Roman
+Microsoft Equation 3.0
+Microsoft Excel Worksheet
+Chapter 8  Random-Variate Generation
+Purpose & Overview
+Inverse-transform Technique
+Steps in inverse-transform technique
+Exponential Distribution   [Inverse-transform]
+Does the random variable X1 have the desired distribution?
+Other Distributions   [Inverse-transform]
+Section 8.1.5 Empirical Continuous Distributions
+Empirical Continuous Dist
+n  [Inverse-transform]
+Discrete Distribution   [Inverse-transform]
+Example 8.4 An Empirical Discrete Distribution  [Inverse-transform]
+Discrete distributions continued
+8.2: Acceptance-Rejection technique
+NSPP     [Acceptance-Rejection]
+8.2  Acceptance 
+ Rejection continued
+Non-Stationary Poisson Process     [Acceptance-Rejection]
+8.3: Special Properties
+Direct Transformation   [Special Properties]
+Direct Transformation  [Special Properties]
+Embedded OLE Servers
+Slide Titles
+Chapter 8: Random-Variant Generation
+Microsoft PowerPoint
+Equation 
+Equation.30
+Worksheet 
+Excel.Sheet.80
+Wingdings
+Arial Black
+Symbol
+ew Roman
+___PPT12
+___PPT10
+Rectangle 2
+___PPT9
+Rectangle 3
+Group 4
+Rectangle 5
+Rectangle 6
+Rectangle 7
+Rectangle 8
+Rectangle 9
+Rectangle 10
+Rectangle 11
+Rectangle 12
+Rectangle 13
+Rectangle 14
+Rectangle 15
+Rectangle 16
+Text Box 17
+Group 2
+Rectangle 4
+Group 5
+Rectangle 17
+Rectangle 18
+1_Pixel
+Slide Number Placeholder 4
+Text Box 5
+Group 18
+Line 6
+Line 7
+Line 11
+Line 12
+Text Box 13
+Text Box 14
+Text Box 15
+Freeform 17
+Title 1
+Content Placeholder 2
+Step 1.  Compute the cdf of the desired random variable X:  F(x) = 1 
+ e-lx  
+Step 2.  Set F(X) = R  on the range of X
+Step 3.  Solve the equation F(x) = R for X in terms of R.
+Step 4.  Generate (as needed) uniform random numbers R1, R2, R3, . . .  and compute the desired random variates
+See the next slide              
+Slide Number Placeholder 3
+Object 2
+Slide Number Placeholder 6
+Picture 25
+Exponential Distribution:
+Exponential cdf:
+To generate X1, X2, X3 
+ e-lx 
+for x 
+F-1(Ri) 
+    = 
+-(1/l) ln(1-Ri)     [Eq
+n 8.3]
+Text Box 19
+Picture 18
+Example: Generate 200 variates Xi with distribution exp(l= 1)
+Generate 200 Rs with U(0,1) and utilize eq
+n 8.3, the histogram of Xs become:
+Check: Does the random variable X1 have the desired distribution?
+Object 14
+Title 6
+Content Placeholder 7
+Pick a value of x0 and compute the cummulative probability.
+                    P(X1 
+ x0) = P(R1 
+ F(x0)) = F(x0)         (8.4)
+First equality:  See figure 8.2 on slide 5. 
+It can be seen that X1 
+ x0 when and only when R1 
+ F(x0).
+Since 0 
+ F(x0) 
+ 1, the second equality in the equation follows immediately from the fact that R1 is uniformly distributed on [0,1].  
+The equation shows that the cdf of X1 is F;
+hence X1 has the desired distribution
+Slide Number Placeholder 5
+Examples of other distributions for which inverse cdf works are:
+Uniform distribution
+X = a + (b 
+Weibull distribution 
+ time to failure 
+ see steps on p278
+X = a[- ln(1 - R)]1/b       
+Triangular distribution
+Object 4
+This is a worthwhile read (as is the whole chapter of course)
+Works on the question:
+What do you do if you can
+t figure out what the distribution of the data is?
+The example starting on slide 13 is a good model to work from.
+[Inverse-transform]
+Object 8
+Object 10
+Object 11
+Picture 14
+AutoShape 6
+Consider R1 = 0.83:
+c3 = 0.66 < R1 < c4 = 1.00
+X1 = x(4-1) + a4(R1 
+ c(4-1))
+    = 1.5 + 1.47(0.83-0.66)
+    = 1.75
+Picture 118
+Object 12
+AutoShape 5
+Object 115
+Useful particularly when inverse cdf does not exist in closed form, a.k.a. thinning
+Illustration: To generate random variates, X ~ U(1/4, 1)
+R does not have the desired distribution, but R conditioned (R
+) on the event {R 
+} does.     (8.21, P. 289)
+Efficiency: Depends heavily on the ability to minimize the number of rejections.
+Text Box 4
+Group 17
+AutoShape 7
+Output R
+AutoShape 8
+AutoShape 15
+AutoShape 16
+Non-stationary Poisson Process (NSPP): a Possion arrival process with an arrival rate that varies with time
+Idea behind thinning: 
+Generate a stationary Poisson arrival process at the fastest rate, l* = max l(t)
+accept
+ only a portion of arrivals, thinning out just enough to get the desired time-varying rate
+Output E 
+AutoShape 9
+Text Box 10
+Text Box 11
+AutoShape 12
+Object 113
+Text Box 115
+Object 15
+[Content_Types].xml 
+_rels/.rels 
+tableStyles.xml
+[Content_Types].xmlPK
+_rels/.relsPK
+tableStyles.xmlPK
+[Content_Types].xml
+drs/slideMasters/slideMaster1.xml
+drs/slideMasters/slideMaster1.xmlPK
+drs/shapexml.xml
+drs/downrev.xmlD
+drs/shapexml.xmlPK
+drs/downrev.xmlPK
+Click to edit Master title style
+Click to edit Master text stylesSecond levelThird levelFourth levelFifth level
+theme/theme/themeManager.xml
+theme/theme/theme1.xml
+theme/theme/_rels/themeManager.xml.rels
+theme/theme/themeManager.xmlPK
+theme/theme/theme1.xmlPK
+theme/theme/_rels/themeManager.xml.relsPK
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<a:clrMap xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
+[Content_Types].xml|
+drs/slideLayouts/slideLayout1.xml
+drs/slideLayouts/slideLayout1.xmlPK
+Random-Variate Generation
+Banks, Carson, Nelson & NicolDiscrete-Event System Simulation
+Develop understanding of generating samples from a specified distribution as input to a simulation model.Illustrate some widely-used techniques for generating random variates.Inverse-transform techniqueAcceptance-rejection techniqueSpecial properties
+The concept:For cdf function: r = F(x)Generate r from uniform (0,1) Find x:			
+Exponential Distribution 		[Inverse-transform]
+Figure: Inverse-transform technique for exp(l = 1)
+Other Distributions			[Inverse-transform]
+When theoretical distribution is not applicableTo collect empirical data: Resample the observed data (i.e. use the data for the distribution)Interpolate between observed data points to fill in the gapsFor a small sample set (size n):Arrange the data from smallest to largestAssign the probability 1/n to each interval 		 where
+Example: Suppose the data collected for100 broken-widget repair times are:						
+There are continuous distributions without a nice closed-form expression for their cdf or its inverse.Normal distributionGammaBetaMust approximate in these cases
+Discrete Distribution			[Inverse-transform]
+All discrete distributions can be generated via inverse-transform techniqueMethod: numerically, table-lookup procedure, algebraically, or a formulaExamples of application:EmpiricalDiscrete uniformGamma		
+An Empirical Discrete Distribution		[Inverse-transform]
+Example: Suppose the number of shipments, x, on the loading dock of IHW company is either 0, 1, or 2Data - Probability distribution:Method - Given R, the generation 	scheme becomes:
+Example 8.5 concerns a Discrete Uniform DistributionExample 8.6 concerns the Geometric Distribution
+NSPP			 	[Acceptance-Rejection]
+8.2.1  Poisson DistributionStep 1   set n = 0, P =1Step 2   generate a random number Rn+1And replace P by P * Rn+1     Step 3   if P < e-l , then accept, otherwise, reject the current n, increase n by 1 and return to step 2      
+Non-Stationary Poisson Process	    [Acceptance-Rejection]
+Example: Generate a random variate for a NSPP 			
+Data: Arrival Rates
+Based on features of particular family of probability distributionsFor example:Direct Transformation for normal and lognormal distributionsConvolutionBeta distribution (from gamma distribution)
+Direct Transformation		 [Special Properties]
+Approach for normal(0,1):Consider two standard normal random variables, Z1 and Z2, plotted as a point in the plane:B2 = Z21 + Z22 ~ chi-square distribution with 2 degrees of freedom = Exp(l = 2).  Hence,The radius B and angle f  are mutually independent.
+In polar coordinates:Z1 = B cos fZ2 = B sin f
+Direct Transformation	 [Special Properties]
+Approach for normal(m,s2):That is, with mean m and variance s2    Generate Zi ~ N(0,1) as aboveApproach for lognormal(m,s2):Generate X ~ N((m,s2)
+Principles of random-variate generate viaInverse-transform techniqueAcceptance-rejection techniqueSpecial propertiesImportant for generating continuous and discrete distributions
+where 	r is a variate generated from Uniform (0,1)	and 	F-1(r) is the solution to the equation r = F(X)

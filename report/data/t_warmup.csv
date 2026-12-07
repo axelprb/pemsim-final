@@ -1,0 +1,7 @@
+Case-freq.,Policy,"Lq, no warm-up","Lq, 5000-min warm-up",Difference
+C-Low,Resume,4.38 ± 0.47,4.39 ± 0.48,+0.01
+C-Low,Reprocess,4.32 ± 0.33,4.37 ± 0.35,+0.04
+C-Low,Scrap,4.06 ± 0.40,4.07 ± 0.42,+0.01
+C-High,Resume,3.00 ± 0.18,3.00 ± 0.20,-0.01
+C-High,Reprocess,2.81 ± 0.23,2.80 ± 0.23,-0.00
+C-High,Scrap,0.03 ± 0.00,0.03 ± 0.00,-0.00

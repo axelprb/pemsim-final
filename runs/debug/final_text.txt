@@ -1,0 +1,484 @@
+Laporan Akhir: Pemodelan Downtime Mesin pada Studi Kasus Bab 13 Banks (Soal 10-14) dengan JaamSim
+
+Kemas Muhammad Athariq NRP: 5025241102
+Program Studi Teknik Informatika Institut Teknologi Sepuluh Nopember
+
+Christian Mikaxelo NRP: 5025241178
+Program Studi Teknik Informatika Institut Teknologi Sepuluh Nopember
+
+Brilian Kurniawan Prasisto NRP: 5025241213
+Program Studi Teknik Informatika Institut Teknologi Sepuluh Nopember
+
+Abstract: Soal 10-13 Bab 13 Banks dikerjakan dengan model JaamSim dari Example 1: satu mesin dengan kedatangan Exp(10 mnt), waktu proses Exp(7,5 mnt), dan kerusakan acak. Percobaan akhir menjalankan 36 skenario (Kasus A-F × frekuensi kerusakan rendah/tinggi × part dilanjutkan/diproses ulang/di-scrap), masing-masing 50 replikasi × 100.000 mnt dengan stream bilangan acak baru. Hasilnya: model yang benar (Kasus C) memberi antrean 4,01 part, sedangkan penyederhanaan memberi 0,50-3,26 part; pada kerusakan frekuensi tinggi, menaikkan waktu proses sudah cukup akurat; proses ulang dengan waktu proses konstan membuat sistem tidak stabil, dan scrap membuang 79-100% part. Soal 14 memodelkan lini empat press dengan kerusakan, ganti die, dan blocking: Bend adalah bottleneck, pembagian 15 slot buffer hanya mengubah produksi 0,33 lembar/jam, sedangkan menambah buffer dan mempercepat ganti die menaikkan produksi jauh lebih besar.
+Index Terms: simulasi kejadian diskrit, downtime, JaamSim, antrean
+I. Proses Bisnis
+A. Soal 10-13
+Sebuah mesin di job shop memproses part yang datang acak, antre FIFO, diproses satu per satu, lalu dikirim ke proses berikutnya (Fig. 1). Mesin bisa rusak kapan saja (wall-clock time) dan diperbaiki teknisi. Part yang sedang diproses saat mesin rusak:
+• dilanjutkan setelah perbaikan (Soal 10-11), • diproses ulang dari awal (Soal 12), atau • di-scrap (Soal 13). Ukuran kinerja: jumlah part di antrean (𝐿𝑞), waktu tunggu (𝑊𝑞), waktu di sistem (𝑊 ), peluang menunggu, utilisasi mesin, dan part baik per jam.
+
+Kedatangan part
+(6/jam)
+
+Soal 12: proses ulang
+
+Antrean FIFO
+
+Mesin (7,5 mnt)
+
+rusak/ pulih
+
+Proses berikutnya
+Soal 13
+
+Teknisi perbaikan
+
+Scrap
+
+Fig. 1. Proses bisnis mesin tunggal dengan breakdown.
+
+B. Soal 14
+Lembaran logam melewati empat press berurutan (Fig. 2). Bahan baku di depan Shear tidak terbatas. Setiap press berhenti hanya karena:
+• rusak: lembar yang sedang diproses 20% di-scrap, 80% diproses ulang setelah perbaikan;
+• ganti die 25 mnt setelah sejumlah lembar; • blocking: buffer hilir penuh, lembar yang sudah selesai
+tertahan di dalam press. Keputusan: cara membagi total 15 slot buffer di antara tiga pasangan press agar produksi per jam maksimal.
+
+Bahan
+
+B1
+
+B2
+
+B3
+
+Shear
+
+Punch
+
+Form
+
+Bend
+
+Selesai
+
+Fig. 2. Proses bisnis lini press. B1-B3: buffer antar-press (total 15 slot).
+
+A. Soal 10-13
+
+II. Analisis Input
+
+TABLE I Parameter input (Example 1 dan Soal 11).
+
+Input Antar-kedatangan Waktu proses TTF TTR
+
+Low freq. 10 mnt 7,5 mnt 1000 mnt 50 mnt
+
+High freq. 10 mnt 7,5 mnt 2 mnt 0,1 mnt
+
+Distribusi Exp Exp Exp Exp
+
+TABLE II Enam cara memodelkan downtime (Kasus A-F). “-” = breakdown tidak
+dimodelkan.
+
+Kasus A B C D E F
+
+Kedatangan Exp(10) Exp(10) Exp(10) Exp(10) Konstan 10 Konstan 10
+
+Proses Exp(7,5) Exp(8,0) Exp(7,5) Exp(7,5) Konstan 7,5 Konstan 7,5
+
+TTF Exp Konstan Konstan Exp
+
+TTR Exp Konstan Konstan Exp
+
+• Distribusi: eksponensial untuk kedatangan dan kerusakan karena keduanya berasal dari banyak penyebab acak yang saling bebas (memoryless); nilai konstan hanya cocok untuk kejadian terjadwal [1].
+• Kasus B: buku menaikkan rata-rata waktu proses ke 8,0 mnt; hasil buku (3,26) cocok dengan waktu eksponensial
+
+rata-rata 8 (M/M/1: 3,2), bukan konstan 8 (M/D/1: 1,6), jadi dipakai Exp(8,0). • Beban: 𝜌 = 7,5 /10 = 0,75; M/M/1 memberi 𝐿𝑞 = 𝜌2/(1 − 𝜌) = 2,25. • Downtime: 50/1050 = 0,1 / 2,1 = 4,76% untuk kedua frekuensi. • Skala waktu: frekuensi rendah, ≈ 0,75% part terkena kerusakan yang panjang (50 mnt); frekuensi tinggi, tiap part terkena ≈ 3,75 kerusakan singkat. • Cek input: rata-rata yang dibangkitkan model sesuai nilai harapannya (Tabel III).
+
+Generator
+UpTime (TTF)
+
+proses ulang
+
+Queue
+
+Machine
+
+Branch
+
+selesai Statistik → Sink
+
+threshold down
+
+scrap Scrap
+
+GoDown
+
+Repair (TTR)
+
+GoUp
+
+TABLE III Rata-rata input hasil simulasi vs nilai harapan (mnt).
+
+Case A B C D E F
+
+Avg. interarrival 10,000 10,000 10,000 10,000 10,000 10,000
+
+E[A] 10,000 10,000 10,000 10,000 10,000 10,000
+
+Avg. service 7,499 7,999 7,499 7,499 7,500 7,500
+
+E[S] 7,500 8,000 7,500 7,500 7,500 7,500
+
+Fig. 3. Logika simulasi: alur part (atas) dan proses kerusakan (bawah).
+
+a (datang)
+
+Q (antrean)
+
+s (mulai)
+
+B (sibuk)
+
+c (selesai)
+
+B. Soal 14
+
+TABLE IV Parameter press dan kapasitas efektif analitik.
+
+Press Shear Punch Form Bend
+
+r (/mnt) 4,5 5,5 3,8 3,2
+
+TTF (mnt) Exp(100) Exp(90) Exp(180) Exp(240)
+
+TTR (mnt) U(3, 13) U(5, 15) U(4, 14) U(15, 25)
+
+N die 500 400 750 600
+
+A 0,926 0,900 0,952 0,923
+
+F die 0,816 0,744 0,888 0,882
+
+c (/jam) 204 221 193 156
+
+• Distribusi: waktu proses konstan 1/𝑟; TTF eksponensial (wall-clock); TTR uniform dengan setengah lebar 5 mnt; ganti die konstan 25 mnt; 20% scrap saat rusak [1].
+• Kapasitas efektif: 𝑐 = 𝑟 ⋅ 𝐴 ⋅ 𝐹die, dengan 𝐴 = TTF /(TTF + TTR) dan 𝐹die = (𝑁 /𝑟)/(𝑁 /𝑟 + 25). Bend paling kecil (156 lembar/jam), disusul Form (193), sehingga Bend diprediksi menjadi bottleneck.
+III. Model Simulasi
+A. Model Soal 10-13
+Model downtime_final.cfg (Fig. 3, Fig. 5) terdiri atas alur part dan proses kerusakan terpisah. Token kerusakan berputar: UpTime (TTF) → down=1 → Repair (TTR) → down=0. Status down mengendalikan mesin lewat dua ExpressionThreshold:
+• ImmediateThresholdList: part berhenti dan dilanjutkan setelah perbaikan (resume).
+• ImmediateReleaseThresholdList: part langsung dikeluarkan; Branch mengirimnya ke depan antrean dengan waktu proses baru (proses ulang) atau ke Scrap.
+Fig. 4 menunjukkan logika yang sama sebagai Petri net. Transisi s dan c hanya aktif jika place U bertoken; selama D bertoken, part di B tertahan (resume).
+
+U (up)
+
+•
+
+•
+I (idle)
+f (rusak)
+
+D (down)
+
+r (pulih)
+Fig. 4. Petri net mesin dengan breakdown. Busur putus-putus: busur baca dari U.
+B. Model Soal 14
+Model press_final_14a/b/c.cfg (Fig. 6). Tiap press adalah Server dengan tiga kendali:
+• ImmediateReleaseThresholdList: saat rusak, lembar dikeluarkan; Branch mengirim 20% ke Scrap dan 80% ke depan antrean press yang sama.
+• OperatingThresholdList: setelah 𝑁 lembar, press tidak memulai lembar baru sampai server ganti die (25 mnt) selesai.
+• ReleaseThresholdList: lembar selesai baru keluar jika buffer hilir belum penuh (blocking after service).
+Kerusakan tiap press memakai proses token terpisah seperti Soal 10-13. Kapasitas buffer diatur lewat indeks skenario.
+C. Verifikasi dan Validasi
+• Trace: menemukan dan memperbaiki satu bug (part yang selesai tepat saat mesin rusak dihitung terinterupsi).
+• Input: sesuai nilai harapan (Tabel III); kedatangan dan kerusakan konstan muncul tepat pada jumlah yang dihitung secara analitik.
+• Teori: uji 𝑡 Kasus A terhadap M/M/1, 𝐻0 : 𝐸[𝐿𝑞] = 2,25: rata-rata 2,25, 𝑡0 = 0,12, 𝑡0,025;49 = 2,010 (p = 0,91), 𝐻0 tidak ditolak.
+• Buku: urutan 𝐿𝑞 Kasus A-F sama dengan Tabel 1 Banks (Tabel VII).
+
+Fig. 5. Model di JaamSim.
+
+Fig. 6. Model lini press di JaamSim.
+
+• Soal 14: produksi 14(a) 156,3 lembar/jam, cocok dengan kapasitas analitik Bend (156); waktu sibuk + idle + berhenti tiap press sama dengan durasi run; isi buffer 14(b) tidak melebihi kapasitasnya.
+IV. Tools
+• JaamSim 2026-05: model dan eksperimen dalam mode batch (Soal 10-13: 36 skenario × 50 replikasi; Soal 14: 14(a) 20 replikasi, 14(b) 7 × 20, alternatif 9 × 10).
+• Python 3.13 (numpy, scipy, matplotlib): selang kepercayaan, uji 𝑡, dan grafik.
+• Typst: laporan format IEEE.
+
+V. Analisis Output
+Hasil ditu√lis sebagai rata-rata ± setengah lebar CI 95% (𝑡0,025;𝑛−1𝑠/ 𝑛, 𝑛 = 50).
+A. Desain Eksperimen
+Percobaan akhir memakai 50 replikasi per skenario (1800 run) dengan stream bilangan acak baru (RandomSeed distribusi = 101-104 laporan progres: 1-4). Sistem bersifat steady-state. Run 100.000 mnt dari sistem kosong tidak perlu warm-up: dengan warm-up 5.000 mnt, 𝐿𝑞 berubah 0,00 sampai +0,03 (Tabel V). Replikasi minimum untuk presisi
+2
+𝜀 adalah 𝑅 ≥ (𝑡𝛼/2,𝑅−1𝑆0/𝜀) (Tabel VI); 50 replikasi memenuhi 𝜀 = 0,2 untuk semua kasus kecuali C-Low (perlu 44 setengah lebar CI saat ini 0,19).
+
+TABLE V 𝐿𝑞 Kasus C tanpa dan dengan warm-up 5.000 mnt.
+
+Case-freq. C-Low C-Low C-Low C-High C-High C-High
+
+Policy Resume Reprocess Scrap Resume Reprocess Scrap
+
+Lq, no warm-up 4,01 ± 0,19 4,06 ± 0,19 3,73 ± 0,17 2,92 ± 0,10 2,92 ± 0,08 0,03 ± 0,00
+
+Lq, 5000-min warm-up 4,03 ± 0,19 4,07 ± 0,20 3,76 ± 0,17 2,94 ± 0,10 2,92 ± 0,08 0,03 ± 0,00
+
+Difference +0,03 +0,02 +0,02 +0,02 -0,00 +0,00
+
+TABLE VI Replikasi minimum agar setengah lebar CI 𝐿𝑞 ≤ 𝜀 (resume).
+
+Case-freq. A-Low A-High B-Low B-High C-Low C-High D-Low D-High E-Low E-High F-Low F-High
+
+S0 (50 reps) 0,236 0,236 0,389 0,389 0,652 0,339 0,351 0,339 0,000 0,000 0,333 0,000
+
+Half-width (R=50) 0,067 0,067 0,111 0,111 0,185 0,096 0,100 0,096 0,000 0,000 0,095 0,000
+
+R for e=0.2 8 8 18 18 44 14 15 14 1 1 14 2
+
+R for e=0.1 24 24 61 61 166 47 50 47 1 1 45 2
+
+B. Soal 10
+
+TABLE VII 𝐿𝑞 per kasus (resume). “Book” = Tabel 1 Banks.
+
+Case A B C D E F
+
+Book 2,31 3,26 4,11 3,24 0,52 1,13
+
+Low freq. 2,25 ± 0,07 3,20 ± 0,11 4,01 ± 0,19 3,26 ± 0,10 0,50 ± 0,00 1,08 ± 0,09
+
+Range (50 reps) 1,80-2,86 2,45-4,07 2,90-5,75 2,55-4,04 0,50-0,50 0,52-2,01
+
+High freq. 2,25 ± 0,07 3,20 ± 0,11 2,92 ± 0,10 2,92 ± 0,10 0,00 ± 0,00 0,00 ± 0,00
+
+Fig. 7. 𝐿𝑞 per kasus, frekuensi rendah dan tinggi (error bar = CI 95%).
+(b) Ya, waktu kerusakan terlihat jelas (Fig. 8): setiap kerusakan memicu lonjakan antrean yang naik hampir linear. Dari 88 kerusakan (rata-rata 52 mnt, terpanjang 172 mnt), puncak antrean rata-rata 9 part (maksimum 33). Antrean kembali normal (≤ 2 part) dalam median 93 mnt setelah perbaikan selesai (rata-rata 238 mnt, persentil-90 708 mnt), makin lama untuk perbaikan yang makin panjang (𝑟 = 0,32).
+
+TABLE VIII Waktu tunggu, peluang menunggu, dan fraksi waktu mesin (resume).
+
+Case-freq. A-Low A-High B-Low B-High C-Low C-High D-Low D-High E-Low E-High F-Low F-High
+
+Avg. wait Wq (min) 22,52 22,52 31,96 31,96 40,03 29,21 32,59 29,16 4,99 0,00 10,78 0,00
+
+P(wait) 0,750 0,750 0,799 0,799 0,797 0,797 0,797 0,797 0,190 0,000 0,186 0,048
+
+Busy 0,750 0,750 0,800 0,800 0,750 0,750 0,750 0,750 0,750 0,750 0,750 0,750
+
+Down 0,000 0,000 0,000 0,000 0,047 0,048 0,048 0,048 0,048 0,048 0,047 0,048
+
+Idle 0,250 0,250 0,200 0,200 0,203 0,203 0,203 0,203 0,203 0,202 0,203 0,202
+
+W (min) 30,0 30,0 40,0 40,0 47,9 37,1 40,5 37,0 12,5 7,9 18,7 7,9
+
+(a) Ya, model mendukung kesimpulan buku (Tabel VII, Fig. 7). Model yang benar (C) memberi 𝐿𝑞 terbesar, 4,01. Menaikkan waktu proses (B, 3,20) dan breakdown konstan (D, 3,26) meremehkan antrean; mengabaikan breakdown (A, 2,25) dan model deterministik (E, 0,50 F, 1,08) jauh lebih rendah. Waktu tunggu C (40,0 mnt) jauh di atas A (22,5 mnt) walaupun fraksi sibuknya sama (0,75).
+
+Fig. 8. Antrean vs waktu, Kasus C, frekuensi rendah, replikasi 1 (merah = mesin rusak).
+
+TABLE XI Pengaruh perlakuan part saat mesin rusak (semua kasus). Kedatangan 6 part/jam; A dan B tanpa breakdown.
+
+Case-freq. A-Low A-Low A-Low A-High A-High A-High B-Low B-Low B-Low B-High B-High B-High C-Low C-Low C-Low C-High C-High C-High D-Low D-Low D-Low D-High D-High D-High E-Low E-Low E-Low E-High E-High E-High F-Low F-Low F-Low F-High F-High F-High
+
+Policy Resume Reprocess Scrap Resume Reprocess Scrap Resume Reprocess Scrap Resume Reprocess Scrap Resume Reprocess Scrap Resume Reprocess Scrap Resume Reprocess Scrap Resume Reprocess Scrap Resume Reprocess Scrap Resume Reprocess Scrap Resume Reprocess Scrap Resume Reprocess Scrap
+
+Lq 2,25 2,25 2,25 2,25 2,25 2,25 3,20 3,20 3,20 3,20 3,20 3,20 4,01 4,06 3,73 2,92 2,92 0,03 3,26 3,31 3,07 2,92 2,90 0,01 0,50 0,50 0,50 0,00 5.000 (growing) 0,00 1,08 1,20 1,00 0,00 4.426 (growing) 0,00
+
+W (min) 30,0 30,0 30,0 30,0 30,0 30,0 40,0 40,0 40,0 40,0 40,0 40,0 47,9 48,0 44,7 37,1 36,7 1,9 40,5 40,5 38,2 37,0 36,5 0,9 12,5 12,5 12,5 7,9
+∞ (unstable) -
+18,7 19,5 17,5 7,9 ∞ (unstable) 7,5
+
+Service compl. (min) 7,50 7,50 7,50 7,50 7,50 7,50 8,00 8,00 8,00 8,00 8,00 8,00 7,87 7,87 7,44 7,87 7,86 1,58 7,86 7,86 7,45 7,87 7,86 0,72 7,50 7,50 7,50 7,87 7,88 7,91 7,50 7,87 86,97 7,50
+
+Good parts / h 6,00 6,00 6,00 6,00 6,00 6,00 6,00 6,00 6,00 6,00 6,00 6,00 6,00 6,00 5,95 6,00 6,00 1,26 6,00 6,00 5,95 6,00 6,00 0,85 6,00 6,00 6,00 6,00 0,00 0,00 6,00 6,00 5,95 6,00 0,69 0,14
+
+% scrapped 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,7 0,0 0,0 78,9 0,0 0,0 0,7 0,0 0,0 85,9 0,0 0,0 0,0 0,0 0,0
+100,0 0,0 0,0 0,8 0,0 0,0 97,6
+
+C. Soal 11
+
+TABLE IX Downtime per part, durasi, waktu penyelesaian service, dan % down
+(resume).
+
+Casefreq.
+A-Low A-High B-Low B-High C-Low C-High D-Low D-High E-Low E-High F-Low F-High
+
+Downtimes / part
+0,000 0,000 0,000 0,000 0,008 3,751 0,007 3,745 0,000 3,762 0,008 3,749
+
+Avg. downtime
+(min) -
+49,94 0,10 50,00 0,10 50,00 0,10 49,94 0,10
+
+Delay / part (min) 0,00 0,00 0,00 0,00 0,37 0,37 0,36 0,37 0,00 0,37 0,38 0,37
+
+Service compl. (min) 7,50 7,50 8,00 8,00 7,87 7,87 7,86 7,87 7,50 7,87 7,88 7,87
+
+% down W (min) Lq
+
+0,00
+
+30,0 2,25
+
+0,00
+
+30,0 2,25
+
+0,00
+
+40,0 3,20
+
+0,00
+
+40,0 3,20
+
+4,73
+
+47,9 4,01
+
+4,76
+
+37,1 2,92
+
+4,75
+
+40,5 3,26
+
+4,76
+
+37,0 2,92
+
+4,75
+
+12,5 0,50
+
+4,76
+
+7,9 0,00
+
+4,73
+
+18,7 1,08
+
+4,76
+
+7,9 0,00
+
+TABLE X
+Uji 𝑡 berpasangan 𝐿𝑞 terhadap Kasus C, CI simultan 95% (Bonferroni, K = 5, 𝑡 = 2,68).
+
+Comparison A - C (Low) B - C (Low) D - C (Low) E - C (Low) F - C (Low) A - C (High) B - C (High) D - C (High) E - C (High) F - C (High)
+
+Mean diff. Lq -1,75 -0,81 -0,74 -3,51 -2,93 -0,67 0,28 -0,01 -2,92 -2,92
+
+Bonferroni 95% CI [-1,96, -1,55] [-1,00, -0,62] [-0,95, -0,54] [-3,75, -3,26] [-3,11, -2,74] [-0,71, -0,63] [0,25, 0,30] [-0,01, -0,00] [-3,05, -2,79] [-3,05, -2,79]
+
+Relative -44% -20% -19% -88% -73% -23% +9% 0% -100% -100%
+
+Significant yes yes yes yes yes yes yes yes yes yes
+
+• Per part: frekuensi tinggi 3,751 downtime × 0,10 mnt; frekuensi rendah 0,008 downtime × 49,94 mnt. Tambahan waktu per part hampir sama (0,37 vs 0,37 mnt), begitu juga waktu penyelesaian service (7,9 vs 7,9 mnt).
+• % down: frekuensi tinggi 4,76% (47.620 siklus per run); frekuensi rendah 4,73% (95 siklus). Dekat, tidak identik, karena % down adalah estimator acak; nilainya konvergen ke 4,76% saat run makin panjang.
+• Kesimpulan berbeda dari buku: pada frekuensi tinggi, selisih D terhadap C hanya -0,01 (-0,2%; signifikan secara statistik, tetapi praktis nol) dan B hanya +9% (Tabel X), jadi menaikkan waktu proses sudah cukup. Pada frekuensi rendah, semua penyederhanaan meremehkan antrean 19-88%.
+
+D. Soal 12-13
+Soal 12 (proses ulang): • Frekuensi rendah: pengaruh kecil (0,8% part terkena). • Frekuensi tinggi, waktu proses acak (C, D): hampir
+sama dengan resume (𝐿𝑞 2,92 vs 2,92) karena sifat memoryless. • Frekuensi tinggi, waktu proses konstan (E, F): tidak stabil. Peluang selesai 7,5 mnt tanpa rusak hanya 𝑒−7,5 /2 = 2,4%; di F tersisa rata-rata 8.850 part di antrean pada akhir run, dan di E tidak ada part yang selesai (0). Soal 13 (scrap): • Frekuensi rendah: 0,7-0,8% part di-scrap, antrean sedikit turun. • Frekuensi tinggi: 79-100% part di-scrap, hanya 0,00-1,26 part baik/jam. 𝐿𝑞 ≈ 0 terlihat baik, padahal sistem gagal; throughput part baik harus ikut diukur.
+E. Soal 14(a): Buffer Tak Terbatas
+
+TABLE XII Pembagian waktu tiap press, buffer tak terbatas, 480 jam (20 replikasi).
+
+Press Shear Punch Form Bend
+
+Busy % 75,6 61,8 84,5 81,5
+
+Down % 7,4 10,0 4,8 7,7
+
+Die % 17,0 21,2 10,7 10,8
+
+Blocked % 0,0 0,0 0,0 0,0
+
+Idle % 0,0 7,0 0,1 0,0
+
+Failures 270 289 152 111
+
+TABLE XIII Isi buffer, buffer tak terbatas. Produksi: 156,3 ± 0,6 lembar/jam.
+
+Buffer Shear→Punch Punch→Form Form→Bend
+
+Avg. content 74 ± 3
+2.650 ± 143 8.665 ± 168
+
+Avg. max. content 339 5.445
+17.368
+
+• Di mana backup terjadi? Di depan Bend (rata-rata 8.665 lembar) dan Form (2.650). Buffer Shear→Punch kecil (74) karena Punch lebih cepat dari Shear (Punch idle 7,0%). Bend hampir tidak pernah idle (0,0%).
+• Usulan 15 slot: terbesar di depan bottleneck, lalu Form, terkecil di Shear→Punch: (B1, B2, B3) = (2, 5, 8).
+• Cukup untuk keputusan? Tidak. Buffer tumbuh tanpa batas, jadi isinya hanya mencerminkan selisih kapasitas, bukan kebutuhan buffer; interaksi blocking dan starvation baru muncul dengan buffer terbatas.
+F. Soal 14(b): Buffer Terbatas (Total 15)
+Level: B1 ∈ {1, 2, 3}, B2 ∈ {4, 5, 6}, B3 ∈ {7, 8, 9}. Kombinasinya 33 = 27 run, tetapi hanya 7 yang berjumlah tepat 15, jadi 7 alternatif × 20 replikasi, masing-masing 1000 jam + warm-up 24 jam.
+
+TABLE XIV Produksi dan isi rata-rata buffer per alokasi. “Diff.” = selisih berpasangan terhadap (2,5,8), CI simultan 95% (Bonferroni, 𝑡 = 2,94);
+* = signifikan.
+
+(B1, B2, B3) (1, 5, 9) (1, 6, 8) (2, 4, 9) (2, 5, 8) (2, 6, 7) (3, 4, 8) (3, 5, 7)
+
+Production/h 104,35 ± 0,33 104,35 ± 0,30 104,26 ± 0,38 104,29 ± 0,35 104,21 ± 0,36 104,02 ± 0,35 104,10 ± 0,35
+
+Diff. vs (2,5,8) +0,06 ± 0,15 +0,06 ± 0,18 -0,03 ± 0,21
+baseline -0,08 ± 0,22 -0,27 ± 0,29 -0,19 ± 0,23
+
+Avg B1 0,77 0,76 1,58 1,55 1,52 2,39 2,35
+
+Avg B2 3,26 3,88 2,67 3,31 3,94 2,69 3,34
+
+Avg B3 4,74 4,33 4,75 4,32 3,89 4,31 3,88
+
+TABLE XV Pembagian waktu tiap press untuk alokasi terbaik (1, 5, 9). Alokasi
+lain berbeda paling banyak 1,9 poin %.
+
+Press Shear Punch Form Bend
+
+Busy % 38,7 31,6 45,8 54,4
+
+Down % 7,5 10,0 4,7 7,7
+
+Die % 8,7 10,9 5,8 7,2
+
+Blocked % 45,2 33,6 16,2 0,0
+
+Idle % 0,0 13,9 27,5 30,6
+
+Failures 562 599 314 232
+
+• Produksi: semua alokasi memberi 104,02-104,35 lembar/jam; selisih terbaik dan terburuk hanya 0,33 lembar/jam (0,3%). Tertinggi: (1, 5, 9) (tidak signifikan terhadap usulan (2, 5, 8)).
+• Penyebab produksi turun 33% dari 14(a): Bend idle 31% karena kehabisan lembar dan Shear ter-blocking 45%. Satu ganti die 25 mnt saja setara 80 lembar produksi Bend, jauh di atas 15 slot buffer.
+G. Alternatif: Total Buffer dan Waktu Ganti Die
+
+TABLE XVI Produksi untuk total buffer (rasio 2:5:8) dan ganti die 10 mnt
+(SMED), 10 replikasi.
+
+Total buffer 15 30 60 120 240 480 15 60 120
+
+(B1, B2, B3) (2, 5, 8) (4, 10, 16) (8, 20, 32)
+(16, 40, 64) (32, 80, 128) (64, 160, 256)
+(2, 5, 8) (8, 20, 32) (16, 40, 64)
+
+Die change (min) 25 25 25 25 25 25
+10 (SMED) 10 (SMED) 10 (SMED)
+
+Production/h 104,2 ± 0,5 110,4 ± 0,4 119,9 ± 0,6 134,3 ± 0,6 151,7 ± 0,5 156,3 ± 0,7 131,6 ± 0,7 154,8 ± 0,7 165,8 ± 0,6
+
+Bend idle % 30,8 27,1 21,5 13,0 2,7 0,0 20,1 7,3 1,3
+
+Fig. 9. Produksi vs total buffer (skala log). Garis putus-putus: buffer tak terbatas (14(a)).
+
+• Total buffer: 15 → 60 → 240 slot menaikkan produksi 104,2 → 119,9 → 151,7 lembar/jam; pada 480 slot (156,3) mendekati batas buffer tak terbatas.
+• SMED (ganti die 10 mnt): dengan buffer tetap 15, produksi 131,6 lembar/jam (+26%); dengan 120 slot 165,8, melampaui batas lama karena kapasitas Bend naik menjadi 168.
+VI. Rekomendasi Decision Policy
+Pemodelan downtime: 1) Frekuensi rendah: modelkan TTF dan TTR secara
+eksplisit dengan distribusinya. 2) Frekuensi tinggi dan part dilanjutkan: cukup naikkan
+waktu proses (Kasus B). 3) Part diproses ulang atau di-scrap: selalu modelkan
+kerusakan secara eksplisit. 4) Gunakan banyak replikasi dengan CI; satu run Kasus
+C bisa berkisar 2,90-5,75. Operasional: 1) Jika part harus diproses ulang atau di-scrap, kurangi
+frekuensi kerusakan (preventive maintenance di antara part), bukan durasinya. 2) Buat proses bisa dilanjutkan setelah mesin berhenti: resume memberi 6,00 part baik/jam, scrap hanya 0,00-1,26. 3) Untuk kerusakan frekuensi rendah, sediakan ruang WIP sekitar 33 part dan waktu pemulihan sekitar 93 mnt. Lini press (Soal 14): 1) Dengan total 15 slot, pakai alokasi (1, 5, 9): buffer terbesar di depan Bend dan Form. Selisihnya dengan alokasi lain kecil (≤ 0,33 lembar/jam). 2) Keputusan yang jauh lebih berpengaruh: menambah total buffer (Fig. 9) dan mempercepat ganti die (SMED), karena satu henti 10-25 mnt butuh puluhan sampai ratusan lembar buffer. 3) Prioritaskan Bend: jadwalkan ganti die mesin hulu saat Bend sedang berhenti, karena setiap menit Bend berhenti adalah produksi yang hilang permanen.
+References
+[1] J. Banks, J. S. Carson, B. L. Nelson, and D. M. Nicol, Discrete-Event System Simulation, 5th ed. Upper Saddle River, NJ: Pearson, 2010.
+
+

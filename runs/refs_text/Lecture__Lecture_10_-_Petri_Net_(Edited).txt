@@ -1,0 +1,63 @@
+--- slide 1
+Lecture 10
+Petri Net
+--- slide 2
+Petri Net
+ Carl Adam Petri (12 July 1926 – 2 July  2010) was a German mathematician and computer  scientist.
+ Petri nets were invented in August 1939 at  the age of 13 for the purpose of describing  chemical processes.
+ He documented the Petri net in 1962 as  part of his PhD thesis.
+--- slide 3
+Applications
+Industry standards such as UML activity diagrams Petri nets offer  a graphical notation for stepwise processes that include iteration,  and concurrent execution.
+ Modelling concurrent and/or distributed  	systems
+Communication protocols, computer networks, manufacturing system, public  transport systems etc.
+--- slide 4
+Petri net definition
+Places, P = {p1, p2, …, pn}      |P| = n
+Transitions, T = {t1, t2, …, tm} |T| = m
+Arcs, A  (T×P)(P×T)
+Weight function w : A{1, 2, 3, … }
+(P, T, A, w)
+--- slide 5
+Petri net markings
+A marked Petri net is a five-tuple (P, T, A, w, x) where (P, T, A, w) is a Petri net graph and x is a marking of the set of places P; x = [x(p1), x(p2), . . . , x(pn)] ∈ Nn is the row vector associated with x.
+--- slide 6
+Petri net dynamics
+Definition. (Petri net dynamics)
+The state transition function, f : Nn × T → Nn, of Petri net (P, T, A, w, x) is defined for transition tj ∈ T if and only if 
+	x(pi) ≥ w(pi, tj) for all pi ∈ I(tj)
+If f(x, tj) is defined, then we set x = f(x, tj ), where
+	x’(pi) = x(pi) − w(pi, tj) + w(tj, pi), i = 1, . . . , n
+--- slide 7
+Firing of transitions
+--- slide 8
+Firing of transitions
+--- slide 9
+State equation
+Incidence matrix A [dimension m×n] 
+State update equation
+u is called the coordinates of the transaction or Firing vector
+Ex: Consider a case of 3 transaction, then
+for t1 it is [1 0 0]
+for t2 it is [0 1 0]
+for t3 it is [0 0 1]
+--- slide 10
+State equation
+To draw matrix from graph, follow the given instructions: 
+If a transaction t receive an arc, then -1
+If a transaction t send an arc, then +1 
+If a transaction t not send neither receive an arc, then 0
+If a transaction t both send and receive an arc, then ±0
+--- slide 11
+State equation
+--- slide 12
+State equation
+--- slide 13
+Petri net models of queueing systems
+T = {a, s, c}
+P = {Q, I, B}
+--- slide 14
+Petri net (M/M/1 Queue)
+{a, s, a, a, c, s, a}
+--- slide 15
+Petri net (M/M/1 Queue)

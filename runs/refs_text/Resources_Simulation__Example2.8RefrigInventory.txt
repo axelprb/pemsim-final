@@ -1,0 +1,214 @@
+=== sheet: One Trial
+ | Example 2.8:  Refrigerator Sales (the (M, N) Inventory Policy) |  |  |  |  |  |  |  |  |  |  | Ending Inventory
+(Column G) | 
+ | Click the button to recalculate the spreadsheet and generate a new trial. |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  |  |  | Bins | Frequency
+ | Distribution of Daily Demand |  |  |  | Distribution of Lead Time |  |  |  | General Parameters |  |  | 0 | 3
+ | Demand | Probability | Cumulative Probability |  | Lead Time (days) | Probability | Cumulative Probability |  | Maximum Inventory |  | 11 | 2 | 5
+ |  |  |  |  |  |  |  |  | Review Period (days) |  | 5 | 4 | 5
+ | 0 | 0.1 | 0.1 |  | 1 | 0.6 | 0.6 |  | Initial Inventory |  | 3 | 6 | 5
+ | 1 | 0.25 | 0.35 |  | 2 | 0.3 | 0.8999999999999999 |  | First Order Quantity |  | 8 | 8 | 6
+ | 2 | 0.35 | 0.7 |  | 3 | 0.1 | 0.9999999999999999 |  | First Lead Time |  | 2 | 10 | 1
+ | 3 | 0.21 | 0.9099999999999999 |  |  |  |  | Restriction: Review Period > Max Lead Time |  |  |  | 12 | 0
+ | 4 | 0.09 | 0.9999999999999999 |  |  |  |  |  |  |  |  | 14 | 0
+ |  |  |  |  | Seed for Random Numbers  |  |  | 12345 |  |  |  | 16 | 0
+ | Simulation Table |  |  |  |  |  |  |  |  |  |  | 18 | 0
+ | Step | State | State | State | Input | State | State | State | Activity | State |  | 20 | 0
+ | Clock | Cycle | Day within Cycle | Beginning Inventory | Demand | Ending Inventory | Shortage Quantity | Pending Order (Quantity) | Lead Time
+(days) | Days until Order Arrives |  | >20 | 0
+ | Day |  |  |  |  |  |  |  |  |  |  |  | 
+ | 0 | 0 | 5 | - | - | 3 | 0 | 8 | 2 | 2 |  |  | 
+ | 1 | 1 | 1 | 3 | 0 | 3 | 0 | 8 | 0 | 1 |  |  | 
+ | 2 | 1 | 2 | 3 | 2 | 1 | 0 | 0 | 0 | 0 |  |  | 
+ | 3 | 1 | 3 | 9 | 0 | 9 | 0 | 0 | 0 | 0 |  |  | 
+ | 4 | 1 | 4 | 9 | 1 | 8 | 0 | 0 | 0 | 0 |  |  | 
+ | 5 | 1 | 5 | 8 | 2 | 6 | 0 | 5 | 1 | 1 |  |  | 
+ | 6 | 2 | 1 | 6 | 2 | 4 | 0 | 0 | 0 | 0 |  |  | 
+ | 7 | 2 | 2 | 9 | 4 | 5 | 0 | 0 | 0 | 0 |  |  | 
+ | 8 | 2 | 3 | 5 | 2 | 3 | 0 | 0 | 0 | 0 |  |  | 
+ | 9 | 2 | 4 | 3 | 2 | 1 | 0 | 0 | 0 | 0 |  |  | 
+ | 10 | 2 | 5 | 1 | 0 | 1 | 0 | 10 | 1 | 1 |  |  | 
+ | 11 | 3 | 1 | 1 | 3 | 0 | 2 | 0 | 0 | 0 |  |  | 
+ | 12 | 3 | 2 | 10 | 1 | 7 | 0 | 0 | 0 | 0 |  |  | 
+ | 13 | 3 | 3 | 7 | 0 | 7 | 0 | 0 | 0 | 0 |  |  | 
+ | 14 | 3 | 4 | 7 | 1 | 6 | 0 | 0 | 0 | 0 |  |  | 
+ | 15 | 3 | 5 | 6 | 2 | 4 | 0 | 7 | 1 | 1 |  |  | 
+ | 16 | 4 | 1 | 4 | 3 | 1 | 0 | 0 | 0 | 0 |  |  | 
+ | 17 | 4 | 2 | 8 | 1 | 7 | 0 | 0 | 0 | 0 |  |  | 
+ | 18 | 4 | 3 | 7 | 3 | 4 | 0 | 0 | 0 | 0 |  |  | 
+ | 19 | 4 | 4 | 4 | 3 | 1 | 0 | 0 | 0 | 0 |  |  | 
+ | 20 | 4 | 5 | 1 | 1 | 0 | 0 | 11 | 1 | 1 |  |  | 
+ | 21 | 5 | 1 | 0 | 2 | 0 | 2 | 0 | 0 | 0 |  |  | 
+ | 22 | 5 | 2 | 11 | 1 | 8 | 0 | 0 | 0 | 0 |  |  | 
+ | 23 | 5 | 3 | 8 | 1 | 7 | 0 | 0 | 0 | 0 |  |  | 
+ | 24 | 5 | 4 | 7 | 1 | 6 | 0 | 0 | 0 | 0 |  |  | 
+ | 25 | 5 | 5 | 6 | 1 | 5 | 0 | 6 | 1 | 1 |  |  | 
+ | TOTAL |  |  |  |  | 104 | 4 |  |  |  |  |  | 
+ | AVERAGE |  |  |  | 1.56 | 4.16 | 0.16 |  |  |  |  |  | 
+=== sheet: Experiment
+Experiment:  Repeated Trials of the The (M, N) Inventory Policy for Refrigerators |  |  |  |  |  |  |  |  |  |  |  |  | 
+Number of Trials: |  | 200 |  |  |  |  |  |  | You may change any value in green. |  |  |  | 
+Link to Measure of Performance: |  |  |  |  |  |  |  |  | Then click on Run Experiment. |  |  |  | 
+Name of Measure: |  |  | Link |  |  |  |  |  | The 'purple' cell (D6) is linked to the output of a trial, and is the |  |  |  | 
+Average Ending Inventory |  |  | 4.16 |  |  |  |  |  | source of the data in Column B under Average Ending Inventory. |  |  |  | 
+ |  |  |  | Click on Run Experiment to generate 200 trials, and to create |  |  |  |  |  |  |  |  | 
+ |  |  |  | a histogram to show the distribution of the 200 samples of Average Ending Inventory. |  |  |  |  |  |  |  |  | 
+Response Table |  |  | Multi-Trial Summary |  |  |  | Seed for Random Numbers  |  |  | 12345 |  |  | 
+Trial | Average Ending Inventory |  | Bins | Frequency |  |  |  |  |  |  |  |  | 
+1 | 2.16 |  | 0 | 0 |  |  |  |  |  |  |  |  | 
+2 | 3.6 |  | 1 | 1 |  |  |  |  |  |  |  |  | 
+3 | 2.56 |  | 2 | 23 |  |  |  |  |  |  |  |  | 
+4 | 2.68 |  | 3 | 97 |  |  |  |  |  |  |  |  | 
+5 | 1.44 |  | 4 | 57 |  |  |  |  |  |  |  |  | 
+6 | 2.72 |  | 5 | 22 |  |  |  |  |  |  |  |  | 
+7 | 1.84 |  | 6 | 0 |  |  |  |  |  |  |  |  | 
+8 | 2.12 |  | 7 | 0 |  |  |  |  |  |  |  |  | 
+9 | 2.32 |  | 8 | 0 |  |  |  |  |  |  |  |  | 
+10 | 3.44 |  | 9 | 0 |  |  |  |  |  |  |  |  | 
+11 | 2.44 |  | 10 | 0 |  |  |  |  |  |  |  |  | 
+12 | 1.84 |  | >10 | 0 |  |  |  |  |  |  |  |  | 
+13 | 3.56 |  |  |  |  |  |  |  |  |  |  |  | 
+14 | 2.16 |  | Total =  | 200 |  |  |  |  |  |  |  |  | 
+15 | 2.08 |  |  |  |  |  |  |  |  |  |  |  | 
+16 | 2.44 |  |  |  |  |  |  |  |  |  |  |  | 
+17 | 1.36 |  | Average | 2.852 |  |  |  |  |  |  |  |  | 
+18 | 2.2 |  | Median | 2.72 |  |  |  |  |  |  |  |  | 
+19 | 3.2 |  |  |  |  |  |  |  |  |  |  |  | 
+20 | 4.24 |  | Minimum | 0.8 |  |  |  |  |  |  |  |  | 
+21 | 3.44 |  | Maximum | 4.88 |  |  |  |  |  |  |  |  | 
+22 | 1.84 |  |  |  |  |  |  |  |  |  |  |  | 
+23 | 4.48 |  |  |  |  |  |  |  |  |  |  |  | 
+24 | 2 |  | NOTE:  First bin (0) is all values <= 0. |  |  |  |  |  |  |  |  |  | 
+25 | 3.68 |  |             Second bin (1) is all values <= 1 and > 0. |  |  |  |  |  |  |  |  |  | 
+26 | 2.52 |  |             Third bin (2) is all values <= 2 and > 1. |  |  |  |  |  |  |  |  |  | 
+27 | 2.64 |  |             Last bin (>10) is all values > 10. |  |  |  |  |  |  |  |  |  | 
+28 | 3.4 |  |  |  |  |  |  |  |  |  |  |  | 
+29 | 3.16 |  | Frequency counts the number of trials with Average Ending Inventory falling in the associated bin. |  |  |  |  |  |  |  |  |  | 
+30 | 2.4 |  | For the Inventory System, each trial consists of a simulation of 25 days. |  |  |  |  |  |  |  |  |  | 
+31 | 3.08 |  | The experiment consists of 200 trials. |  |  |  |  |  |  |  |  |  | 
+32 | 2.76 |  |  |  |  |  |  |  |  |  |  |  | 
+33 | 2.28 |  |  |  |  |  |  |  |  |  |  |  | 
+34 | 2.6 |  |  |  |  |  |  |  |  |  |  |  | 
+35 | 3.08 |  |  |  |  |  |  |  |  |  |  |  | 
+36 | 2.36 |  |  |  |  |  |  |  |  |  |  |  | 
+37 | 2.6 |  |  |  |  |  |  |  |  |  |  |  | 
+38 | 4.36 |  |  |  |  |  |  |  |  |  |  |  | 
+39 | 3.04 |  |  |  |  |  |  |  |  |  |  |  | 
+40 | 2.8 |  |  |  |  |  |  |  |  |  |  |  | 
+41 | 1.68 |  |  |  |  |  |  |  |  |  |  |  | 
+42 | 3.2 |  |  |  |  |  |  |  |  |  |  |  | 
+43 | 3 |  |  |  |  |  |  |  |  |  |  |  | 
+44 | 4.44 |  |  |  |  |  |  |  |  |  |  |  | 
+45 | 1.88 |  |  |  |  |  |  |  |  |  |  |  | 
+46 | 2.76 |  |  |  |  |  |  |  |  |  |  |  | 
+47 | 2.28 |  |  |  |  |  |  |  |  |  |  |  | 
+48 | 4.08 |  |  |  |  |  |  |  |  |  |  |  | 
+49 | 2.84 |  |  |  |  |  |  |  |  |  |  |  | 
+50 | 4.88 |  |  |  |  |  |  |  |  |  |  |  | 
+=== sheet: result
+Average | 2.852 |  |  |  |  |  |  | 
+Median | 2.72 |  |  |  |  |  |  | 
+Std Dev | 0.7875922216081674 |  |  |  |  |  |  | 
+Minimum | 0.8 |  |  |  |  |  |  | 
+Maximum | 4.88 |  |  |  |  |  |  | 
+Std Error (SE) | 0.05569118007089133 |  |  |  |  |  |  | 
+Jumlah Trial (N) | 200 |  |  |  |  |  |  | 
+Perbandingan Variasi: N=100 vs N=200 |  |  |  |  |  |  |  | 
+N (Jumlah Trial) | Rata-Rata | Std Dev | Std Error (SD/√N) |  |  |  |  | 
+100 | 2.8448 | 0.7996015169186341 | 0.07996015169186341 |  |  |  |  | 
+200 | 2.852 | 0.7875922216081674 | 0.05569118007089133 |  |  |  |  | 
+Kesimpulan |  |  |  |  |  |  |  | 
+Dari 200 replikasi trial (masing-masing 25 hari), rata-rata ending inventory adalah 2.85 unit (median 2.72), dengan rentang 0.80 - 4.88 unit antar-trial. |  |  |  |  |  |  |  | 
+Variasi antar-trial (std dev) sebesar 0.79 unit; sebagian besar trial (bin 3-4) berkisar 154 dari 200 trial (77%). |  |  |  |  |  |  |  | 
+Menambah jumlah trial dari 100 ke 200 TIDAK mengurangi variasi antar-trial itu sendiri (std dev bergerak dari 0.80 ke 0.79 unit, relatif stabil), tetapi mengurangi Standard Error estimasi rata-rata dari 0.08 ke 0.06 unit. |  |  |  |  |  |  |  | 
+Artinya, estimasi rata-rata ending inventory sistem (M=11, N=5) menjadi lebih presisil dengan 200 trial dibanding 100 trial, meski rata-rata tiap trial individu tetap bervariasi cukup besar (0.80-4.88 unit) akibat sifat acak permintaan & lead time harian. |  |  |  |  |  |  |  | s
+Bins | Frequency |  |  |  |  |  |  | 
+0 | 0 |  |  |  |  |  |  | 
+1 | 1 |  |  |  |  |  |  | 
+2 | 23 |  |  |  |  |  |  | 
+3 | 97 |  |  |  |  |  |  | 
+4 | 57 |  |  |  |  |  |  | 
+5 | 22 |  |  |  |  |  |  | 
+6 | 0 |  |  |  |  |  |  | 
+7 | 0 |  |  |  |  |  |  | 
+8 | 0 |  |  |  |  |  |  | 
+9 | 0 |  |  |  |  |  |  | 
+10 | 0 |  |  |  |  |  |  | 
+>10 | 0 |  |  |  |  |  |  | 
+=== sheet: Explain
+ | Explanation of Model Logic: |  |  |  |  |  |  |  |  |  |  |  | 
+ | What is Order Quantity?
+Did you notice that sometimes the Order Quantity is larger than the so-called "Maximum Inventory"?  (Maximum Inventory is 11 in the text, and also represents the "order up to" quantity.)  When there is a known shortage, the order rule is to order enough to cover the shortage plus whatever amount is needed to take inventory up to "Maximum Inventory".  In this example, any shortage is assumed to be backordered.
+If you do not see this, then click the "Generate New Trial" button repeatedly until you do see it. |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  | Special Formatting:  
+When you don't want to display a zero value:
+Click on the menu item Format/Cells and choose the Number tab.  Then select the Category called "Accounting" and the following:
+Decimal places:  0  (zero)
+Symbol:    None  (you don't want a $ sign or any other symbol
+
+To see an example of this format, look at the 3 cells to the right which have values of -1, 0 and 1 respectively.  For many simulation applications, we will not have negative values.  This format displays a zero (0) value as a dash or minus sign ("-"), positive numbers in the usual way, and negative values in parentheses.
+
+If you select one of those 3 cells above and click on Format/Cells, you will see the chosen Accounting format.  While the format dialog is open, click on the Custom category and you will see the actual format commands for that particular Accounting format.  Look closely and you will see the "-" which is the format for a 0 (zero) value.  If you wished, you could modify this format  and make a zero appear as a blank.  (Modifying an existing custom format does not change it; rather, it creates a new custom format.)  
+
+The example on the right has a custom format. |  |  |  | 
+ | How to generate random values:
+For demand and lead time, the solution uses the VB function "Discrete" supplied in this workbook.  To see an example, look at the formula in cells F18 and J22.  To see the Visual Basic code, enter alt+F11 or click Tools/Macro/Visual Basic Editor on the menu.
+How to use it:     Discrete(Range for Cumul Prob,  Range for Values) |  |  |  |  |  |  |  |  |  |  |  | 
+ | The SearchUp Function:
+The solution for this example uses the function SearchUp(…) supplied in this workbook.  It is written in Visual Basic.
+The SearchUp function searches a designated column for the first non-zero (non-blank) value, starting at the highest numbered row and searching upwards.  It remembers the row of the found non-zero value, and returns the value in a designated column, same row.  (The designated column may, or may not, be the search column.)
+You call it as follows:
+
+value = SearchUp($I$17:I29,"I")
+
+The first argument is a range that must be one column wide.  The second argument is a column given as a string in quotes.  In this example, SearchUp starts searching at I29, then goes to I28, ... up to I17 until it finds a non-zero value.  Whatever row that is, it returns the value in the designated column "I" (which happens to be the same column as the search column).
+
+value = SearchUp( search range as a range, return column as a string) |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  | What you can do:
+
+You can change any of the data items that are green.
+That is, you can change the problem by changing the input data and observing the consequences.
+
+There are some restrictions if the current solution is to remain correct:
+1. Lead time cannot be zero.
+2. Review period must be > largest lead time.
+3. Possibly others.
+You should check each macro formula to ensure that it remains correct. |  |  |  | 
+ | How the SearchUp function is used in the solution:
+
+Look how the column "Beginning Inventory" uses the SearchUp function to find the "Order Quantity" on the day it arrives, so that inventory can be adjusted properly. |  |  |  |  |  |  |  |  |  |  |  | 
+=== sheet: Example Report
+ | How to Save a Copy of the Simulation Table for a Homework Report |  |  |  |  |  |  |  |  | 
+ |      In Excel, almost anything you do may cause the Simulation Table to re-compute, causing all the numbers to change.  This happens simply because the Simulation Table has lots of formulas and some of the formulas depend on random values from the supplied VBA functions (which uses VB's RND() function to generate a random value between 0 and 1).  
+     To help prevent these frequent recalculations, we automatically set Calculation to Manual under Tools/Options and we do not use Excel's worksheet function RAND( ).
+     To prevent this recalculation and get a nice-looking copy of a representative Simulation Table, follow the instructions below.   |  |  |  |  |  |  |  |  | 
+ |      Copy the Simulation Table.  Then use Paste Special (on the Edit menu) 3 times, first to paste values, second to paste format and third to paste column width.  Doing it that way gets you the following nice table of values (no formulas) which will not change values every time you sneeze. |  |  |  |  |  |  |  |  | 
+ | Day | Cycle | Day within Cycle | Beginning Inventory | Demand | Ending Inventory | Shortage Quantity | Order Quantity | Lead Time | Days until Order Arrives
+ | 0 | 0 | 5 | - | - | 3 | 0 | 8 | 2 | 2
+ | 1 | 1 | 1 | 3 | 2 | 1 | 0 | 0 | 0 | 1
+ | 2 | 1 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 0
+ | 3 | 1 | 3 | 8 | 2 | 6 | 0 | 0 | 0 | 0
+ | 4 | 1 | 4 | 6 | 1 | 5 | 0 | 0 | 0 | 0
+ | 5 | 1 | 5 | 5 | 2 | 3 | 0 | 8 | 1 | 1
+ | 6 | 2 | 1 | 3 | 3 | 0 | 0 | 0 | 0 | 0
+ | 7 | 2 | 2 | 8 | 2 | 6 | 0 | 0 | 0 | 0
+ | 8 | 2 | 3 | 6 | 3 | 3 | 0 | 0 | 0 | 0
+ | 9 | 2 | 4 | 3 | 2 | 1 | 0 | 0 | 0 | 0
+ | 10 | 2 | 5 | 1 | 3 | 0 | 2 | 13 | 2 | 2
+ | 11 | 3 | 1 | 0 | 1 | 0 | 3 | 0 | 0 | 1
+ | 12 | 3 | 2 | 0 | 2 | 0 | 5 | 0 | 0 | 0
+ | 13 | 3 | 3 | 13 | 2 | 6 | 0 | 0 | 0 | 0
+ | 14 | 3 | 4 | 6 | 3 | 3 | 0 | 0 | 0 | 0
+ | 15 | 3 | 5 | 3 | 1 | 2 | 0 | 9 | 1 | 1
+ | 16 | 4 | 1 | 2 | 0 | 2 | 0 | 0 | 0 | 0
+ | 17 | 4 | 2 | 11 | 4 | 7 | 0 | 0 | 0 | 0
+ | 18 | 4 | 3 | 7 | 2 | 5 | 0 | 0 | 0 | 0
+ | 19 | 4 | 4 | 5 | 3 | 2 | 0 | 0 | 0 | 0
+ | 20 | 4 | 5 | 2 | 3 | 0 | 1 | 12 | 1 | 1
+ | 21 | 5 | 1 | 0 | 2 | 0 | 3 | 0 | 0 | 0
+ | 22 | 5 | 2 | 12 | 1 | 8 | 0 | 0 | 0 | 0
+ | 23 | 5 | 3 | 8 | 4 | 4 | 0 | 0 | 0 | 0
+ | 24 | 5 | 4 | 4 | 1 | 3 | 0 | 0 | 0 | 0
+ | 25 | 5 | 5 | 3 | 2 | 1 | 0 | 10 | 1 | 1
+ | TOTAL |  |  |  |  | 68 | 14 |  |  | 
+ | AVERAGE |  |  |  | 2.08 | 2.72 | 0.56 |  |  | 

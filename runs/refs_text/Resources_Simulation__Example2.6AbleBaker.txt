@@ -1,0 +1,236 @@
+=== sheet: One Trial
+ | Example 2.6:  A Dual-Channel Queue:  The Able-Baker Call Center Problem |  |  |  |  |  |  |  |  |  |  |  | 
+ | Click the button, or hit the F9 key, to generate a new trial. |  |  |  |  |  |  |  |  |  |  |  | 
+ | Interarrival Distribution of Calls |  |  |  | Able's Service Time Distribution |  |  | Baker's Service Time Distribution |  |  |  |  | 
+ | Interarrival
+Time
+(Minutes) | Probability | Cumulative
+Probability |  | Service
+Times
+(Minutes) | Probability | Cumulative
+Probability | Service
+Times
+(Minutes) | Probability | Cumulative
+Probability |  |  | 
+ | 1 | 0.25 | 0.25 |  | 2 | 0.3 | 0.3 | 3 | 0.35 | 0.35 |  |  | 
+ | 2 | 0.4 | 0.65 |  | 3 | 0.28 | 0.5800000000000001 | 4 | 0.25 | 0.6 |  |  | 
+ | 3 | 0.2 | 0.8500000000000001 |  | 4 | 0.25 | 0.8300000000000001 | 5 | 0.2 | 0.8 |  |  | 
+ | 4 | 0.15 | 1 |  | 5 | 0.17 | 1 | 6 | 0.2 | 1 |  |  | 
+ |  |  |  |  |  |  |  |  |  |  | TOTALS |  | 
+ | TOTALS |  |  |  |  |  |  |  |  |  | 146 | 871 | 
+ | Number of Callers =  |  |  | 200 |  | Seed for Random Numbers  |  |  | 12345 |  |  |  | 
+ | Simulation Table |  |  |  |  |  |  |  |  |  |  |  | 
+ | Step | Activity | Clock | Clock | Clock | State | Activity | Clock | Clock | Clock | Output | Output | 
+ | Caller
+Number | Interarrival
+Time
+(Minutes) | Arrival
+Time | When 
+Able Available | When
+Baker 
+Available | Server 
+Chosen | Service
+Time
+(Minutes) | Time
+Service
+Begins | Service Completion
+Time |  | Caller Delay 
+(Minutes) | Time in System
+(Minutes) | 
+ |  |  |  |  |  |  |  |  | Able | Baker |  |  | 
+ | 1 |  | 0 | 0 | 0 | Able | 2 | 0 | 2 |  | 0 | 2 | 
+ | 2 | 1 | 1 | 2 | 0 | Baker | 5 | 1 |  | 6 | 0 | 5 | 
+ | 3 | 2 | 3 | 2 | 6 | Able | 2 | 3 | 5 |  | 0 | 2 | 
+ | 4 | 4 | 7 | 5 | 6 | Able | 2 | 7 | 9 |  | 0 | 2 | 
+ | 5 | 2 | 9 | 9 | 6 | Able | 2 | 9 | 11 |  | 0 | 2 | 
+ | 6 | 2 | 11 | 11 | 6 | Able | 2 | 11 | 13 |  | 0 | 2 | 
+ | 7 | 3 | 14 | 13 | 6 | Able | 3 | 14 | 17 |  | 0 | 3 | 
+ | 8 | 3 | 17 | 17 | 6 | Able | 4 | 17 | 21 |  | 0 | 4 | 
+ | 9 | 1 | 18 | 21 | 6 | Baker | 5 | 18 |  | 23 | 0 | 5 | 
+ | 10 | 1 | 19 | 21 | 23 | Able | 3 | 21 | 24 |  | 2 | 5 | 
+ | 11 | 1 | 20 | 24 | 23 | Baker | 6 | 23 |  | 29 | 3 | 9 | 
+ | 12 | 2 | 22 | 24 | 29 | Able | 3 | 24 | 27 |  | 2 | 5 | 
+ | 13 | 4 | 26 | 27 | 29 | Able | 5 | 27 | 32 |  | 1 | 6 | 
+ | 14 | 4 | 30 | 32 | 29 | Baker | 4 | 30 |  | 34 | 0 | 4 | 
+ | 15 | 4 | 34 | 32 | 34 | Able | 3 | 34 | 37 |  | 0 | 3 | 
+ | 16 | 1 | 35 | 37 | 34 | Baker | 3 | 35 |  | 38 | 0 | 3 | 
+ | 17 | 2 | 37 | 37 | 38 | Able | 4 | 37 | 41 |  | 0 | 4 | 
+ | 18 | 3 | 40 | 41 | 38 | Baker | 3 | 40 |  | 43 | 0 | 3 | 
+ | 19 | 4 | 44 | 41 | 43 | Able | 2 | 44 | 46 |  | 0 | 2 | 
+ | 20 | 4 | 48 | 46 | 43 | Able | 2 | 48 | 50 |  | 0 | 2 | 
+ | 21 | 2 | 50 | 50 | 43 | Able | 4 | 50 | 54 |  | 0 | 4 | 
+ | 22 | 1 | 51 | 54 | 43 | Baker | 4 | 51 |  | 55 | 0 | 4 | 
+ | 23 | 2 | 53 | 54 | 55 | Able | 5 | 54 | 59 |  | 1 | 6 | 
+ | 24 | 3 | 56 | 59 | 55 | Baker | 5 | 56 |  | 61 | 0 | 5 | 
+ | 25 | 4 | 60 | 59 | 61 | Able | 5 | 60 | 65 |  | 0 | 5 | 
+ | 26 | 2 | 62 | 65 | 61 | Baker | 3 | 62 |  | 65 | 0 | 3 | 
+ | 27 | 2 | 64 | 65 | 65 | Able | 3 | 65 | 68 |  | 1 | 4 | 
+ | 28 | 1 | 65 | 68 | 65 | Baker | 4 | 65 |  | 69 | 0 | 4 | 
+ | 29 | 2 | 67 | 68 | 69 | Able | 4 | 68 | 72 |  | 1 | 5 | 
+ | 30 | 1 | 68 | 72 | 69 | Baker | 3 | 69 |  | 72 | 1 | 4 | 
+ | 31 | 2 | 70 | 72 | 72 | Able | 2 | 72 | 74 |  | 2 | 4 | 
+ | 32 | 4 | 74 | 74 | 72 | Able | 4 | 74 | 78 |  | 0 | 4 | 
+ | 33 | 2 | 76 | 78 | 72 | Baker | 6 | 76 |  | 82 | 0 | 6 | 
+ | 34 | 2 | 78 | 78 | 82 | Able | 5 | 78 | 83 |  | 0 | 5 | 
+ | 35 | 2 | 80 | 83 | 82 | Baker | 5 | 82 |  | 87 | 2 | 7 | 
+ | 36 | 2 | 82 | 83 | 87 | Able | 2 | 83 | 85 |  | 1 | 3 | 
+ | 37 | 2 | 84 | 85 | 87 | Able | 4 | 85 | 89 |  | 1 | 5 | 
+ | 38 | 2 | 86 | 89 | 87 | Baker | 5 | 87 |  | 92 | 1 | 6 | 
+ | 39 | 2 | 88 | 89 | 92 | Able | 3 | 89 | 92 |  | 1 | 4 | 
+ | 40 | 1 | 89 | 92 | 92 | Able | 5 | 92 | 97 |  | 3 | 8 | 
+ | 41 | 4 | 93 | 97 | 92 | Baker | 3 | 93 |  | 96 | 0 | 3 | 
+=== sheet: Experiment
+Experiment:  Repeated Trials of the Able-Baker Call Center Simulation |  |  |  |  |  |  |  |  |  |  |  |  | 
+Number of Trials: |  | 365 |  |  |  |  |  |  | You may change any value with a green background. |  |  |  | 
+Link to Measure of Performance: |  |  |  |  |  |  |  |  | Then click on Run Experiment to see the effect of any changes. |  |  |  | 
+Name of Measure: |  |  | Link |  |  |  |  |  | This cell is linked to the output of a trial, and is |  |  |  | 
+Customer in Queue |  |  | 0.3208791208791209 |  |  |  |  |  | the source of the data in Column B under Customer in Queue. |  |  |  | 
+ |  |  |  | Click on Run Experiment to generate 365 trials, and to create |  |  |  |  |  |  |  |  | 
+ |  |  |  | a histogram to show the distribution of the 365 samples of Customer in Queue. |  |  |  |  |  |  |  |  | 
+Response Table |  |  | Multi-Trial Summary |  |  |  |  |  | Seed for Random Numbers |  |  | 12345 | 
+Trial | Customer in Queue |  | Bins | Frequency |  |  |  |  |  |  |  |  | 
+1 | 0.8666666666666667 |  | 0 | 0 |  |  |  |  |  |  |  |  | 
+2 | 0.32666666666666666 |  | 0.5 | 289 |  |  |  |  |  |  |  |  | 
+3 | 0.3259423503325942 |  | 1 | 72 |  |  |  |  |  |  |  |  | 
+4 | 0.1771058315334773 |  | 1.5 | 2 |  |  |  |  |  |  |  |  | 
+5 | 1.7289719626168225 |  | 2 | 1 |  |  |  |  |  |  |  |  | 
+6 | 0.9355608591885441 |  | 2.5 | 0 |  |  |  |  |  |  |  |  | 
+7 | 0.289760348583878 |  | 3 | 1 |  |  |  |  |  |  |  |  | 
+8 | 0.2234513274336283 |  | 3.5 | 0 |  |  |  |  |  |  |  |  | 
+9 | 0.3008849557522124 |  | 4 | 0 |  |  |  |  |  |  |  |  | 
+10 | 0.6244239631336406 |  | 4.5 | 0 |  |  |  |  |  |  |  |  | 
+11 | 0.25934065934065936 |  | 5 | 0 |  |  |  |  |  |  |  |  | 
+12 | 0.3163716814159292 |  | >5 | 0 |  |  |  |  |  |  |  |  | 
+13 | 0.5822222222222222 |  |  |  |  |  |  |  |  |  |  |  | 
+14 | 0.26582278481012656 |  | Total =  | 365 |  |  |  |  |  |  |  |  | 
+15 | 0.40848214285714285 |  |  |  |  |  |  |  |  |  |  |  | 
+16 | 0.4126984126984127 |  |  |  |  |  |  |  |  |  |  |  | 
+17 | 0.18683651804670912 |  | Average | 0.37912699013910023 |  |  |  |  |  |  |  |  | 
+18 | 0.4080717488789238 |  | Median | 0.3259423503325942 |  |  |  |  |  |  |  |  | 
+19 | 0.15086206896551724 |  |  |  |  |  |  |  |  |  |  |  | 
+20 | 0.32679738562091504 |  | Minimum | 0.10647181628392484 |  |  |  |  |  |  |  |  | 
+21 | 0.36155606407322655 |  | Maximum | 2.5808823529411766 |  |  |  |  |  |  |  |  | 
+22 | 0.3840909090909091 |  |  |  |  |  |  |  |  |  |  |  | 
+23 | 0.23129251700680273 |  |  |  |  |  |  |  |  |  |  |  | 
+24 | 0.3092105263157895 |  |  |  |  |  |  |  |  |  |  |  | 
+25 | 0.44719101123595506 |  |  |  |  |  |  |  |  |  |  |  | 
+26 | 0.5679287305122495 |  |  |  |  |  |  |  |  |  |  |  | 
+27 | 0.5254988913525499 |  |  |  |  |  |  |  |  |  |  |  | 
+28 | 0.27850877192982454 |  |  |  |  |  |  |  |  |  |  |  | 
+29 | 0.23413566739606126 |  |  |  |  |  |  |  |  |  |  |  | 
+30 | 0.3355119825708061 |  |  |  |  |  |  |  |  |  |  |  | 
+31 | 0.20704845814977973 |  |  |  |  |  |  |  |  |  |  |  | 
+32 | 0.4134831460674157 |  |  |  |  |  |  |  |  |  |  |  | 
+33 | 0.22580645161290322 |  |  |  |  |  |  |  |  |  |  |  | 
+34 | 0.16 |  |  |  |  |  |  |  |  |  |  |  | 
+35 | 0.7268623024830699 |  |  |  |  |  |  |  |  |  |  |  | 
+36 | 0.24778761061946902 |  |  |  |  |  |  |  |  |  |  |  | 
+37 | 0.3609341825902335 |  |  |  |  |  |  |  |  |  |  |  | 
+38 | 0.23210412147505424 |  |  |  |  |  |  |  |  |  |  |  | 
+39 | 0.5611353711790393 |  |  |  |  |  |  |  |  |  |  |  | 
+40 | 0.4170403587443946 |  |  |  |  |  |  |  |  |  |  |  | 
+41 | 0.5491990846681922 |  |  |  |  |  |  |  |  |  |  |  | 
+42 | 0.17362637362637362 |  |  |  |  |  |  |  |  |  |  |  | 
+43 | 0.297008547008547 |  |  |  |  |  |  |  |  |  |  |  | 
+44 | 0.30357142857142855 |  |  |  |  |  |  |  |  |  |  |  | 
+45 | 0.328159645232816 |  |  |  |  |  |  |  |  |  |  |  | 
+46 | 0.5783664459161147 |  |  |  |  |  |  |  |  |  |  |  | 
+47 | 0.2755102040816326 |  |  |  |  |  |  |  |  |  |  |  | 
+48 | 0.33557046979865773 |  |  |  |  |  |  |  |  |  |  |  | 
+49 | 0.2571428571428571 |  |  |  |  |  |  |  |  |  |  |  | 
+50 | 0.3950892857142857 |  |  |  |  |  |  |  |  |  |  |  | 
+=== sheet: 2.2
+ | Total =  | 365
+ | Average | 0.84
+ | Median | 0.745
+ | Minimum | 0.28
+ | Maximum | 4.57
+2 |  | 
+ | Bins | Frequency
+ | 0 | 0
+ | 0.5 | 63
+ | 1 | 211
+ | 1.5 | 76
+ | 2 | 12
+ | 2.5 | 3
+ | 3 | 0
+ | 3.5 | 0
+ | 4 | 0
+ | 4.5 | 0
+ | 5 | 0
+ | >5 | 0
+ | Total =  | 365
+ | Average | 0.8150958904109591
+ | Median | 0.76
+ | Minimum | 0.255
+ | Maximum | 2.42
+3 | Multi-Trial Summary | 
+ | Bins | Frequency
+ | 0 | 0
+ | 0.5 | 59
+ | 1 | 225
+ | 1.5 | 59
+ | 2 | 13
+ | 2.5 | 6
+ | 3 | 3
+ | 3.5 | 0
+ | 4 | 0
+ | 4.5 | 0
+=== sheet: Explain
+Explanation of Model Logic: |  |  |  |  |  |  |  |  |  |  |  |  | 
+You may modify the Example by changing any of the values with a green background.  You may have to hit the F9 function key once to update some formula values. |  |  |  |  |  |  |  | On Averages:
+
+In D6 in the 'Experiment' worksheet, the average is the Average Caller Delay for the last run (or last trial) of 100 callers.  It is an average within one run or one trial.
+
+The 'Experiment' worksheet makes multiple runs or trials, each using different random numbers.  These runs with different random numbers are called replications.  The replications are statistically independent.
+
+In E27 of the 'Experiment' worksheet, the Average is the average across all runs or replications. |  |  |  |  | 
+For interarrival and service times, the model uses the VB function "Discrete" supplied in this workbook.  To see an example, look at the formula in cell C19 in worksheet 'One Trial'.  To see the Visual Basic code, enter alt+F11 or click Tools/Macro/Visual Basic Editor on the menu.
+
+How to use it:     Discrete(Range for Cumul Prob,  Range for Service Times)
+
+Note that the ranges in C19 use absolute addressing (the $D$8, etc), as in:
+
+                   =Discrete($D$8:$D$11,$B$8:$B$11)
+
+Absolute addresses make it easier to copy and paste a formula that depends on a fixed range. |  |  |  |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  | On the Histograms or Frequency Graphs:
+
+The Frequency Graph in the 'One Trial' worksheet represents the distribution of 100 individual caller delays on a single trial.
+
+The Frequency Graph in the 'Experiment' worksheet represents the distribution of "Average Caller Delay" over all trials or replications.
+
+Which frequency distribution is likely to show a wider range, that is, greater variability? |  |  |  |  | 
+In row 14, the label "Clock" indicates that the columns below the label are simulation clock times at which some event occurs.  The other time values, such as "Service Time" and "Caller Delay" are durations of time, either inputs or statistical measures of performance. |  |  |  |  |  |  |  |  |  |  |  |  | 
+To duplicate the results in the textbook for either worksheet:
+
+1.   Set the "Seed" for the random numbers to the value 12345
+2.   Click on the "Reset Seed" button.
+
+When you click on "Generate New Trial" or "Run Experiment", it uses new random numbers, continuing in the random "stream" from the point where it left off in the previous run(s). |  |  |  |  |  |  |  |  |  |  |  |  | 
+=== sheet: 2.1 Analitik
+2.1 Perhitungan Analitik - Sistem Antrian Able-Baker (Model 2 Server Heterogen dengan Prioritas Able) |  |  |  |  |  |  |  |  |  |  |  |  | 
+A. Data Dasar (link otomatis dari sheet 'One Trial') |  |  |  |  |  |  |  |  |  |  |  |  | 
+Rata-rata Waktu Antar Kedatangan, E[A] (menit) |  |  | 2.25 |  |  |  |  |  |  |  |  |  | 
+Rata-rata Waktu Layanan Able, E[S_Able] (menit) |  |  | 3.29 |  |  |  |  |  |  |  |  |  | 
+Rata-rata Waktu Layanan Baker, E[S_Baker] (menit) |  |  | 4.25 |  |  |  |  |  |  |  |  |  | 
+Arrival Rate, λ = 1/E[A]  (caller/menit) |  |  | 0.4444444444444444 |  |  |  |  |  |  |  |  |  | 
+Service Rate Able, μ_Able = 1/E[S_Able]  (caller/menit) |  |  | 0.303951367781155 |  |  |  |  |  |  |  |  |  | 
+Service Rate Baker, μ_Baker = 1/E[S_Baker]  (caller/menit) |  |  | 0.23529411764705882 |  |  |  |  |  |  |  |  |  | 
+Total Service Rate, μ = μ_Able + μ_Baker  (caller/menit) |  |  | 0.5392454854282138 |  |  |  |  |  |  |  |  |  | 
+B. Peluang Keadaan Sistem (State Probabilities) - Model Antrian Heterogen dengan Prioritas Able, Single Queue |  |  |  |  |  |  |  |  |  |  |  |  | 
+Utilisasi Agregat Sistem, ρ = λ/μ |  |  | 0.8241968759210139 |  |  |  |  |  |  |  |  |  | 
+k0 = koefisien P0/P2 = μ_Able×μ_Baker×(2λ+μ_Able+μ_Baker) / (λ²×(λ+μ_Baker)) |  |  | 0.7606894134886951 |  |  |  |  |  |  |  |  |  | 
+k10 = koefisien P10/P2 = μ_Baker×(λ+μ_Able+μ_Baker) / (λ×(λ+μ_Baker)) |  |  | 0.7661431184585126 |  |  |  |  |  |  |  |  |  | 
+k01 = koefisien P01/P2 = μ_Able / (λ+μ_Baker) |  |  | 0.4471592237549684 |  |  |  |  |  |  |  |  |  | 
+P2 = kedua server sibuk, tidak ada yang mengantre = 1/(k0+k10+k01+1/(1-ρ)) |  |  | 0.13051128244611365 |  |  |  |  |  |  |  |  |  | 
+P0 = sistem kosong = k0 × P2 |  |  | 0.09927855089759162 |  |  |  |  |  |  |  |  |  | 
+P10 = hanya Able melayani = k10 × P2 |  |  | 0.09999032092728524 |  |  |  |  |  |  |  |  |  | 
+P01 = hanya Baker melayani = k01 × P2 |  |  | 0.058359323749869615 |  |  |  |  |  |  |  |  |  | 
+P(n≥2) = kedua server sibuk (termasuk yang mengantre) = P2/(1-ρ) |  |  | 0.7423718044252534 |  |  |  |  |  |  |  |  |  | 
+C. Ringkasan Jawaban 2.1 |  |  |  |  |  |  |  |  |  |  |  |  | 
+Server Utilization - Able, ρ_Able = P10 + P(n≥2) |  |  | 0.8423621253525386 |  |  |  |  |  |  |  |  |  | 
+Server Utilization - Baker, ρ_Baker = P01 + P(n≥2) |  |  | 0.800731128175123 |  |  |  |  |  |  |  |  |  | 
+Customer in Queue, Lq = P2 × ρ / (1-ρ)² |  |  | 3.480373430134487 |  |  |  |  |  |  |  |  |  | 
+Average Waiting Time, Wq = Lq / λ (menit) |  |  | 7.830840217802596 |  |  |  |  |  |  |  |  |  | 
+Catatan: Model ini menghitung sistem sebagai antrean tunggal (single queue) dengan 2 server heterogen dan aturan prioritas Able (rantai Markov dengan state 0, 10=hanya Able, 01=hanya Baker, dan n≥2=kedua server sibuk). Ini adalah model analitik yang benar-benar merepresentasikan mekanisme di sheet One Trial (kolom G: Able dipilih jika idle). Bandingkan Utilization Able/Baker, Lq, dan Wq di atas dengan hasil rata-rata 365 replikasi di sheet Experiment. |  |  |  |  |  |  |  |  |  |  |  |  | 

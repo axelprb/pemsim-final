@@ -1,0 +1,45 @@
+=== sheet: One Trial (38x12)
+ | Example 2.3:  Random Arrival Times for an Information Service |  |  |  |  |  |  |  |  |  | 
+ | Click the button, or hit the F9 key, to recalculate the spreadsheet and generate a new trial. |  |  |  |  |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  | Frequency of Heads and Tails | 
+ | Interarrival Times
+(minutes) |  |  |  | You may change the Example by changing any of the values with a green background (and adjusting the frequency counts, if necessary). |  |  |  |  |  | 
+ |  |  |  |  |  |  |  |  |  | Bins | Frequency
+ | Minimum | 1.0 |  |  |  |  |  |  |  | 1.0 | 7.0
+ | Maximum | 4.0 |  |  |  |  |  |  |  | 2.0 | 3.0
+ |  |  |  |  |  |  |  |  |  | 3.0 | 8.0
+ | Number of Callers = |  | 25.0 | Seed for Random Numbers  |  |  | 12345.0 |  |  | 4.0 | 7.0
+ | Simulation Table |  |  |  |  |  |  |  |  |  | 
+ | Step | Activity | Clock |  |  | The "Reset Seed & Run" button sets the RN seed and generates a new trial using that seed. |  |  |  |  | 
+ | Caller | Interarrival Time | Arrival   Time |  |  |  |  |  |  |  | 
+ | 1.0 | 1.0 | 0.0 |  |  |  |  |  |  |  | 
+ | 2.0 | 2.0 | 2.0 |  |  |  |  |  |  |  | 
+ | 3.0 | 1.0 | 3.0 | Interarrival times are generated using a uniform random number generator between the specified minimum and maximum values (integer values only).
+Click "Generate New Trial" repeatedly to observe how much a small sample of size 25 varies from uniform. |  |  |  |  |  |  | 
+ | 4.0 | 3.0 | 6.0 |  |  |  |  |  |  |  | 
+ | 5.0 | 1.0 | 7.0 |  |  |  |  |  |  |  | 
+ | 6.0 | 3.0 | 10.0 |  |  |  |  |  |  |  | 
+ | 7.0 | 4.0 | 14.0 |  |  |  |  |  |  |  | 
+ | 8.0 | 3.0 | 17.0 |  |  |  |  |  |  |  | 
+ | 9.0 | 3.0 | 20.0 |  |  |  |  |  |  |  | 
+ | 10.0 | 4.0 | 24.0 |  |  |  |  |  |  |  | 
+ | 11.0 | 3.0 | 27.0 |  |  |  |  |  |  |  | 
+ | 12.0 | 2.0 | 29.0 |  |  |  |  |  |  |  | 
+ | 13.0 | 4.0 | 33.0 |  |  |  |  |  |  |  | 
+ | 14.0 | 1.0 | 34.0 |  |  |  |  |  |  |  | 
+ | 15.0 | 1.0 | 35.0 |  |  |  |  |  |  |  | 
+ | 16.0 | 1.0 | 36.0 |  |  |  |  |  |  |  | 
+ | 17.0 | 4.0 | 40.0 |  |  |  |  |  |  |  | 
+ | 18.0 | 3.0 | 43.0 |  |  |  |  |  |  |  | 
+ | 19.0 | 3.0 | 46.0 |  |  |  |  |  |  |  | 
+ | 20.0 | 4.0 | 50.0 |  |  |  |  |  |  |  | 
+ | 21.0 | 1.0 | 51.0 |  |  |  |  |  |  |  | 
+ | 22.0 | 4.0 | 55.0 |  |  |  |  |  |  |  | 
+ | 23.0 | 2.0 | 57.0 |  |  |  |  |  |  |  | 
+ | 24.0 | 4.0 | 61.0 |  |  |  |  |  |  |  | 
+ | 25.0 | 3.0 | 64.0 |  |  |  |  |  |  |  | 
+=== sheet: Experiment (9x8)
+Experiment:  No Experiment for this Example |  |  |  |  |  |  | 
+ |  |  |  |  |  |  | 12345.0
+=== sheet: Explain (1x1)
+Explanation of Model Logic:
